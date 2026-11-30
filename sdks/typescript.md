@@ -4,7 +4,7 @@ sidebarTitle: "TypeScript SDK"
 description: "Use the revdoku npm package to publish your portal, write articles and answer support tickets from Node.js."
 ---
 
-The `revdoku` package calls the Revdoku API from Node.js 22 or later, in TypeScript or JavaScript. Use it to publish your support portal, write articles and answer support tickets from your code.
+The `revdoku` package calls the Revdoku API from Node.js 22 or later, in TypeScript or JavaScript. Use it to publish your support portal, write its docs and answer support tickets from your code.
 
 For the `revdoku` command-line tool, see the [CLI](/cli).
 
@@ -80,34 +80,37 @@ await client.api.updateTicket({ projectId, ticketId: 'tkt_...', ticketUpdateRequ
 - `withheld: true` hides a message from API keys. With the `Junk` label, skip it. Without it, the AI junk filter is still checking it, and `getTicketMessage` answers `503 EMAIL_LABELING_PENDING` with `retryAfter`: wait, then read it again.
 - A reply has no idempotency key. After a timeout, list the ticket's messages before you send again.
 
-## Articles
+## Support instructions
 
-An article is a page of your Help Center (`visibility: 'public'`) or a private note (`'private'`), which is never published. `_repo/` is the read-only copy of your GitHub repository.
+Rules and facts of your team for the AI reply drafter: the tone, the signature, policies, when a person answers. The drafter reads every instruction with `always` on every draft, and the best others for each ticket.
+
+| Method | What it does |
+| --- | --- |
+| `client.api.listSupportInstructions({ projectId })` | The instructions with their whole text. |
+| `client.api.createSupportInstruction({ projectId, supportInstructionCreateRequest: { title, text, always } })` | Adds one. Never put a customer's personal data in it. |
+| `client.api.updateSupportInstruction({ projectId, supportInstructionId, supportInstructionUpdateRequest })` | Changes `title`, `text` or `always`. Send `expectedVersion`, the `version` that you read. |
+| `client.api.deleteSupportInstruction({ projectId, supportInstructionId, expectedVersion })` | Deletes it for good. |
+
+## Docs
+
+The docs of a project are the folder `_docs/`, in Mintlify's format. With a connected GitHub repository, `_docs/` is its copy, and a write is one commit on a `revdoku/` branch. Without one, Revdoku keeps the docs, and a write saves them at once.
 
 ```ts
-const { data } = await client.api.createArticle({
+const { data } = await client.api.writeDocs({
   projectId,
-  articleCreateRequest: { visibility: 'public', content: '# Refunds\n\nWe refund within 30 days.' },
+  docsWriteRequest: { files: [{ path: '_docs/refunds.md', content: '# Refunds\n\nWe refund within 30 days.' }] },
 });
-console.log(data.article.id, data.article.slug);
+console.log(data.files, data.branch); // branch: null without a repository
 ```
 
 | Call | What it does |
 | --- | --- |
-| `client.api.listArticles({ projectId, visibility? })` | Lists the articles, newest change first. `content` is `null` in a list. |
-| `client.api.getArticle` | Reads one article with its Markdown `content` and its `url` on the live site. |
-| `client.api.createArticle` | Creates an article. Its first `#` heading names it, and `slug` chooses its path. It never replaces an article. |
-| `client.api.updateArticle` | Changes `content`, `slug`, `visibility` (a move) or `doNotPublish`. |
-| `client.api.deleteArticle` | Deletes an article. Its versions stay: keep its ID to restore it. |
-| `client.api.listArticleVersions`, `client.api.restoreArticleVersion` | List the versions of an article, and restore one. |
-| `client.api.listArticleImages({ projectId, visibility? })` | Lists the images, with the Markdown link of each. |
-| `client.api.createArticleImage` | Adds an image from `contentBase64` (at most 256 KB) or `signedBlobId`. Put `image.markdown` in the article. |
-| `client.api.createArticleImageUpload` | An upload link for a larger image. |
-| `client.api.startWebsiteScan({ projectId, websiteScanRequest: { urls: ['acme.com'] } })` | Writes one article per page of your website. Read `getWebsiteScan` until `status` is `ready`. |
-| `listFiles({ projectId, folder? })` | Lists the files of `_repo/` and `_kb/`, such as `folder: '_repo/docs'`. |
+| `client.api.writeDocs({ projectId, docsWriteRequest })` | Writes and deletes files of `_docs/` in one call (`files`, `deletes`, at most 50). With a repository: send the answered `branch` on the next write, then publish it. `expectedSha` refuses a stale file. |
+| `client.api.startWebsiteScan({ projectId, websiteScanRequest: { urls: ['acme.com'] } })` | Writes one docs page into `_docs/` per page of your website, for a project without a repository. Read `getWebsiteScan` until `status` is `ready`. |
+| `listFiles({ projectId, folder? })` | Lists the files of `_docs/`, such as `folder: '_docs/guides'`. |
 | `client.api.getFileByPath`, `client.api.getFileDownload` | Find a file by its path, and get a 15-minute download link. |
 
-A write never publishes: publish the site to show an article. A public article needs a key that can publish. Never repeat a create after a timeout: list the articles first.
+A write never publishes the site: publish it to show the change. A write needs a key that can publish. Never repeat a write after a timeout: read the files first.
 
 ## Site
 

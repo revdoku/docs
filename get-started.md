@@ -1,10 +1,10 @@
 ---
 title: Set up your support portal
 sidebarTitle: Set up your portal
-description: Sign up with your work email, get articles from your website, connect your docs on GitHub, then add the widget to your website.
+description: Sign up with your work email, give Revdoku your docs from GitHub or your website, publish the portal, then add the widget to your website.
 ---
 
-You need your company's website and, if you have one, the GitHub repository with your docs. The setup takes about ten minutes.
+You need the GitHub repository with your docs, or your company's website. The setup takes about ten minutes and ends with a published portal.
 
 ## Create the portal
 
@@ -12,32 +12,27 @@ You need your company's website and, if you have one, the GitHub repository with
 
 <Step title="Sign up with your work email">
 
-Open the [sign-up page](https://app.revdoku.com/users/sign_up) and use your work email, such as `you@acme.com`. Revdoku finds your website from its domain.
+Open the [sign-up page](https://app.revdoku.com/users/sign_up) and use your work email, such as `you@acme.com`.
 
 </Step>
-<Step title="Enter your website">
+<Step title="Enter your GitHub repository with docs">
 
-The setup asks **What is your current website?** and shows your website, such as `acme.com`. Select **Continue**.
-
-</Step>
-<Step title="Name your support portal">
-
-Check the **Name** and the **Subdomain**. The subdomain is the address of your portal, such as `acme.revdoku.net`, and of its support email. Select **Continue**.
+Enter the address of the repository, such as `github.com/acme/docs`, and select **Continue**. No repository? Select **I don't have GitHub**: the setup then asks for your website, such as `acme.com`.
 
 </Step>
-<Step title="Get Help Center articles from your website">
+<Step title="Name your portal">
 
-Revdoku reads the public pages of your website and writes a few starter articles. When it finishes, select **Continue**. You can change the articles later in **Help Center**.
+Check the **Name** and the **Subdomain**. The subdomain is the address of your portal, such as `acme.revdoku.net`, and of its support email. You can connect your own domain later. Select **Continue**.
 
 </Step>
-<Step title="Add your docs from GitHub">
+<Step title="Revdoku gets your docs">
 
-Select **Connect GitHub** and install the Revdoku GitHub App on the account that owns your docs repository. Then choose the repository and select **Use this repository**. Revdoku only reads it. No docs repository yet? Select **Connect later**.
+With a repository: give Revdoku access on GitHub, choose the repository and select **Use this repository**. Revdoku copies your docs. With a website: Revdoku reads its public pages and writes a few starter pages. You can change them later in **Docs**.
 
 </Step>
 <Step title="Open your portal">
 
-Revdoku copies your docs and publishes the portal. Select **Go to the dashboard…** to see it.
+Revdoku publishes the portal and shows its address. Select **Go to the dashboard…**.
 
 </Step>
 
@@ -45,11 +40,15 @@ Revdoku copies your docs and publishes the portal. Select **Go to the dashboard�
 
 <Note>
 
-You can enter a GitHub repository in the first step, such as `github.com/acme/docs`. Revdoku then connects that repository after you name the portal and give it read-only access. For a repository without a docs folder, the setup can write starter articles from its README.
+For a repository without a docs folder, the setup can write starter pages from its README. Without a repository and without a website, the portal starts with a welcome page that you edit in **Docs**.
 
-With a personal email address, such as Gmail, the setup asks for your GitHub repository: there is no website step.
+With a personal email address, such as Gmail, the setup has no website step. To get pages from your website, sign up with an email of that website.
 
 </Note>
+
+## Connect your AI app
+
+The last screen of the setup has **Connect Claude or ChatGPT**. Select **Copy setup prompt** and paste the prompt into your AI app. The app can then edit your docs, read your analytics and answer support tickets. You can also do this later with **Connect** in the header. See [MCP](/mcp).
 
 ## Add the widget to your website
 
@@ -68,8 +67,9 @@ See [Website widget](/widget) for the options.
 | Task | Guide |
 | --- | --- |
 | Answer requests from customers | [Support tickets](/tickets) |
-| Write and edit articles | [Articles](/knowledge-base) |
-| Use your own domain, colors and links | [Domain and design](/customize) |
+| Write and edit your docs | [Docs](/docs-sites) |
+| Use your own domain | [Connect your own domain](/guides/custom-domain) |
+| Change colors, links and the layout | [Design and settings](/customize) |
 | Choose when visitors see **Contact us** | [Ask](/ask) |
 | Manage the portal from ChatGPT or Claude | [MCP](/mcp) |
 

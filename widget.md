@@ -48,6 +48,17 @@ The widget adds `window.RevdokuAsk` to your page:
 document.querySelector('#help').addEventListener('click', () => window.RevdokuAsk.open());
 ```
 
-`RevdokuAsk.open()`, `close()` and `toggle()` control the panel. The window events `revdoku-widget-open` and `revdoku-widget-closed` tell you when it opens and closes.
+`RevdokuAsk.open()`, `close()` and `toggle()` control the panel. `RevdokuAsk.open({ contact: true })` opens it on **Contact us**. The window events `revdoku-widget-open` and `revdoku-widget-closed` tell you when it opens and closes.
+
+Without a script, add an attribute to a link or a button of your page:
+
+| Attribute | What a click does |
+| --- | --- |
+| `data-revdoku-widget="open"` | Opens the panel. |
+| `data-revdoku-widget="contact"` | Opens the panel on **Contact us**. |
+
+```html
+<a href="mailto:support@acme.com" data-revdoku-widget="contact">Contact support</a>
+```
 
 The widget sends no request until a visitor uses it. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).

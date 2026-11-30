@@ -1,7 +1,7 @@
 ---
 title: "Projects API reference"
 sidebarTitle: "Projects"
-description: "A project is one support portal: its docs, its articles, its site and its support tickets. List, create, rename, archive and delete projects."
+description: "A project is one support portal: its docs, its site and its support tickets. List, create, rename, archive and delete projects."
 ---
 
 | Operation | Request |
@@ -10,7 +10,6 @@ description: "A project is one support portal: its docs, its articles, its site 
 | [Create a project](#create-a-project) | `POST /v1/projects` |
 | [Read a project](#read-a-project) | `GET /v1/projects/{project_id}` |
 | [Update a project title, description or metadata](#update-a-project-title-description-or-metadata) | `PATCH /v1/projects/{project_id}` |
-| [Permanently delete an archived project](#permanently-delete-an-archived-project) | `DELETE /v1/projects/{project_id}` |
 | [Archive a project](#archive-a-project) | `POST /v1/projects/{project_id}/archive` |
 | [Unarchive a project](#unarchive-a-project) | `POST /v1/projects/{project_id}/unarchive` |
 
@@ -73,7 +72,6 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].email` | ProjectEmail | The project's email address and whether it can receive and send now. Counts read the email index without reading content. Fields: `address`, `message_count`, `unread_count`, `last_received_at`, `receiving_enabled`, `receiving_blocked_reason`, `sending_enabled`, `sending_blocked_reason`. |
 | `projects[].status` | string: `active`, `archived` | The lifecycle that a person sets with archive and unarchive: active or archived. It is not background work. An archived project stops receiving email and rejects changes. |
 | `projects[].archived_at` | string (date-time) or null |  |
-| `projects[].lock` | ProjectLock | The lock of a project or of a file. Every key is present: without a lock, locked is false and the other keys are null. The details of the errors PROJECT_LOCKED, FILE_LOCKED and EMAIL_LOCKED have the same names. Fields: `locked`, `expires_at`, `kind`, `message`, `progress`, `locked_by`, `locked_by_api_key`. |
 | `projects[].storage_bytes` | integer (int64) |  |
 | `projects[].files_count` | integer (int64) | Current files. |
 | `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. Send it as expected_project_version. |
@@ -81,9 +79,6 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].created_at` | string (date-time) or null |  |
 | `projects[].updated_at` | string (date-time) or null |  |
 | `projects[].dashboard_url` | string (uri) or null | Opens the project for signed-in members. It does not grant access. |
-| `projects[].archive` | ProjectAction | Whether the caller can archive, unarchive or delete the project now. The three actions have one shape. Fields: `allowed`, `blocked_reason`, `required_action`, `confirmation`. |
-| `projects[].unarchive` | ProjectAction | Whether the caller can archive, unarchive or delete the project now. The three actions have one shape. Fields: `allowed`, `blocked_reason`, `required_action`, `confirmation`. |
-| `projects[].delete` (TypeScript `_delete`) | ProjectAction | Whether the caller can archive, unarchive or delete the project now. The three actions have one shape. Fields: `allowed`, `blocked_reason`, `required_action`, `confirmation`. |
 | `counts` | ProjectCounts | Exact authorized project totals after query filtering, before status filtering and pagination. |
 | `counts.active` | integer (int64) |  |
 | `counts.archived` | integer (int64) |  |
@@ -119,40 +114,13 @@ curl "https://api.revdoku.com/v1/projects" \
         },
         "status": "active",
         "archived_at": null,
-        "lock": {
-          "locked": false,
-          "expires_at": null,
-          "kind": null,
-          "message": null,
-          "progress": null,
-          "locked_by": null,
-          "locked_by_api_key": null
-        },
         "storage_bytes": 51840,
         "files_count": 3,
         "project_version": "prjrv_example",
         "version_number": 0,
         "created_at": "2026-10-11T12:00:00.000000Z",
         "updated_at": "2026-10-11T12:05:00.000000Z",
-        "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example",
-        "archive": {
-          "allowed": true,
-          "blocked_reason": null,
-          "required_action": null,
-          "confirmation": null
-        },
-        "unarchive": {
-          "allowed": false,
-          "blocked_reason": "not_archived",
-          "required_action": null,
-          "confirmation": null
-        },
-        "delete": {
-          "allowed": false,
-          "blocked_reason": "not_archived",
-          "required_action": "archive_first",
-          "confirmation": "delete prj_example"
-        }
+        "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
       }
     ],
     "counts": {"active": 1, "archived": 0, "total": 1},
@@ -169,7 +137,7 @@ Guide: [Projects](/api#projects)
 
 `POST /v1/projects`
 
-Waits until the address can receive email. Every project gets the address support@<name>.revdoku.net. On this built-in domain, email.username is the project's name: lowercase letters, digits and single hyphens, 3 to 63 characters, also the name of its site. A name that another project uses as an address or a site address, or that another account used, returns EMAIL_ALREADY_EXISTS; your account can use its own earlier names again. Without email.username the address takes the title's name when it is free, else two readable words. A custom domain takes the exact name. If confirmation does not finish, EMAIL_NOT_READY returns the created project_id in error.details: read that project instead of creating another. The title defaults to email.username; a title that another active project uses returns 409 PROJECT_TITLE_TAKEN. Its files come from a GitHub repository: connect one with the GitHub operations. Never retry a creation automatically.
+Waits until the address can receive email. Every project gets the address support@<name>.revdoku.net. email.username is the project's name: lowercase letters, digits and single hyphens, 3 to 63 characters, also the name of its site. A name that another project uses as an address or a site address, or that another account used, returns EMAIL_ALREADY_EXISTS; your account can use its own earlier names again. Without email.username the address takes the title's name when it is free, else two readable words. If confirmation does not finish, EMAIL_NOT_READY returns the created project_id in error.details: read that project instead of creating another. The title defaults to email.username; a title that another active project uses returns 409 PROJECT_TITLE_TAKEN. Its files come from a GitHub repository: connect one with the GitHub operations. Never retry a creation automatically.
 
 **Request body**
 
@@ -179,8 +147,8 @@ Waits until the address can receive email. Every project gets the address suppor
 | `description` | string | no |  |
 | `metadata` | object | no | Your own JSON object. A key that starts with publication_, and revdoku_attribution, allow_search_indexing, access_email_allowlist and website_project, are site settings: they answer 422 INVALID_ARGUMENT. Change them with PATCH /v1/projects/{project_id}/site_settings. |
 | `email` | ProjectEmailOptions | no |  |
-| `email.username` | string | no | On the built-in domain, every plan: the project's name, the same name as its site; the address is support@<name>.revdoku.net. Dots and underscores become hyphens; it needs 3 to 63 lowercase letters, digits and single hyphens (fewer than 3 returns EMAIL_NAME_INVALID). On a custom domain: the exact name before @, normalized to lowercase. Omit to use the title's name or two readable words; blank/null is invalid. Unavailable names return EMAIL_ALREADY_EXISTS. |
-| `email.domain` | string | no | The built-in domain revdoku.net on any plan, or a ready custom email domain owned by the selected account on an eligible plan. Omit for the default platform domain. |
+| `email.username` | string | no | The project's name, the same name as its site; the address is support@<name>.revdoku.net. Dots and underscores become hyphens; it needs 3 to 63 lowercase letters, digits and single hyphens (fewer than 3 returns EMAIL_NAME_INVALID). Omit to use the title's name or two readable words; blank/null is invalid. Unavailable names return EMAIL_ALREADY_EXISTS. |
+| `email.domain` | string | no | The built-in domain revdoku.net. Omit for the default domain. |
 
 **Example**
 
@@ -245,40 +213,13 @@ curl -X POST "https://api.revdoku.com/v1/projects" \
       },
       "status": "active",
       "archived_at": null,
-      "lock": {
-        "locked": false,
-        "expires_at": null,
-        "kind": null,
-        "message": null,
-        "progress": null,
-        "locked_by": null,
-        "locked_by_api_key": null
-      },
       "storage_bytes": 0,
       "files_count": 0,
       "project_version": "prjrv_example",
       "version_number": 0,
       "created_at": "2026-10-11T12:00:00.000000Z",
       "updated_at": "2026-10-11T12:00:00.000000Z",
-      "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example",
-      "archive": {
-        "allowed": true,
-        "blocked_reason": null,
-        "required_action": null,
-        "confirmation": null
-      },
-      "unarchive": {
-        "allowed": false,
-        "blocked_reason": "not_archived",
-        "required_action": null,
-        "confirmation": null
-      },
-      "delete": {
-        "allowed": false,
-        "blocked_reason": "not_archived",
-        "required_action": "archive_first",
-        "confirmation": "delete prj_example"
-      }
+      "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
     }
   }
 }
@@ -367,40 +308,13 @@ curl "https://api.revdoku.com/v1/projects/prj_example" \
       },
       "status": "active",
       "archived_at": null,
-      "lock": {
-        "locked": false,
-        "expires_at": null,
-        "kind": null,
-        "message": null,
-        "progress": null,
-        "locked_by": null,
-        "locked_by_api_key": null
-      },
       "storage_bytes": 51840,
       "files_count": 3,
       "project_version": "prjrv_example",
       "version_number": 0,
       "created_at": "2026-10-11T12:00:00.000000Z",
       "updated_at": "2026-10-11T12:05:00.000000Z",
-      "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example",
-      "archive": {
-        "allowed": true,
-        "blocked_reason": null,
-        "required_action": null,
-        "confirmation": null
-      },
-      "unarchive": {
-        "allowed": false,
-        "blocked_reason": "not_archived",
-        "required_action": null,
-        "confirmation": null
-      },
-      "delete": {
-        "allowed": false,
-        "blocked_reason": "not_archived",
-        "required_action": "archive_first",
-        "confirmation": "delete prj_example"
-      }
+      "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
     }
   }
 }
@@ -473,62 +387,6 @@ curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example" \
 | `project` | Project | A project holds one docs site: the files, the published site, the site analytics, and the support email address with its tickets. Name it with title (the address part of email.address when title is null). Use id in API calls. Fields as in [List projects](#list-projects). |
 
 Guide: [Update a project](/api#update-a-project)
-
-## Permanently delete an archived project
-
-`DELETE /v1/projects/{project_id}`
-
-Archive the project first. Send delete.confirmation from the project read as the query parameter confirmation, after the user confirms. Large projects finish deleting in the background.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `project_id` | string | yes |  |
-| `confirmation` | string | yes | delete.confirmation from the project read, after the user confirms. A body is refused. |
-
-**Example**
-
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.deleteProject({
-  projectId: 'prj_example',
-  confirmation: 'CONFIRMATION_FROM_PROJECT_READ',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.delete_project(
-    "prj_example",
-    confirmation="CONFIRMATION_FROM_PROJECT_READ",
-)
-print(response.data)
-```
-
-```sh cURL
-curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY" \
-  --data-urlencode "confirmation=CONFIRMATION_FROM_PROJECT_READ"
-```
-
-</CodeGroup>
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `deleted` | boolean `true` |  |
-| `id` | string | ID of the deleted resource. A webhook delete returns the project ID. |
-
-Guide: [Delete a project](/api#delete-a-project)
 
 ## Archive a project
 

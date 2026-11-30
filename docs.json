@@ -17,15 +17,14 @@
         "group": "Your portal",
         "pages": [
           "docs-sites",
-          "knowledge-base",
           "ask",
           "tickets",
           "widget",
           "customize",
+          "guides/custom-domain",
           "analytics",
           "ai-agents",
-          "guides/ask-security-check",
-          "guides/custom-email-domains"
+          "guides/ask-security-check"
         ]
       },
       {
@@ -39,8 +38,8 @@
           "api-reference/accounts",
           "api-reference/projects",
           "api-reference/tickets",
+          "api-reference/support-instructions",
           "api-reference/events",
-          "api-reference/articles",
           "api-reference/files",
           "api-reference/publications",
           "api-reference/github",
@@ -84,13 +83,16 @@
     { "source": "/api/reference/:slug*", "destination": "/api-reference/:slug*" },
     { "source": "/api-reference/emails", "destination": "/api-reference/tickets" },
     { "source": "/api-reference/mailbox", "destination": "/api-reference/projects" },
-    { "source": "/api-reference/email-domains", "destination": "/guides/custom-email-domains" },
+    { "source": "/api-reference/email-domains", "destination": "/tickets#support-email" },
     { "source": "/guides/saas-mailboxes", "destination": "/api" },
     { "source": "/buckets", "destination": "/what-is-a-project" },
     { "source": "/what-is-a-bucket", "destination": "/what-is-a-project" },
     { "source": "/api-reference/buckets", "destination": "/api-reference/projects" },
     { "source": "/guides/bulk-uploads", "destination": "/api#github-repositories" },
     { "source": "/projects", "destination": "/api" },
-    { "source": "/guides/api-packages", "destination": "/sdks/typescript" }
+    { "source": "/guides/api-packages", "destination": "/sdks/typescript" },
+    { "source": "/knowledge-base", "destination": "/docs-sites" },
+    { "source": "/guides/custom-email-domains", "destination": "/tickets#support-email" },
+    { "source": "/api-reference/articles", "destination": "/api-reference/files" }
   ]
 }
