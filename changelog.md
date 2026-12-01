@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.732 — 2026-12-02
+
+### Improved
+
+- **Connect via API** shows one HTTP request and the instructions for your coding assistant. Developers call the REST API with plain HTTP requests: Revdoku has no SDK to install. See [API](/api).
+- **Logs** name the steps of your tickets in plain words: **Generated reply**, **Changed automatic drafts** and **Cleared saved AI answers**.
+
 ## 1.0.731 — 2026-12-01
 
 ### Added
