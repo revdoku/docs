@@ -30,30 +30,10 @@ Returns the project's site and its build state. publication is null when the pro
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getPublication({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_publication("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/publication" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -87,30 +67,10 @@ Publishes the project's files as its site, or republishes them. The build runs i
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.publishProject({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.publish_project("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `202`
 
@@ -169,32 +129,10 @@ Takes the site down. The project's files stay. The answer is the answer of every
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.unpublishProject({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.unpublish_project("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/publication" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -219,32 +157,10 @@ Returns the project's newest preview, of its files or of a branch, with its url 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getPublicationPreview({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_publication_preview("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/publication/preview" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -274,34 +190,7 @@ Makes a preview at a separate address for 24 hours. The site does not change. Wi
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-// A preview of one branch of the connected GitHub repository. Omit previewRequest to preview the project's files.
-const { data: listed } = await client.api.listGithubBranches({ projectId: 'prj_example' });
-console.log(listed.branches); // every branch except the connected branch
-const { data } = await client.api.previewProject({ projectId: 'prj_example', previewRequest: { branch: 'my-branch' } });
-console.log(data.publication.id, data.publication.url, data.publication.status);
-// Read client.api.getPublicationPreview({ projectId }) while status is 'queued' or 'processing'.
-```
-
-```python Python
-from revdoku import PreviewRequest, Revdoku
-
-client = Revdoku()
-# A preview of one branch of the connected GitHub repository. Omit preview_request to preview the project's files.
-listed = client.api.list_github_branches("prj_example")
-print(listed.data.branches)  # every branch except the connected branch
-response = client.api.preview_project("prj_example", preview_request=PreviewRequest(branch="my-branch"))
-publication = response.data.publication
-print(publication.id, publication.url, publication.status)
-# Read client.api.get_publication_preview("prj_example") while status is "queued" or "processing".
-```
-
-```sh cURL
+```sh
 # A preview of one branch of the connected GitHub repository. Send no body to preview the project's files.
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication/preview" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
@@ -310,8 +199,6 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication/previe
   "branch": "my-branch"
 }'
 ```
-
-</CodeGroup>
 
 **Response** `202`
 
@@ -346,32 +233,10 @@ Lists the 24-hour previews of the project, the newest first: the preview of its 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listPublicationPreviews({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_publication_previews("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/publication/previews" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -404,32 +269,10 @@ Returns the analytics of the project's site for a period. Without `section`, or 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getProjectAnalytics({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_project_analytics("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/analytics" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -592,30 +435,10 @@ Returns the settings of the project's site: the layout, search indexing, the bad
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getSiteSettings({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_site_settings("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -674,11 +497,11 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `primary_color` | string or null | no | The site color, such as #2563eb. White text on it needs a contrast of 4.5:1. docs.json colors.primary wins. Null: none. |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
 | `redirects` | array of object or null | no | The redirect rules, replaced as a whole. A wrong rule answers 422 INVALID_ARGUMENT with details.field redirects. Null removes them. |
-| `redirects[].from` (Python `var_from`) | string | yes | A path of the site that starts with /. A trailing * matches every path under it. |
+| `redirects[].from` | string | yes | A path of the site that starts with /. A trailing * matches every path under it. |
 | `redirects[].to` | string | yes | A path of the site or an https address. With a from that ends in *, a to that ends in /* gets the rest of the path. |
 | `redirects[].status` | integer: `301`, `302`, `307`, `308` | no | The HTTP status of the redirect. Default 301. |
 | `headers` | array of object or null | no | The header rules, replaced as a whole. A header name that is not allowed answers 422 INVALID_ARGUMENT with details.field headers. Null removes them. |
-| `headers[].for` (TypeScript `_for`) (Python `var_for`) | string | yes | A path of the site, or a prefix with /*. |
+| `headers[].for` | string | yes | A path of the site, or a prefix with /*. |
 | `headers[].headers` | object | yes | 1 to 30 headers by name. Allowed names: cache-control, content-security-policy, content-security-policy-report-only, x-frame-options, referrer-policy, permissions-policy, cross-origin-opener-policy, cross-origin-embedder-policy, cross-origin-resource-policy, the access-control-* headers, timing-allow-origin, link, vary, x-dns-prefetch-control, x-permitted-cross-domain-policies and x-ua-compatible. |
 | `analytics` | object or null | no | The analytics of the site. Only the fields sent change. Null removes every analytics setting. |
 | `analytics.enabled` | boolean or null | no | The site analytics. Null: on. |
@@ -686,35 +509,12 @@ Changes the fields that the body sends and returns every setting. null removes a
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.updateSiteSettings({
-  projectId: 'prj_example',
-  siteSettingsUpdate: {},
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, SiteSettingsUpdate
-
-client = Revdoku()
-response = client.api.update_site_settings("prj_example", SiteSettingsUpdate())
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 

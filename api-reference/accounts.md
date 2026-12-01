@@ -18,30 +18,10 @@ Works with every API key, including project-scoped keys. The answer is status: t
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getStatus();
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_status()
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/status" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -167,36 +147,12 @@ Requires an agency owner credential with client-account access.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.createClientAccount({
-  createClientAccountRequest: { name: 'Example client' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, CreateClientAccountRequest
-
-client = Revdoku()
-response = client.api.create_client_account(
-    CreateClientAccountRequest(name="Example client"),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/accounts" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"name": "Example client"}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 
@@ -230,30 +186,10 @@ Answers one resource, limits. Values come from the plan and account overrides. Z
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getAccountLimits();
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_account_limits()
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/account/limits" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 

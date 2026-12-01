@@ -25,37 +25,11 @@ Needs no API key.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { DefaultApi } from 'revdoku';
-
-// This operation needs no API key, so it uses the generated API class.
-const api = new DefaultApi();
-const { data } = await api.exchangeConnectionGrant({
-  exchangeConnectionGrantRequest: { grantToken: 'ONE_TIME_CODE' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import DefaultApi, ExchangeConnectionGrantRequest
-
-# This operation needs no API key, so it uses the generated API class.
-api = DefaultApi()
-response = api.exchange_connection_grant(
-    ExchangeConnectionGrantRequest(grant_token="ONE_TIME_CODE"),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/auth/grant/exchange" \
   -H "Content-Type: application/json" \
   -d '{"grant_token": "ONE_TIME_CODE"}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 

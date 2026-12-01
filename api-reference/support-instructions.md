@@ -29,32 +29,10 @@ Requires project read permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listSupportInstructions({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_support_instructions("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/support_instructions" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -134,41 +112,12 @@ Requires project write permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.createSupportInstruction({
-  projectId: 'prj_example',
-  supportInstructionCreateRequest: { title: 'Support', text: 'Hello from Revdoku.' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, SupportInstructionCreateRequest
-
-client = Revdoku()
-response = client.api.create_support_instruction(
-    "prj_example",
-    SupportInstructionCreateRequest(
-        title="Support",
-        text="Hello from Revdoku.",
-    ),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/support_instructions" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"title": "Support", "text": "Hello from Revdoku."}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 
@@ -233,40 +182,12 @@ Requires project write permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.updateSupportInstruction({
-  projectId: 'prj_example',
-  supportInstructionId: 'ins_example',
-  supportInstructionUpdateRequest: {},
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, SupportInstructionUpdateRequest
-
-client = Revdoku()
-response = client.api.update_support_instruction(
-    "prj_example",
-    "ins_example",
-    SupportInstructionUpdateRequest(),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/support_instructions/ins_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -292,33 +213,10 @@ Requires project write permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.deleteSupportInstruction({
-  projectId: 'prj_example',
-  supportInstructionId: 'ins_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.delete_support_instruction("prj_example", "ins_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/support_instructions/ins_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 

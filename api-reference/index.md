@@ -8,7 +8,7 @@ Requests go to `https://api.revdoku.com`. Every path starts with `/v1`, for exam
 
 Every answer has the envelope `{"success": true, "data": {...}}`, or `{"success": false, "error": {...}}` with a stable `error.code`. Most operations take `account_id`: the [API guide](/api) explains it, with authentication, lists and errors.
 
-[API guide](/api) · [Quickstart](/quickstart) · [TypeScript SDK](/sdks/typescript) · [Python SDK](/sdks/python) · [OpenAPI](/openapi.json)
+[API guide](/api) · [Quickstart](/quickstart) · [OpenAPI](/openapi.json)
 
 ## [Accounts](/api-reference/accounts)
 

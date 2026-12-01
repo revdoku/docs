@@ -30,33 +30,10 @@ Lists active projects by default, newest first. Counts and pages cover only proj
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.listProjects();
-for (const project of data.projects) {
-  console.log(project.id, project.title, project.email?.address);
-}
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.list_projects()
-for project in response.data.projects:
-    print(project.id, project.title, project.email.address if project.email else None)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -152,35 +129,12 @@ Waits until the address can receive email. Every project gets the address suppor
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-// Never retry automatically after an uncertain result. List projects first.
-const { data } = await client.createProject({ username: 'support', title: 'Support' });
-console.log(data.project.id, data.project.email?.address);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-# Never retry automatically after an uncertain result. List projects first.
-response = client.create_project(username="support", title="Support")
-project = response.data.project
-print(project.id, project.email.address if project.email else None)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"title": "Acme docs", "email": {"username": "acme-docs"}}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 
@@ -251,31 +205,10 @@ Reading never changes the project. Read address settings, emails and files throu
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.getProject({ projectId: 'prj_example' });
-console.log(data.project.title, data.project.email?.address);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.get_project("prj_example")
-project = response.data.project
-print(project.title, project.email.address if project.email else None)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -347,38 +280,12 @@ metadata must be a JSON object. It replaces the stored object; {} clears it. Sen
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.updateProject({
-  projectId: 'prj_example',
-  projectUpdate: { title: 'Support' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, ProjectUpdate
-
-client = Revdoku()
-response = client.api.update_project(
-    "prj_example",
-    ProjectUpdate(title="Support"),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"title": "Support"}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -402,35 +309,12 @@ Archived projects keep their files and emails and become read-only.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.archiveProject({
-  projectId: 'prj_example',
-  actionRequest: {},
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, ActionRequest
-
-client = Revdoku()
-response = client.api.archive_project("prj_example", ActionRequest())
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/archive" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -438,7 +322,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/archive" \
 | --- | --- | --- |
 | `project` | Project | A project holds one docs site: the files, the published site, the site analytics, and the support email address with its tickets. Name it with title (the address part of email.address when title is null). Use id in API calls. Fields as in [List projects](#list-projects). |
 
-Guide: [Delete a project](/api#delete-a-project)
+Guide: [Archive a project](/api#archive-a-project)
 
 ## Unarchive a project
 
@@ -456,35 +340,12 @@ Requires project-admin permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.unarchiveProject({
-  projectId: 'prj_example',
-  actionRequest: {},
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, ActionRequest
-
-client = Revdoku()
-response = client.api.unarchive_project("prj_example", ActionRequest())
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/unarchive" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
