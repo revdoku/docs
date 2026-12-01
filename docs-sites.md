@@ -96,7 +96,7 @@ Write links between your pages as on Mintlify, such as `/guides/setup` or a rela
 
 | Group | Files | What happens |
 | --- | --- | --- |
-| Never copied | Secrets and keys (`.env`, `.pem`, `credentials.*`), cloud and tool folders (`.aws`, `.ssh`), databases and logs, archives and programs, `.git`, `node_modules`, `.github/workflows`, and files above your plan's size limit | They never enter the project. **Settings** → **GitHub** lists the files that were too large. |
+| Never copied | Secrets and keys (`.env`, `.pem`, `credentials.*`), cloud and tool folders (`.aws`, `.ssh`), databases and logs, archives and programs, `.git`, `node_modules`, `.github/workflows`, and files above the size limit of your account | They never enter the project. **Settings** → **GitHub** lists the files that were too large. |
 | Copied, never published | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and other instructions for AI coding agents, dot files and dot folders (except `.well-known`), lock files and scripts | The project keeps them, but the site never serves them. |
 | Published | Every other file of the published folder: pages, images and the OpenAPI document | A page that `docs.json` does not list is not in the sidebar, but it still has an address and is in search. |
 

@@ -46,7 +46,6 @@
           "api-reference/authentication"
         ]
       },
-      { "group": "SDKs", "pages": ["sdks/typescript", "sdks/python"] },
       { "group": "MCP", "pages": ["mcp"] },
       { "group": "CLI", "pages": ["cli"] },
       { "group": "Resources", "pages": ["support", "changelog"] }
@@ -78,7 +77,7 @@
     { "source": "/docs", "destination": "/" },
     { "source": "/docs/quickstart", "destination": "/quickstart" },
     { "source": "/docs/coding-agents", "destination": "/coding-agents" },
-    { "source": "/docs/sdks/:slug*", "destination": "/sdks/:slug*" },
+    { "source": "/docs/sdks/:slug*", "destination": "/quickstart" },
     { "source": "/api/reference", "destination": "/api-reference" },
     { "source": "/api/reference/:slug*", "destination": "/api-reference/:slug*" },
     { "source": "/api-reference/emails", "destination": "/api-reference/tickets" },
@@ -90,9 +89,11 @@
     { "source": "/api-reference/buckets", "destination": "/api-reference/projects" },
     { "source": "/guides/bulk-uploads", "destination": "/api#github-repositories" },
     { "source": "/projects", "destination": "/api" },
-    { "source": "/guides/api-packages", "destination": "/sdks/typescript" },
+    { "source": "/guides/api-packages", "destination": "/quickstart" },
     { "source": "/knowledge-base", "destination": "/docs-sites" },
     { "source": "/guides/custom-email-domains", "destination": "/tickets#support-email" },
-    { "source": "/api-reference/articles", "destination": "/api-reference/files" }
+    { "source": "/api-reference/articles", "destination": "/api-reference/files" },
+    { "source": "/sdks/typescript", "destination": "/quickstart" },
+    { "source": "/sdks/python", "destination": "/quickstart" }
   ]
 }

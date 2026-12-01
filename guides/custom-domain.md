@@ -6,7 +6,7 @@ description: Serve your portal from your own domain, such as docs.acme.com. Add 
 
 Your portal starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `docs.acme.com` or `help.acme.com`. You need access to the DNS settings of the domain.
 
-[Pricing](https://app.revdoku.com/pricing) shows how many custom domains each plan includes.
+The number of custom domains is a limit of your account: see [Pricing](https://app.revdoku.com/pricing).
 
 ## Before you start
 
@@ -18,7 +18,7 @@ Your portal starts at `https://<name>.revdoku.net`. You can serve it from your o
 1. Open your project and select **Settings** → **Domain**.
 2. Enter the address, such as `docs.acme.com`, and select **Continue**.
 
-For a root domain, such as `acme.com`, or a `www.` name, the page offers to add the `www.` address too. The `www.` address needs a plan that includes it.
+For a root domain, such as `acme.com`, or a `www.` name, the page offers to add the `www.` address too.
 
 ## Step 2: Add the DNS records
 

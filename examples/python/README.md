@@ -1,6 +1,6 @@
 # Python examples
 
-These examples use direct HTTP calls with Python 3.10+ and `requests`. For the Python SDK (`pip install revdoku`), see the [Python SDK guide](https://support.revdoku.com/sdks/python).
+These examples use direct HTTP calls with Python 3.10+ and `requests`.
 
 ```sh
 python3 -m venv .venv
@@ -29,7 +29,7 @@ A ticket comes back when it gets a new message, so deduplicate downstream effect
 shared read status unchanged. Attachment download prints the saved byte count.
 
 Errors include the API's code and message. For 429 request rate limits, respect `Retry-After`; monthly
-allowances require waiting until reset or changing the plan. Never retry a write
+allowances require waiting until reset. Never retry a write
 blindly. Temporary attachment links expire after 15 minutes and take no API key.
 Use [the JavaScript/TypeScript examples](../) for a
 bounded retry recipe. The [ticket events](../#ticket-events) section of the shared guide covers

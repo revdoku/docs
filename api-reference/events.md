@@ -27,30 +27,10 @@ Requires project-admin permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getWebhook({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_webhook("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/webhook" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -83,38 +63,12 @@ Requires project-admin permission and a public HTTPS URL.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.setWebhook({
-  projectId: 'prj_example',
-  setWebhookRequest: { url: 'https://example.com/revdoku/webhook' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, SetWebhookRequest
-
-client = Revdoku()
-response = client.api.set_webhook(
-    "prj_example",
-    SetWebhookRequest(url="https://example.com/revdoku/webhook"),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X PUT "https://api.revdoku.com/v1/projects/prj_example/webhook" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"url": "https://example.com/revdoku/webhook"}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -141,30 +95,10 @@ Cancels queued deliveries. A delivery already in progress can finish. Returns th
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.deleteWebhook({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.delete_webhook("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/webhook" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -191,32 +125,10 @@ Requires project read permission.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getEventSubscription({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_event_subscription("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/events/subscription" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 

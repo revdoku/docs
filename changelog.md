@@ -119,7 +119,7 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Improved
 
-- The Revdoku docs are at [support.revdoku.com/docs](/). Links in the dashboard, the CLI and the SDKs open them there.
+- The Revdoku docs are at [docs.revdoku.com](/). Links in the dashboard and the CLI open them there.
 - Developers: the API guide and the examples show the support address that every project gets, `support@<project name>.revdoku.net`. See the [API guide](/api).
 
 ### Fixed

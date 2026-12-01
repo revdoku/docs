@@ -1,7 +1,7 @@
 # Revdoku documentation
 
-This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [support.revdoku.com](https://support.revdoku.com/):
-the guides, the API reference and the SDK, MCP and CLI guides. No other repository has a copy to edit.
+This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [docs.revdoku.com](https://docs.revdoku.com/):
+the guides, the API reference and the MCP and CLI guides. No other repository has a copy to edit.
 Revdoku publishes this repository as a docs site. Each push to `main` publishes the site again.
 A preview of another branch is made on request (the menu beside **Republish** in the dashboard) and lasts 24 hours.
 
@@ -17,18 +17,16 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `examples/` | Runnable JavaScript, TypeScript and Python examples with their checks. | Here |
 | `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Generated |
 | `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Generated |
-| `sdks/` | The TypeScript and Python SDK guides. | Generated |
 | `cli.md` | The CLI guide. | Generated |
 
 ## Generated files
 
-Do not edit `openapi.json`, `api-reference/`, `sdks/` or `cli.md` by hand. The Revdoku application generates them:
+Do not edit `openapi.json`, `api-reference/` or `cli.md` by hand. The Revdoku application generates them:
 
 | File | Generated from |
 | --- | --- |
 | `openapi.json` | The OpenAPI document of the API. |
-| `api-reference/` | The OpenAPI document, with the SDK call of each operation. |
-| `sdks/typescript.md`, `sdks/python.md` | The READMEs of the `revdoku` packages on npm and PyPI. |
+| `api-reference/` | The OpenAPI document. |
 | `cli.md` | The README of the `revdoku` command-line tool. |
 
 The next generation replaces a change that you make in these files. To change one of them, change its source in the application.
@@ -50,7 +48,7 @@ For questions, email [support@revdoku.com](mailto:support@revdoku.com).
 
 ## Examples
 
-`examples/` holds runnable JavaScript, TypeScript and Python examples that call the Revdoku API directly, without an SDK.
+`examples/` holds runnable JavaScript, TypeScript and Python examples that call the Revdoku API directly, with plain HTTP requests.
 The examples live only in this repository. Start with [examples/README.md](examples/README.md).
 
 Run the checks after each change to an example:

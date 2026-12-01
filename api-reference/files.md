@@ -34,33 +34,10 @@ Lists current files with their real paths: _docs/ holds the docs: the copy of th
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.listFiles({ projectId: 'prj_example' });
-for (const file of data.files) {
-  console.log(file.id, file.path);
-}
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.list_files("prj_example")
-for file in response.data.files:
-    print(file.id, file.path)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/files" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -199,35 +176,12 @@ Writes, changes and deletes files of _docs/ in one commit on a revdoku/ branch o
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.writeDocs({
-  projectId: 'prj_example',
-  docsWriteRequest: {},
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, DocsWriteRequest
-
-client = Revdoku()
-response = client.api.write_docs("prj_example", DocsWriteRequest())
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 
@@ -274,34 +228,11 @@ Returns file metadata only. Read content with the download endpoint. The disposi
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getFileByPath({
-  projectId: 'prj_example',
-  path: 'notes/todo.txt',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_file_by_path("prj_example", path="notes/todo.txt")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -G "https://api.revdoku.com/v1/projects/prj_example/files/by_path" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   --data-urlencode "path=notes/todo.txt"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -326,33 +257,10 @@ Answers the file with its current version. Read the content with the download op
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getFile({
-  projectId: 'prj_example',
-  fileId: 'df_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_file("prj_example", "df_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -379,33 +287,10 @@ Returns a temporary link. Send version_id for an older version. disposition deci
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getFileDownload({
-  projectId: 'prj_example',
-  fileId: 'df_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_file_download("prj_example", "df_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/download" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -456,33 +341,10 @@ Newest first.
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listFileVersions({
-  projectId: 'prj_example',
-  fileId: 'df_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_file_versions("prj_example", "df_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/versions" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -507,30 +369,10 @@ Returns the newest website scan of the project, or null when it has none. After 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getWebsiteScan({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_website_scan("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -538,7 +380,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
 | --- | --- | --- |
 | `website_scan` | WebsiteScan or null |  |
 
-Guide: [Articles from a website](/api#articles-from-a-website)
+Guide: [Docs from a website](/api#docs-from-a-website)
 
 ## Scan a website for docs pages
 
@@ -561,38 +403,12 @@ Starts a scan in the background: Revdoku reads the public pages of a website, an
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.startWebsiteScan({
-  projectId: 'prj_example',
-  websiteScanRequest: { urls: ['example'] },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, WebsiteScanRequest
-
-client = Revdoku()
-response = client.api.start_website_scan(
-    "prj_example",
-    WebsiteScanRequest(urls=["example"]),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"urls": ["example"]}'
 ```
-
-</CodeGroup>
 
 **Response** `202`
 
@@ -617,7 +433,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
 | `credits.price` | integer or null | The credits of work that pays later: a draft when it is written; a publish or a preview when a new version goes live, for each started 100 pages of the site. For a publish it is the price for the pages of the last build of the site, or of one step (100 pages) when no build is known: the build pays for its own pages. Null for an action that pays nothing later. |
 | `credits.left` | integer | The account's balance now. |
 
-Guide: [Articles from a website](/api#articles-from-a-website)
+Guide: [Docs from a website](/api#docs-from-a-website)
 
 ## Stop the website scan
 
@@ -633,30 +449,10 @@ Stops the scan that runs and returns its ID. The pages that it wrote stay, and a
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.stopWebsiteScan({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.stop_website_scan("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -665,4 +461,4 @@ curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
 | `deleted` | boolean `true` |  |
 | `id` | string | ID of the deleted resource. A webhook delete returns the project ID. |
 
-Guide: [Articles from a website](/api#articles-from-a-website)
+Guide: [Docs from a website](/api#docs-from-a-website)

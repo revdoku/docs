@@ -1,11 +1,11 @@
 # Revdoku API examples
 
-Runnable examples that call the Revdoku API directly, without the SDK: create a project, read
+Runnable examples that call the Revdoku API directly, with plain HTTP requests: create a project, read
 support tickets, follow ticket events and download attachments.
 Choose [JavaScript](./javascript/), [TypeScript](./typescript/) or [Python](./python/).
 The JavaScript files are generated from the TypeScript source and have no runtime
 package dependencies. Every Node.js example uses native fetch.
-For the SDK (`npm install revdoku`), start with the [quickstart](https://support.revdoku.com/quickstart).
+For the first steps with the API, see the [quickstart](https://docs.revdoku.com/quickstart).
 
 ## Setup
 
@@ -92,8 +92,8 @@ python3 test/python_receiver_test.py
 ```
 
 Tests use fixtures and make no network calls. Changes belong in TypeScript;
-commit the matching generated JavaScript. See the [API guide](https://support.revdoku.com/api) and the
-[OpenAPI document](https://support.revdoku.com/openapi.json) for the complete API.
+commit the matching generated JavaScript. See the [API guide](https://docs.revdoku.com/api) and the
+[OpenAPI document](https://docs.revdoku.com/openapi.json) for the complete API.
 
 ## Python
 
@@ -102,7 +102,7 @@ tickets and download a selected attachment.
 
 ## HIPAA and high-security accounts
 
-The ticket reading and download examples support these accounts. See the [account-mode details](https://support.revdoku.com/api#hipaa-and-high-security-accounts).
+The ticket reading and download examples support these accounts. See the [account-mode details](https://docs.revdoku.com/api#hipaa-and-high-security-accounts).
 
 ## Ticket events
 
@@ -118,7 +118,7 @@ The Python webhook receiver needs Flask. Install it first:
 pip install flask requests
 ```
 
-Export the `.env` values in your shell for Python. Set a project and authorized account explicitly. These are ordinary HTTP/WebSocket examples; no Revdoku SDK is required.
+Export the `.env` values in your shell for Python. Set a project and authorized account explicitly. These are ordinary HTTP/WebSocket examples.
 
 For webhooks, expose port 8080 through your HTTPS reverse proxy, then configure that HTTPS `/webhook` URL with the CLI or API. Save the returned secret as `REVDOKU_WEBHOOK_SECRET` and restart the receiver. The examples verify the raw body, timestamp (five-minute tolerance), and signature before reading the message. Duplicate event IDs are recorded locally; keep `.revdoku-examples/` private and persistent. Each example is designed for one process. Production applications with multiple workers should use their existing database/queue for deduplication and acknowledge promptly after durable acceptance. Deduplicate downstream effects by message ID; delivery is at least once.
 

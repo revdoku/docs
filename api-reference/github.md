@@ -32,30 +32,10 @@ Returns the GitHub accounts and organizations where a person installed the Revdo
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listGithubInstallations();
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_github_installations()
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/account/github/installations" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -112,30 +92,10 @@ Returns the repositories that one connected GitHub account lets Revdoku read, A-
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listGithubRepositories({ installationId: 1 });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_github_repositories(1)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/account/github/installations/1/repositories" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -147,7 +107,7 @@ curl "https://api.revdoku.com/v1/account/github/installations/1/repositories" \
 | `repositories[].name` | string | Pass as repo_name. |
 | `repositories[].full_name` | string |  |
 | `repositories[].default_branch` | string |  |
-| `repositories[].private` (TypeScript `_private`) | boolean |  |
+| `repositories[].private` | boolean |  |
 | `repositories[].archived` | boolean |  |
 | `repositories[].html_url` | string (uri) or null |  |
 | `pagination` | Pagination | One page of a list. Request the next page with cursor=next_cursor and the same filters. Cursors are opaque strings: do not build or decode them. Fields as in [List connected GitHub accounts](#list-connected-github-accounts). |
@@ -173,32 +133,10 @@ Reads the file list of one branch and answers what it holds: the folders with do
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.scanGithubRepository({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.scan_github_repository("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/github/scan" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -259,30 +197,10 @@ Returns the project's GitHub repository and the status of its copy. github is nu
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getGithubSync({ projectId: 'prj_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_github_sync("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/github" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -354,38 +272,12 @@ Makes the project's files a read-only copy of one branch of a repository, or of 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.connectGithubRepository({
-  projectId: 'prj_example',
-  githubConnect: { repoOwner: 'example', repoName: 'example' },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, GithubConnect
-
-client = Revdoku()
-response = client.api.connect_github_repository(
-    "prj_example",
-    GithubConnect(repo_owner="example", repo_name="example"),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/github" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"repo_owner": "example", "repo_name": "example"}'
 ```
-
-</CodeGroup>
 
 **Response** `201`
 
@@ -438,38 +330,12 @@ Sets auto_publish: whether the site publishes again after each sync. Needs an ac
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.updateGithubSync({
-  projectId: 'prj_example',
-  githubSyncSettings: { autoPublish: true },
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku, GithubSyncSettings
-
-client = Revdoku()
-response = client.api.update_github_sync(
-    "prj_example",
-    GithubSyncSettings(auto_publish=True),
-)
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/github" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"auto_publish": true}'
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -493,32 +359,10 @@ Stops the sync. The project keeps its files and its site. A later read shows the
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.disconnectGithubRepository({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.disconnect_github_repository("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/github" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -543,32 +387,10 @@ Copies new commits of the branch now and tries a failed sync again. Pushes sync 
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.syncGithubRepository({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.sync_github_repository("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/github/sync" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `202`
 
@@ -594,32 +416,10 @@ Returns the branches of the project's GitHub repository, without the linked bran
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listGithubBranches({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_github_branches("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/github/branches" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
@@ -658,32 +458,10 @@ Returns the links that a person opens to add a GitHub account or organization to
 
 **Example**
 
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getGithubSetupLink({
-  projectId: 'prj_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_github_setup_link("prj_example")
-print(response.data)
-```
-
-```sh cURL
+```sh
 curl "https://api.revdoku.com/v1/projects/prj_example/github/setup_link" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-</CodeGroup>
 
 **Response** `200`
 
