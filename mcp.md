@@ -55,7 +55,7 @@ Add a remote MCP server with the URL `https://mcp.revdoku.com` and the Streamabl
 
 </Tabs>
 
-On the approval page, choose the projects and the permission of the app. Change or remove each connection later in **Account Settings** → **Access**. Your plan limits the number of AI app connections: see [Pricing](https://app.revdoku.com/pricing).
+On the approval page, choose the projects and the permission of the app. Change or remove each connection later in **Account Settings** → **Access**. The number of AI app connections is a limit of your account: see [Pricing](https://app.revdoku.com/pricing).
 
 ## Try it
 

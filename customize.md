@@ -5,8 +5,6 @@ description: Change the layout, colors, header and footer of your portal, and it
 
 Changes of the appearance, the header and footer, and the general settings show on your portal after the next publish. Select **Republish** at the top of the page.
 
-The layout, the color, the icon, your own header and footer links, the Copy options and the tweaks are part of advanced customization: see [Pricing](https://app.revdoku.com/pricing). Without it, your portal uses the settings of your `docs.json`.
-
 ## Custom domain
 
 Your portal starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `help.acme.com`. Open **Settings** → **Domain** and follow its three steps: see [Connect your own domain](/guides/custom-domain).
@@ -20,7 +18,7 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Tab | What you set |
 | --- | --- |
 | Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The primary color of links and buttons: white text must be easy to read on it. The icon of the site. |
-| Top announcement | One line at the top of every page, such as news or a sale. Needs a paid plan. |
+| Top announcement | One line at the top of every page, such as news or a sale. |
 | Copy options | The items of the **Copy page** button beside the title of each page, such as **View as Markdown** or **Open in ChatGPT**. |
 | Tweaks | Small additions to your pages, such as **Open images on click in a popup**. |
 
@@ -41,7 +39,7 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Setting | What it does |
 | --- | --- |
 | Name | The name of your portal. It is also the sender name of your replies. |
-| Show Revdoku badge | The small "published with Revdoku" link. Some plans can hide it: see [Pricing](https://app.revdoku.com/pricing). |
+| Show Revdoku badge | The small "published with Revdoku" link. |
 | Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
 | Unpublish site… | Takes the portal offline. Your files, settings and domain stay. |
 

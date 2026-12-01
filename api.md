@@ -10,7 +10,6 @@ The REST API does what the dashboard does for a portal: create projects, connect
 | Base URL | `https://api.revdoku.com/v1` |
 | Authentication | `Authorization: Bearer YOUR_API_KEY` |
 | Request body | JSON, with `Content-Type: application/json` |
-| SDKs | `npm install revdoku` ([TypeScript](/sdks/typescript)) and `pip install revdoku` ([Python](/sdks/python)) |
 
 New to the API? Start with the [API quickstart](/quickstart).
 
@@ -55,8 +54,6 @@ Every answer is JSON with the same envelope:
 | Day | `YYYY-MM-DD` in the account's time zone. The name is `date` or ends in `_on`. |
 | Duration | Seconds. The name ends in `_seconds`. |
 | ID | A string with a prefix, such as `prj_`, `tkt_` or `eml_`. Never build an ID yourself. |
-
-The SDKs use the same names: snake_case in Python and camelCase in TypeScript (`next_cursor` is `nextCursor`).
 
 ### Account selection
 
@@ -120,7 +117,7 @@ An error has a stable `code`, a readable `message` and `details` with what you n
 | `401` | `UNAUTHORIZED` | Check the API key. |
 | `402` | `INSUFFICIENT_CREDITS` | The account has too few credits. Nothing changed. |
 | `403` | `PROJECT_PERMISSION_DENIED`, `FORBIDDEN` | The key cannot do this. Use a key with the right scope. |
-| `403` | `PROJECT_LIMIT_REACHED` and other plan limits | `details.upgrade_url` links to the pricing page. |
+| `403` | `PROJECT_LIMIT_REACHED` and other limits of the account | `details.upgrade_url` links to the pricing page. |
 | `404` | `NOT_FOUND` | The resource does not exist, or the key cannot see it. |
 | `409` | `…_IN_PROGRESS`, `…_CONFLICT` | Read the resource again, then decide. |
 | `422` | `INVALID_ARGUMENT` | `details.field` names the wrong field. |
@@ -133,45 +130,15 @@ The reference lists the errors of each operation. The OpenAPI schema `ErrorCode`
 
 - A `429` or `503` with `Retry-After`: wait that many seconds, then send the request again.
 - Never repeat these automatically after an unknown result: creating a project, connecting a repository, publishing, starting a scan or a draft, and sending a reply. Read the resource first.
-- A plan limit is not a short wait. Give `details.upgrade_url` to the person who manages the account.
-
-### Errors in the SDKs
-
-An error answer raises `RevdokuError`, with `status`, `code`, `message`, `details`, the request ID and `Retry-After` in seconds. A network or timeout failure raises the runtime's own error: `FetchError` in Node, a urllib3 exception in Python.
-
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku, RevdokuError } from 'revdoku';
-
-const client = new Revdoku();
-try {
-  await client.getProject({ projectId: 'prj_example' });
-} catch (error) {
-  if (!(error instanceof RevdokuError)) throw error; // network error or timeout
-  console.error(error.status, error.code, error.message, error.requestId, error.retryAfter);
-}
-```
-
-```python Python
-from revdoku import Revdoku, RevdokuError
-
-client = Revdoku()
-try:
-    client.get_project("prj_example")
-except RevdokuError as error:
-    print(error.status, error.code, error.message, error.request_id, error.retry_after)
-```
-
-</CodeGroup>
+- A limit of the account is not a short wait. Give `details.upgrade_url` to the person who manages the account.
 
 ## Accounts
 
-`GET /v1/status` shows the key, its account and the accounts that it reaches. `GET /v1/account/limits` shows the limits of the plan. See the [Accounts reference](/api-reference/accounts).
+`GET /v1/status` shows the key, its account and the accounts that it reaches. `GET /v1/account/limits` shows the limits of the account. See the [Accounts reference](/api-reference/accounts).
 
 ### Client accounts
 
-An agency creates a client account with `POST /v1/accounts`: send `name`, and optionally `client_name`. A client account shares the agency's plan and credits, and keeps its own projects and members.
+An agency creates a client account with `POST /v1/accounts`: send `name`, and optionally `client_name`. A client account shares the agency's limits and credits, and keeps its own projects and members.
 
 ### Limits
 
@@ -179,7 +146,7 @@ An agency creates a client account with `POST /v1/accounts`: send `name`, and op
 
 ### Credits
 
-`limits.credit_balance` has the credits that the account has (`left`), the credits that the plan gives each month (`monthly`) and the next refill (`next_refill_at`).
+`limits.credit_balance` has the credits that the account has (`left`), the credits that the account gets each month (`monthly`) and the next refill (`next_refill_at`).
 
 An action that uses credits answers `data.credits`: `used` (spent by this request), `price` (what work that finishes later will use, such as a publish) and `left`. Without enough credits, the action answers `402 INSUFFICIENT_CREDITS` and does nothing. [Pricing](https://app.revdoku.com/pricing.json) lists the credits of each action.
 
@@ -191,26 +158,12 @@ A project is one support portal. See [What is a project](/what-is-a-project) and
 
 The setup after signup creates the first project. Create another only when you need a second portal.
 
-<CodeGroup>
-
-```ts TypeScript
-const { data } = await client.createProject({ username: 'acme', title: 'Acme' });
-console.log(data.project.id, data.project.email.address); // support@acme.revdoku.net
-```
-
-```python Python
-project = client.create_project(username="acme", title="Acme").data.project
-print(project.id, project.email.address)  # support@acme.revdoku.net
-```
-
-```sh cURL
+```sh
 curl -X POST https://api.revdoku.com/v1/projects \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"title": "Acme", "email": {"username": "acme"}}'
 ```
-
-</CodeGroup>
 
 - `email.username` is the name of the project. It names the support address (`support@acme.revdoku.net`) and the site (`acme.revdoku.net`). Use 3 to 63 lowercase letters, digits and single hyphens. A name in use answers `409 EMAIL_ALREADY_EXISTS`.
 - Without a username, Revdoku takes the name of the title, or makes one, such as `clever-otter`.
@@ -221,7 +174,7 @@ curl -X POST https://api.revdoku.com/v1/projects \
 
 `PATCH /v1/projects/{project_id}` changes `title`, `description` and `metadata` (your own JSON object, which replaces the stored one). Send `expected_metadata_version` to protect `metadata` from a concurrent change. Site settings have their own operation: see [Site settings](#site-settings).
 
-### Delete a project
+### Archive a project
 
 The API archives a project and brings it back: `POST /v1/projects/{project_id}/archive` and `POST …/unarchive`. An archived project keeps its files and tickets, and its support address stops receiving email.
 
@@ -245,37 +198,11 @@ A ticket is one conversation with a customer. It starts with a message from the 
 
 A ticket comes back when it gets a new message, so deduplicate by message ID. To get an event in place of polling, see [Webhooks and live subscriptions](#webhooks-and-live-subscriptions).
 
-<CodeGroup>
-
-```ts TypeScript
-let updatedAfter: Date | undefined = await loadLastCheck(); // your storage; undefined on the first run
-for (;;) {
-  const { data } = await client.listTickets({ projectId, updatedAfter });
-  for (const ticket of data.tickets) {
-    await handle(ticket); // read its messages; skip the message IDs that you handled
-    if (!updatedAfter || ticket.updatedAt > updatedAfter) updatedAfter = ticket.updatedAt;
-  }
-  await saveLastCheck(updatedAfter);
-  if (!data.pagination.hasMore) await new Promise(resolve => setTimeout(resolve, 30_000));
-}
+```sh
+# Send the newest updated_at that you saw. Leave updated_after out on the first run.
+curl -s "https://api.revdoku.com/v1/projects/prj_example/tickets?updated_after=2026-11-24T17:38:29.123456Z" \
+  -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
-
-```python Python
-import time
-
-updated_after = load_last_check()  # your storage; None on the first run
-while True:
-    page = client.list_tickets(project_id, updated_after=updated_after).data
-    for ticket in page.tickets:
-        handle(ticket)  # read its messages; skip the message IDs that you handled
-        if updated_after is None or ticket.updated_at > updated_after:
-            updated_after = ticket.updated_at
-    save_last_check(updated_after)
-    if not page.pagination.has_more:
-        time.sleep(30)
-```
-
-</CodeGroup>
 
 ### Download an attachment
 
@@ -283,32 +210,18 @@ while True:
 2. Request a download link: `GET …/messages/{message_id}/attachments/{attachment_id}`.
 3. Fetch `data.download.url` without your API key, within 15 minutes.
 
-The SDK method `downloadAttachment` (`download_attachment`) does steps 2 and 3 and returns the bytes. The file name comes from the sender: never use it as a local path without a check.
+The file name comes from the sender: never use it as a local path without a check.
 
 ### Reply to a ticket
 
 A reply goes to the customer of the ticket, from the project's support address. Revdoku sends only replies: there is no `to` or `cc`.
 
-<CodeGroup>
-
-```ts TypeScript
-const { data } = await client.replyToTicket({ projectId, ticketId: 'tkt_example', text: 'Thanks! Here is how to reset it…' });
-console.log(data.message.id, data.message.delivery?.status);
-```
-
-```python Python
-sent = client.reply_to_ticket(project_id, "tkt_example", "Thanks! Here is how to reset it…").data.message
-print(sent.id, sent.delivery.status if sent.delivery else None)
-```
-
-```sh cURL
+```sh
 curl -X POST https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example/messages \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"text": "Thanks! Here is how to reset it…"}'
 ```
-
-</CodeGroup>
 
 - The answer is `202` with the sent `message` and `credits`. Check `delivery.status` later: `sent`, `failed` or `uncertain`.
 - After a timeout or an `uncertain` status, never send again: list the ticket's messages first.
@@ -349,9 +262,9 @@ The [Files reference](/api-reference/files) lists the operations. To read a file
 
 A write never publishes. Publish the site to show it.
 
-### Articles from a website
+### Docs from a website
 
-A website scan reads the public pages of a website, and an AI writes one docs page, an article, for each page into `_docs/`. It works for a project without a connected repository: with one, the answer is `409 SYNCED_COPY_READ_ONLY`.
+A website scan reads the public pages of a website, and an AI writes one docs page for each page into `_docs/`. It works for a project without a connected repository: with one, the answer is `409 SYNCED_COPY_READ_ONLY`.
 
 1. Start the scan: `POST /v1/projects/{project_id}/website_scan` with `urls`. One address reads that page and the pages that it links. Two or more addresses read exactly those pages.
 2. Read `GET …/website_scan` until `status` is `ready` or `failed`.

@@ -10,10 +10,10 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 | Channel | How it works |
 | --- | --- |
 | Contact form | **Contact us** in Ask, the **Support** button in the header of your portal, and the [website widget](/widget). The visitor enters an email address and a message. |
-| Email | An email to your support address, such as `support@acme.revdoku.net`. On a plan without the email inbox, an email comes in only when it answers one of your replies. |
-| Forwarded email | A member of your team forwards a customer's email to the support address. The ticket is from the customer. On plans with forwarded emails. |
+| Email | An email to your support address, such as `support@acme.revdoku.net`. |
+| Forwarded email | A member of your team forwards a customer's email to the support address. The ticket is from the customer. |
 
-[Pricing](https://app.revdoku.com/pricing) shows what each plan includes.
+For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Contact form
 
@@ -27,7 +27,7 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 | Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
 | Nothing | No **Contact us** and no **Support** button. |
 
-Some choices need a paid plan: see [Pricing](https://app.revdoku.com/pricing). A change shows on your portal after the next publish. Select **Republish** at the top of the page.
+A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 
 ## Answer a ticket
 
@@ -42,14 +42,14 @@ Some choices need a paid plan: see [Pricing](https://app.revdoku.com/pricing). A
 | Pending | You replied. The ticket waits for the customer. |
 | Solved | Done. A new message from the customer opens it again. |
 
-Your reply comes from your support address, with the project's name as the sender. Its subject starts with the ticket number, such as `[#12]`. On some plans, each reply ends with a line that names Revdoku. Each sent reply uses credits.
+Your reply comes from your support address, with the project's name as the sender. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku. Each sent reply uses credits.
 
 ## The AI reply drafter
 
 The AI reply drafter writes a draft from your docs and your instructions. It never sends anything: a person reads each draft and sends it.
 
 - **Generate reply** in the reply box asks for a draft of the open ticket. When it can write none, it says why, such as "no answer found in the docs".
-- On plans with automatic drafts, turn on **Automatic** in **Settings** → **Tickets**. A draft then waits in each new ticket.
+- For a draft in each new ticket, turn on **Automatic** in **Settings** → **Tickets**.
 
 Each draft uses credits. The ticket shows which pages and instructions the draft used.
 
@@ -61,14 +61,14 @@ An instruction is a short rule or fact of your team that the drafter follows: th
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
-Only the AI reply drafter reads the instructions. Visitors and the AI Support Agent of your portal never see them. Your plan limits their number and their length: see [Pricing](https://app.revdoku.com/pricing). To set the tone of the answers on your portal, use the character in [Ask](/ask#settings).
+Only the AI reply drafter reads the instructions. Visitors and the AI Support Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone of the answers on your portal, use the character in [Ask](/ask#settings).
 
 ## Support email
 
 **Settings** → **Support email** shows the support address of the project, such as `support@acme.revdoku.net`, and whether it receives email. The address follows the name of your portal: when you change the `revdoku.net` address of the portal, the support address moves with it, and the earlier address keeps receiving.
 
 - **Pause receiving…** stops new email for the project. Your tickets stay.
-- **Forwarding** lets your team forward customer emails to the support address, on plans with forwarded emails.
+- **Forwarding** lets your team forward customer emails to the support address.
 
 ## Keep your inbox clean
 

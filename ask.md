@@ -35,7 +35,7 @@ Open **Settings** → **Search & Ask**. It has three tabs.
 | Ask panel layout | Title | The title of the Ask panel: Support, Questions or Ask. |
 | Starter questions | — | The questions that the panel shows first. See below. |
 
-The character and the title are part of advanced customization: see [Pricing](https://app.revdoku.com/pricing). A change shows on your portal after the next publish. Select **Republish** at the top of the page.
+A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 
 ## Starter questions
 

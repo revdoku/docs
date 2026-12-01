@@ -20,7 +20,7 @@ The **Overview** of a project shows the traffic of each audience against the per
 | Feedback | The answers to "Was this page helpful?", with the comments. |
 | Errors | The addresses that people and bots asked for and that do not exist. |
 
-The buttons above a page turn each audience on or off. Some plans show only the last days of history: see [Pricing](https://app.revdoku.com/pricing).
+The buttons above a page turn each audience on or off. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Find what your docs miss
 
