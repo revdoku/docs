@@ -1,16 +1,16 @@
 ---
 title: Docs for AI agents
-description: Every public portal has an MCP server, llms.txt and a Markdown copy of each page, so that AI apps read your docs.
+description: Every portal has an MCP server, llms.txt and a Markdown copy of each page, so that AI apps read your docs.
 ---
 
-People ask ChatGPT, Claude and coding agents about your product. Every public portal gives those AI apps your docs, without sign-in.
+People ask ChatGPT, Claude and coding agents about your product. Every portal gives those AI apps your docs, without sign-in.
 
 | Address | What it gives |
 | --- | --- |
 | `<portal>/mcp` | An MCP server with three read-only tools: `search_docs`, `read_page` and `list_pages`. |
 | `<portal>/llms.txt` | The pages by section, with a summary of each page. |
 | `<portal>/llms-full.txt` | Every page in one file. |
-| `<page>.md` | The Markdown of one page: its address with `.md` in place of the last slash, such as `/docs/guides/setup.md`. |
+| `<page>.md` | The Markdown of one page: its address with `.md` in place of the last slash, such as `/guides/setup.md`. |
 | `<portal>/_revdoku/search?q=` | Search results as JSON. |
 | `<portal>/.well-known/mcp` | The discovery document that names the MCP server. |
 
@@ -28,10 +28,10 @@ The page menu beside the title of each page also has **Copy MCP server URL**.
 
 ## What AI agents can read
 
-The MCP server reads only the published pages of your portal: your docs and your articles. It never reads private notes, articles marked **Do not publish** or support tickets.
+The MCP server reads only the published pages of your portal. It never reads support tickets, internal notes or the instructions of the AI reply drafter. A page that you keep off the site is not there either: see [Keep a page off the site](/docs-sites#keep-a-page-off-the-site).
 
 Too many requests from one network get `429` with `Retry-After`. **Analytics** shows which AI agents read your docs, and what they search.
 
 ## Manage your projects from an AI app
 
-The MCP server of a portal only reads its docs. To let an AI app publish your portal, write articles or answer tickets, connect the Revdoku MCP server: see [MCP](/mcp).
+The MCP server of a portal only reads its docs. To let an AI app publish your portal, edit your docs or answer tickets, connect the Revdoku MCP server: see [MCP](/mcp).

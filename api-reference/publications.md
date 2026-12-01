@@ -67,7 +67,7 @@ Guide: [Sites](/api#sites)
 
 `POST /v1/projects/{project_id}/publication`
 
-Publishes the project's files as its site, or republishes them. The build runs in the background: get the site until status is ready or failed. A project with one article in _kb/public/ and no repository publishes too. A first publish before the first copy of the connected GitHub repository is done builds nothing yet: the answer has status queued with waiting_for github_sync, and the site publishes when the copy finishes. A publish with its own access, or of a link whose auto_publish is off, does not wait: it returns 409 GITHUB_SYNC_PENDING, and the client publishes again after the copy. While a publish or an unpublish of the site runs, the answer is 409 PUBLICATION_PUBLISH_IN_PROGRESS with details.status: read the site until status is ready or failed. A copy that failed returns 409 GITHUB_SYNC_FAILED, and a project with nothing to publish returns 422 PUBLICATION_NOTHING_TO_PUBLISH. A publish of a connected repository without a live site checks the copied folder: when it looks like source code, not like a docs site or a static site, the answer is 409 PUBLICATION_SOURCE_CODE and nothing is built, because a site serves every file of the folder. Scan the repository for a docs folder, or send confirm_source_code: true after a person agrees. A first publish that waits for the first copy is checked when the copy is done: the site then reads status failed with error.code PUBLICATION_SOURCE_CODE. A refused publish changes nothing, also not support. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.
+Publishes the project's files as its site, or republishes them. The build runs in the background: get the site until status is ready or failed. A project without a repository publishes the docs in _docs/. A first publish before the first copy of the connected GitHub repository is done builds nothing yet: the answer has status queued with waiting_for github_sync, and the site publishes when the copy finishes. A publish of a link whose auto_publish is off does not wait: it returns 409 GITHUB_SYNC_PENDING, and the client publishes again after the copy. While a publish or an unpublish of the site runs, the answer is 409 PUBLICATION_PUBLISH_IN_PROGRESS with details.status: read the site until status is ready or failed. A copy that failed returns 409 GITHUB_SYNC_FAILED, and a project with nothing to publish returns 422 PUBLICATION_NOTHING_TO_PUBLISH. A publish of a connected repository without a live site checks the copied folder: when it looks like source code, not like a docs site or a static site, the answer is 409 PUBLICATION_SOURCE_CODE and nothing is built, because a site serves every file of the folder. Scan the repository for a docs folder, or send confirm_source_code: true after a person agrees. A first publish that waits for the first copy is checked when the copy is done: the site then reads status failed with error.code PUBLICATION_SOURCE_CODE. A refused publish changes nothing, also not support. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.
 
 **Parameters**
 
@@ -79,13 +79,11 @@ Publishes the project's files as its site, or republishes them. The build runs i
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `access_mode` | string: `public`, `password`, `require_email` | no | Who can open the site. Omit to keep the current setting. Sites are public: password and require_email return 422 PUBLICATION_ACCESS_MODE_INVALID unless Revdoku turned on private sites for the account. |
-| `password` | string | no | Password for access_mode password, 8 to 128 characters. Omit to generate one. |
-| `email_allowlist` | array of string or null | no | For access_mode require_email: the email addresses and domains (example.com) that the email-code gate admits. Omit to keep the list. Null or [] removes it. A list needs access_mode require_email (422 INVALID_ARGUMENT). |
 | `support` | object or null | no | How visitors of the site reach a person, as publication.support. Omit or null to keep the current setting. The publish saves it and applies it. |
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Without handoff, a link_url means link. |
-| `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A Free plan takes a github.com page of the connected repository's owner. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
+| `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link needs a paid plan: on Free the answer is 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
 | `confirm_source_code` | boolean | no | True publishes a repository folder that looks like source code. A first publish of such a folder (no live site yet) answers 409 PUBLICATION_SOURCE_CODE without it. Send it only after a person agrees that every file of the folder is public. Default false. |
+| `branch` | string | no | A revdoku/ branch of the docs edits (POST /v1/projects/{project_id}/files). Its edits go to the live branch with one commit, or through a pull request when the repository requires one. Takes no other field. Never retried by a client. |
 
 **Example**
 
@@ -124,11 +122,9 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
 | `publication.preview` | boolean | True for a 24-hour preview. |
 | `publication.branch` | string or null | The branch of the connected GitHub repository that a branch preview shows. Null for the site and for a preview of the project's files. |
 | `publication.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |
-| `publication.waiting_for` | string: `github_sync` or null | Why a queued publish waits. github_sync: a first publish that was asked before the first copy of the GitHub repository was done; the site publishes when the copy finishes. |
+| `publication.waiting_for` | string: `github_sync`, `github_review` or null | Why a queued publish waits. github_sync: the site publishes when the copy of the GitHub repository finishes (a first publish asked before the first copy, or a publish of a branch that was committed to the live branch). github_review: a publish of a branch waits for the review of its pull request (pull_request). |
+| `publication.pull_request` | object or null | The pull request of a publish of a branch that waits for its review. Null in every other answer. Fields: `number`, `url`. |
 | `publication.live` | boolean | True while the site serves visitors. |
-| `publication.access_mode` | string: `public`, `password`, `require_email` | Who can open the site. |
-| `publication.password_configured` | boolean | True when a password protects the site. |
-| `publication.email_allowlist` | array of string or null | The addresses and domains that the email-code gate admits, as the publish takes them. Null without a list, and for a connection that may not read it (only the account owner with a key that can publish reads it). |
 | `publication.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
 | `publication.error` | WorkError or null | Why the last build failed, why a publish that waited for the copy did not start, or why the last push to the GitHub repository was not published. Null unless status is failed. A site that was live keeps its earlier version (live stays true). |
 | `publication.expires_at` | string (date-time) or null | When a preview stops serving. |
@@ -136,7 +132,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
 | `publication.updated_at` | string (date-time) or null |  |
 | `publication.project_id` | string | The project whose files the site publishes. |
 | `publication.offline_reason` | string: `suspended`, `unpublished`, `expired`, `unavailable` or null | Why a site that was built does not serve visitors now: suspended (a policy hold), unpublished (taken down), expired (a preview after 24 hours) or unavailable (its files are not there). A site that is ready and not live always has one. Null while it is live, and while it builds. |
-| `publication.republish_reasons` | array of string (enum, see OpenAPI) | Why the live site is older than the saved site settings and articles: layout, ask (the Ask settings or the way to a person), address (the sitemap and page links name an earlier address), widget, badge, indexing, announcement, navigation (the header links, the button, the footer or the color) knowledge_base (an article of _kb/public/ or kb_path changed) or icon (the site icon changed). A settings change never publishes: publish again while the list has a reason. Empty when the live site is current, for a preview and while a publish runs. |
+| `publication.republish_reasons` | array of string (enum, see OpenAPI) | Why the live site is older than the saved site settings: layout, ask (the Ask settings or the way to a person), address (the sitemap and page links name an earlier address), widget, badge, indexing, announcement, navigation (the header links, the button, the footer or the color) or icon (the site icon changed). A settings change never publishes: publish again while the list has a reason. Empty when the live site is current, for a preview and while a publish runs. |
 | `plan_notice` | object or null | The site settings of the project that stay preview-only on the current plan. Null when the plan applies every setting. |
 | `plan_notice.message` | string | What stays preview-only and how to apply it. |
 | `plan_notice.required_plan` | string or null | The plan that applies the settings to the live site. |
@@ -262,7 +258,7 @@ Guide: [Preview a branch](/api#preview-a-branch)
 
 `POST /v1/projects/{project_id}/publication/preview`
 
-Makes a preview at a separate address for 24 hours. The site does not change. Without branch, the preview shows the project's current files. With branch, it shows that branch of the connected GitHub repository at preview-<branch>-<site>: take the name from GET /v1/projects/{project_id}/github/branches. A branch preview needs a live site (404 PUBLICATION_NOT_FOUND), and it takes the site's access: access_mode or password with branch returns 422 INVALID_ARGUMENT. The connected branch returns 422 INVALID_ARGUMENT, and a branch that the repository does not have returns 422 GITHUB_SYNC_BRANCH_UNAVAILABLE. The answer has the preview's id, url and status. The build runs in the background: get the preview until status is ready or failed. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.
+Makes a preview at a separate address for 24 hours. The site does not change. Without branch, the preview shows the project's current files. With branch, it shows that branch of the connected GitHub repository at preview-<branch>-<site>: take the name from GET /v1/projects/{project_id}/github/branches. A branch preview needs a live site (404 PUBLICATION_NOT_FOUND). The connected branch returns 422 INVALID_ARGUMENT, and a branch that the repository does not have returns 422 GITHUB_SYNC_BRANCH_UNAVAILABLE. The answer has the preview's id, url and status. The build runs in the background: get the preview until status is ready or failed. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.
 
 **Parameters**
 
@@ -274,9 +270,7 @@ Makes a preview at a separate address for 24 hours. The site does not change. Wi
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `access_mode` | string: `public`, `password`, `require_email` | no | Who can open the site. Omit to keep the current setting. Sites are public: password and require_email return 422 PUBLICATION_ACCESS_MODE_INVALID unless Revdoku turned on private sites for the account. |
-| `password` | string | no | Password for access_mode password, 8 to 128 characters. Omit to generate one. |
-| `branch` | string | no | A branch of the connected GitHub repository, other than the linked branch (see listGithubBranches). The preview then shows that branch, with the site's access: do not send access_mode or password with it. A push to a branch builds no preview by itself. Needs a live site. Omit to preview the project's current files. |
+| `branch` | string | no | A branch of the connected GitHub repository, other than the linked branch (see listGithubBranches). The preview then shows that branch. A push to a branch builds no preview by itself. Needs a live site. Omit to preview the project's current files. |
 
 **Example**
 
@@ -588,7 +582,7 @@ Guide: [Site analytics](/api#site-analytics)
 
 `GET /v1/projects/{project_id}/site_settings`
 
-Returns the settings of the project's site: the layout, the knowledge base address, search indexing, the badge, Ask, the way to a person, the header and footer, the color and the announcement. A field is null when the project has no setting. Requires project read permission.
+Returns the settings of the project's site: the layout, search indexing, the badge, Ask, the way to a person, the header and footer, the color and the announcement. A field is null when the project has no setting. Requires project read permission.
 
 **Parameters**
 
@@ -629,18 +623,17 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | --- | --- | --- |
 | `site_settings` | SiteSettings | The settings of the project's site, as the dashboard saves them. A field is null when the project has no setting: the site follows docs.json or the default. A change never publishes: read publication.republish_reasons and publish again. |
 | `site_settings.project_id` | string | The project of the site. |
-| `site_settings.layout` | string: `sidebar`, `notebook`, `minimal` or null | The docs layout. Null: docs.json chooses, else sidebar. |
-| `site_settings.kb_path` | string or null | The site folder of the public articles (_kb/public/): one name of lowercase letters, digits and hyphens. Not docs, support, snippets or api-reference. Null: help. |
-| `site_settings.hide_from_search_engines` | boolean or null | true asks search engines not to index the site. Null: indexed. A locked site (a private site, an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
+| `site_settings.layout` | string: `sidebar`, `notebook`, `minimal` or null | The docs layout. Null: docs.json chooses, else sidebar. A paid plan sets it; Free reads null. |
+| `site_settings.hide_from_search_engines` | boolean or null | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
 | `site_settings.show_badge` | boolean or null | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
-| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `widget_websites`. |
+| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `character`, `widget_websites`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
-| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. Fields: `links`, `primary`, `footer_columns`. |
-| `site_settings.primary_color` | string or null | The site color, such as #2563eb. White text on it needs a contrast of 4.5:1. docs.json colors.primary wins. Null: none. |
+| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; Free reads null. Fields: `links`, `primary`, `footer_columns`. |
+| `site_settings.primary_color` | string or null | The site color, such as #2563eb. White text on it needs a contrast of 4.5:1. docs.json colors.primary wins. Null: none. A paid plan sets it; Free reads null. |
 | `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
 | `site_settings.redirects` | array of object or null | The redirect rules of the site, applied before a page is served. Null: none. The live site gets a change at the next publish. Fields: `from`, `to`, `status`. |
 | `site_settings.headers` | array of object or null | Response headers of the site by path. Null: none. The live site gets a change at the next publish. Fields: `for`, `headers`. |
-| `site_settings.analytics` | object | The analytics of the site. A change applies to the live site at once. Fields: `enabled`, `client_events`, `visitor_events`. |
+| `site_settings.analytics` | object | The analytics of the site. A change applies to the live site at once. Fields: `enabled`, `client_events`. |
 
 Guide: [Site settings](/api#site-settings)
 
@@ -648,7 +641,7 @@ Guide: [Site settings](/api#site-settings)
 
 `PATCH /v1/projects/{project_id}/site_settings`
 
-Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, and the Ask title. A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
+Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the Ask title, the character of AI answers, the layout, the primary color and the navigation (a Free site reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
 
 **Parameters**
 
@@ -661,19 +654,19 @@ Changes the fields that the body sends and returns every setting. null removes a
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `layout` | string: `sidebar`, `notebook`, `minimal` or null | no | The docs layout. Null: docs.json chooses, else sidebar. |
-| `kb_path` | string or null | no | The site folder of the public articles (_kb/public/): one name of lowercase letters, digits and hyphens. Not docs, support, snippets or api-reference. Null: help. |
-| `hide_from_search_engines` | boolean or null | no | true asks search engines not to index the site. Null: indexed. A locked site (a private site, an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
+| `hide_from_search_engines` | boolean or null | no | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
 | `show_badge` | boolean or null | no | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `ask` | object or null | no | Ask on the docs site. |
 | `ask.answers` | boolean or null | no | Step 1: the AI Support Agent answers questions from the docs. Null: on. |
 | `ask.message` | boolean or null | no | Step 2: a visitor can reach a person (support). Null: on. |
 | `ask.offer` | string: `always`, `second`, `third`, `unhelpful` or null | no | When Contact us shows under an answer: always, from the second or third question, or only after an answer that did not help. Null: always. |
 | `ask.launcher` | string: `bar`, `button_right`, `button_left` or null | no | How a docs page opens Ask: the search bar at the bottom, or a button at the right or the left. Null: bar. |
-| `ask.title` | string: `Support`, `Questions`, `Ask` or null | no | The title of the Ask panel. Needs a plan with Customize Ask. Null: Support. |
+| `ask.title` | string: `Support`, `Questions`, `Ask` or null | no | The title of the Ask panel. Needs a plan with advanced customization. Null: Support. |
+| `ask.character` | string or null | no | The character of the AI Support Agent: the tone and persona of its answers in Ask on the site, in the owner's words. It never changes the rules or adds facts. Needs a plan with advanced customization. Null: Revdoku's default character. |
 | `ask.widget_websites` | array of string or null | no | The websites that can show the Ask widget: a hostname, *.example.com or localhost. Null or an empty list: no widget. |
 | `support` | object or null | no | How a visitor reaches a person, as site_settings.support. Null: the default, form with Step 2 on. |
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Another value turns Step 2 on. Null: form. |
-| `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A Free plan takes a github.com page of the connected repository's owner. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
+| `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link needs a paid plan: on Free the answer is 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
 | `navigation` | object or null | no | The owner's header and footer, in the shapes of docs.json navbar and footer.links. |
 | `navigation.links` | array of object or null | no | The header links of the owner. Null: the header follows docs.json. Fields: `label`, `href`. |
 | `navigation.primary` | object or null | no | The button of the header. Null: none (or the button of docs.json while links is null). |
@@ -690,7 +683,6 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `analytics` | object or null | no | The analytics of the site. Only the fields sent change. Null removes every analytics setting. |
 | `analytics.enabled` | boolean or null | no | The site analytics. Null: on. |
 | `analytics.client_events` | boolean or null | no | Clicks and downloads in the analytics. Null: as enabled. |
-| `analytics.visitor_events` | array of string: `access`, `page_view`, `download` or null | no | The visitor activity of a private site that is kept: access, page_view, download. [] keeps none. Null: all. |
 
 **Example**
 

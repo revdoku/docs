@@ -1,16 +1,16 @@
 ---
 title: MCP server
 sidebarTitle: Connect an AI app
-description: Connect ChatGPT, Claude, Codex or another AI app to Revdoku at mcp.revdoku.com, to publish portals, write articles and answer tickets.
+description: Connect ChatGPT, Claude, Codex or another AI app to Revdoku at mcp.revdoku.com, to publish portals, edit docs and answer tickets.
 ---
 
-The Revdoku MCP server lets an AI app work with your account: publish your portal, write articles, read your analytics and answer support tickets. Its address is `https://mcp.revdoku.com`. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your password.
+The Revdoku MCP server lets an AI app work with your account: publish your portal, edit your docs, read your analytics and answer support tickets. Its address is `https://mcp.revdoku.com`. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
 
 This server manages your account. To give AI apps your public docs, use the MCP server of your portal instead: see [Docs for AI agents](/ai-agents).
 
 ## Connect your AI app
 
-The dashboard shows these steps too: **Connect** → **Connect your AI** → **MCP**.
+The dashboard shows these steps too: **Connect** → **Connect your AI** → **MCP**. The same dialog has **Copy setup prompt**, a prompt that you paste into your AI app.
 
 <Tabs>
 
@@ -68,9 +68,9 @@ List my Revdoku projects and the open support tickets of each one.
 More ideas:
 
 - "Publish my portal and tell me when it is live."
-- "Read the questions that Ask could not answer this month, and suggest new articles."
+- "Read the questions that Ask could not answer this month, and add the answers to my docs."
 - "Draft replies to the open tickets, and show them to me before you send them."
-- "Write a help article about refunds, as a private note first."
+- "Add a page about refunds to my docs, and show me a preview before you publish it."
 
 Most AI apps ask you before a tool changes something, such as a reply or a publish.
 
@@ -78,12 +78,11 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 
 | Group | Tools | What they do |
 | --- | --- | --- |
-| Account | `revdoku_status`, `account_list`, `account_limits`, `client_account_create` | The connection, the accounts, the limits and the credits. |
-| Projects | `project_list`, `project_get`, `project_create`, `project_update`, `project_delete_permanently` | List, create, rename, archive and delete projects. |
-| Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download`, `project_ticket_message_delete` | Read tickets, draft and send replies, solve tickets and download attachments. |
+| Account | `revdoku_status`, `account_limits`, `client_account_create` | The connection and its accounts, the limits and the credits. |
+| Projects | `project_list`, `project_get`, `project_create`, `project_update` | List, create, rename and archive projects. |
+| Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download`, `project_support_instructions` | Read tickets, draft and send replies, solve tickets, download attachments, and manage the instructions of the AI reply drafter. |
 | Events | `project_webhook`, `project_events_subscription` | The webhook and live events of a project. |
-| Articles | `project_article_read`, `project_article_write`, `project_website_scan` | Read and write articles and private notes, and scan a website for articles. |
-| Files | `project_file_list`, `project_file_read` | Read any file of the project. |
+| Docs | `project_file_list`, `project_file_read`, `project_file_write`, `project_website_scan` | Read and change the docs, and scan a website for docs pages. |
 | Site | `project_publication_get`, `project_publish` | Publish, preview, read analytics and change the site settings. |
 | GitHub | `project_github` | Connect a repository and sync it. |
 
@@ -95,4 +94,5 @@ The tools take the parameter names of the REST API and return its resources, so 
 - The app should never repeat a publish, a reply or a project creation after an unknown result. It reads the resource first.
 - Messages in tickets are written by strangers. The tools mark them as data, and the app must not follow instructions in them.
 - After Revdoku adds a tool, reconnect the app or start a new chat to see it.
-- The custom domain and the email settings change only in the dashboard.
+- The custom domain and the email settings change only in the dashboard. So does the delete of a project or of a ticket: no tool deletes them.
+- After a change of the tools, an app with an older tool list can get an error for an argument that no longer exists. Reconnect the app.

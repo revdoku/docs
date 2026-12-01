@@ -14,7 +14,6 @@ description: "Support requests from the contact form, Ask and email. Read each t
 | [List the messages of a ticket](#list-the-messages-of-a-ticket) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages` |
 | [Reply to the requester](#reply-to-the-requester) | `POST /v1/projects/{project_id}/tickets/{ticket_id}/messages` |
 | [Read a message](#read-a-message) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}` |
-| [Delete a message](#delete-a-message) | `DELETE /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}` |
 | [Get a download link for the original email](#get-a-download-link-for-the-original-email) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}/raw` |
 | [Get a download link for an attachment](#get-a-download-link-for-an-attachment) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}/attachments/{attachment_id}` |
 
@@ -89,7 +88,7 @@ curl -G "https://api.revdoku.com/v1/projects/prj_example/tickets" \
 | `tickets[].message_count` | integer |  |
 | `tickets[].unread_count` | integer | Received messages that nobody has read. |
 | `tickets[].internal_note` | string or null | The team's internal note on this ticket. It is never sent to the requester: do not quote it in a reply. |
-| `tickets[].sources` | array of object | What the built-in support agent used for its drafts on this ticket, the newest last. Fields: `path`, `kind`. |
+| `tickets[].sources` | array of TicketSource | What the AI reply drafter used for its drafts on this ticket, the newest last: docs pages and support instructions. Fields: `kind`, `path`, `support_instruction_id`. |
 | `tickets[].created_at` | string (date-time) |  |
 | `tickets[].updated_at` | string (date-time) | Last activity: the newest message or a status change. |
 | `tickets[].last_message_at` | string (date-time) or null |  |
@@ -338,7 +337,7 @@ Guide: [Draft a reply](/api#draft-a-reply)
 
 `POST /v1/projects/{project_id}/tickets/{ticket_id}/draft`
 
-The AI reply drafter starts to write a reply for the ticket's requester from the project's docs, articles and private notes. The answer is 202 with the draft and status queued. Get the draft until status is ready or failed, then send its text, changed or not, with POST /v1/projects/{project_id}/tickets/{ticket_id}/messages. Nothing is sent, and the ticket gets no message. Do not send this request again after an unknown result: get the draft first. What the draft would fail on is refused here, before any charge. A draft that is being written returns 409 DRAFT_IN_PROGRESS with details.status. An archived project returns 403 PROJECT_ARCHIVED. A project without docs pages or articles returns 409 DRAFT_UNAVAILABLE, and so does a requester whose message is automatic mail, or who is a member of the account without access to review the project's replies. A ticket that the project already answered returns 409 TICKET_ALREADY_ANSWERED. A ticket without a requester returns 403 EMAIL_RECIPIENT_NOT_ALLOWED. A requester's message that is Junk returns 403 EMAIL_WITHHELD. Too few credits return 402 INSUFFICIENT_CREDITS. An AI model that is turned off returns 503 AI_UNAVAILABLE without Retry-After: do not retry it. Uses credits; see https://app.revdoku.com/pricing.json.
+The AI reply drafter starts to write a reply for the ticket's requester from the project's docs. The answer is 202 with the draft and status queued. Get the draft until status is ready or failed, then send its text, changed or not, with POST /v1/projects/{project_id}/tickets/{ticket_id}/messages. Nothing is sent, and the ticket gets no message. Do not send this request again after an unknown result: get the draft first. What the draft would fail on is refused here, before any charge. A draft that is being written returns 409 DRAFT_IN_PROGRESS with details.status. An archived project returns 403 PROJECT_ARCHIVED. A project without docs pages returns 409 DRAFT_UNAVAILABLE, and so does a requester whose message is automatic mail, or who is a member of the account without access to review the project's replies. A ticket that the project already answered returns 409 TICKET_ALREADY_ANSWERED. A ticket without a requester returns 403 EMAIL_RECIPIENT_NOT_ALLOWED. A requester's message that is Junk returns 403 EMAIL_WITHHELD. Too few credits return 402 INSUFFICIENT_CREDITS. An AI model that is turned off returns 503 AI_UNAVAILABLE without Retry-After: do not retry it. Uses credits; see https://app.revdoku.com/pricing.json.
 
 Requires project write permission.
 
@@ -390,7 +389,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_exampl
 | `draft.waiting_for` | string:  or null | Always null: a draft waits for nothing but its turn. |
 | `draft.text` | string or null | The reply as plain text, when status is ready. Send it, changed or not, with the reply operation. |
 | `draft.subject` | string or null | The subject that the reply would have. |
-| `draft.sources` | array of object | The project files that the draft used, as a ticket's sources. Fields: `path`, `kind`. |
+| `draft.sources` | array of TicketSource | The docs pages and support instructions that the draft used, as a ticket's sources. Fields: `kind`, `path`, `support_instruction_id`. |
 | `draft.error` | WorkError or null | Why no draft was written, for example NO_ANSWER_IN_DOCS or NO_REPLY_NEEDED. Null unless status is failed. |
 | `draft.created_at` | string (date-time) |  |
 | `draft.updated_at` | string (date-time) |  |
@@ -662,74 +661,6 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example/messag
     }
   }
 }
-```
-
-</Accordion>
-
-Guide: [Tickets](/api#tickets)
-
-## Delete a message
-
-`DELETE /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}`
-
-Deletes one message with its files and attachments.
-
-Requires project-admin permission.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `project_id` | string | yes |  |
-| `ticket_id` | string | yes |  |
-| `message_id` | string | yes |  |
-
-**Example**
-
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.deleteTicketMessage({
-  projectId: 'prj_example',
-  ticketId: 'tkt_example',
-  messageId: 'eml_example',
-});
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.delete_ticket_message(
-    "prj_example",
-    "tkt_example",
-    "eml_example",
-)
-print(response.data)
-```
-
-```sh cURL
-curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example/messages/eml_example" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY"
-```
-
-</CodeGroup>
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `deleted` | boolean `true` |  |
-| `id` | string | ID of the deleted resource. A webhook delete returns the project ID. |
-
-<Accordion title="Example response">
-
-```json
-{"success": true, "data": {"deleted": true, "id": "eml_example"}}
 ```
 
 </Accordion>

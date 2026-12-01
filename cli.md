@@ -4,7 +4,7 @@ sidebarTitle: "Command-line tool"
 description: "Install the revdoku command-line tool to publish your portal, write articles and answer support tickets from your terminal or CI."
 ---
 
-`revdoku` works with your support portals from the terminal and CI jobs: connect GitHub, publish, write articles, and read and answer support tickets. It prints the JSON of the [Revdoku API](/api).
+`revdoku` works with your support portals from the terminal and CI jobs: connect GitHub, publish, and read and answer support tickets. It prints the JSON of the [Revdoku API](/api).
 
 ## Install
 
@@ -60,26 +60,15 @@ revdoku ticket-reply tkt_... --text "Thanks! Here is how…" --project-id prj_..
 revdoku ticket-update tkt_... --status solved --project-id prj_...
 ```
 
-## Write an article
-
-```sh
-revdoku article create --visibility public --file refunds.md --project-id prj_...
-revdoku publish --project-id prj_...
-```
-
-A public article is on your portal after the next publish. `--visibility private` makes a private note, which is never published. `_repo/` is the read-only copy of your GitHub repository.
-
 ## Commands
 
 ### Account
 
 | Command | What it does |
 | --- | --- |
-| `status` | The connection, the account and the versions. |
-| `accounts`, `account get ID` | The accounts that the connection reaches, and one account. |
+| `status` | The connection, the account, every account that the connection reaches (`status.accounts`) and the versions. `accounts` prints the same answer. |
 | `account limits` | The limits of the plan and the credits. |
 | `account create-client NAME` | Create a client account of an agency. `--client-name` names the client. |
-| `dashboard` | Print a link to the dashboard. |
 
 ### Projects
 
@@ -88,9 +77,7 @@ A public article is on your portal after the next publish. `--visibility private
 | `ls` | List projects. `--status`, `--query`, `--limit` and `--cursor` filter and page. |
 | `create` | Create a project. `--username` names its site and support address, `--title` names the project. |
 | `update` | Change `--title` or `--description`. |
-| `open` | Open the project in the dashboard. |
 | `archive`, `unarchive` | Archive or unarchive a project. |
-| `delete` | Preview the permanent deletion of an archived project, then confirm with `--confirm-delete`. |
 
 ### Tickets
 
@@ -103,7 +90,6 @@ A public article is on your portal after the next publish. `--visibility private
 | `ticket-reply ID` | Reply to the customer, with `--text`, `--text-file` or `--html-file`. `--attach FILE_ID` attaches a project file. |
 | `ticket-update ID` | Change `--status`, `--note` (with `--expected-note`, the note that you read) or labels (`--add-label`, `--remove-label`). |
 | `ticket-download ID` | Download an attachment (`--message-id`, `--attachment-id`) or the original email, to `--output FILE`. |
-| `ticket-message-delete ID` | Delete one message (`--message-id`). Confirm with `--confirm-delete MESSAGE_ID`. |
 
 ### Events
 
@@ -112,32 +98,14 @@ A public article is on your portal after the next publish. `--visibility private
 | `webhook`, `webhook-set`, `webhook-delete` | Read, set (`--webhook-url`, `--rotate-secret`) or turn off the webhook of ticket events. |
 | `events-subscription` | Get a short-lived token for live ticket events. |
 
-### Articles
-
-| Command | What it does |
-| --- | --- |
-| `articles` | List the articles, newest change first. `--public` or `--private` lists one kind. |
-| `article ID` | Read one article with its Markdown text. |
-| `article create --visibility public\|private --file FILE` | Create an article from Markdown. Its first `#` heading names it, and `--slug billing/refunds` chooses its path. `--file -` reads standard input. It never replaces an article. |
-| `article update ID` | Change the text (`--file`), `--slug`, `--visibility` (a move) or `--do-not-publish true\|false`. |
-| `article delete ID` | Delete an article. Its versions stay. |
-| `article versions ID` | List the versions of an article. |
-| `article images` | List the images. `--public` or `--private` lists one kind. |
-| `article restore ID --version-id ID` | Make an earlier version current. A deleted article comes back. |
-| `article image --file FILE` | Add an image (`.jpg`, `.png`, `.webp`) to the folder of an article (`--article-id ID`), or with `--visibility` to the top of a folder. The answer's `image.markdown` is the link for the article. |
-| `scan URL...` | Scan a website: the AI writes one article per page. `--max-articles N` limits them. `--read` shows the newest scan, `--stop` stops it. |
-
-`article create`, `update`, `delete`, `restore` and `image` take `--expected-project-version`, the `project_version` that you read. When the project changed since, nothing changes. `update`, `delete` and `restore` also take `--expected-version-id`, the article's `version_id`, which only a change of that article makes stale. A public article or image needs publish access. A write never publishes: run `revdoku publish`.
-
-A public article with `--do-not-publish true` stays off the site, and the site's AI Support Agent still answers visitors from it. Put only facts that visitors may know there.
-
 ### Files
 
 | Command | What it does |
 | --- | --- |
-| `files` | List files. `--folder _repo/docs` lists one folder. |
+| `files` | List files. `--folder _docs/guides` lists one folder. |
 | `read PATH` | Read a file. `--output FILE` saves it. |
 | `versions PATH` | List the versions of a file. |
+| `scan URL...` | Scan a website: the AI writes one docs page into `_docs/` per page. `--max-pages N` limits them. `--read` shows the newest scan, `--stop` stops it. |
 
 ### Site
 
@@ -174,7 +142,6 @@ A public article with `--do-not-publish true` stays off the site, and the site's
 | --- | --- |
 | `--project-id ID` | The project. Or set `REVDOKU_PROJECT_ID`. |
 | `--account-id ID` | Another account that the connection reaches. |
-| `--reason TEXT` | Why you read or change something. It shows in the activity log. |
 | `--no-wait` | Answer at once, without waiting for background work. |
 | `--api-key KEY` | An API key. Or set `REVDOKU_API_KEY`. |
 
@@ -186,7 +153,7 @@ Each command prints the JSON of the API on standard output. Notes for people go 
 
 `publish`, `preview`, `scan`, `github connect`, `github sync` and `ticket-draft` start work in the background and wait for it. The exit code is `0` when it is ready, `1` when it failed and `2` when it still runs after 5 minutes. Read it later with `site`, `github`, `scan --read` or `ticket-draft ID --read`.
 
-Commands that change something never retry by themselves. After an unknown result, read the resource before you run the command again. Deletes show a preview first and need `--confirm-delete`.
+Commands that change something never retry by themselves. After an unknown result, read the resource before you run the command again. `webhook-delete` and `github disconnect` need `--confirm-delete PROJECT_ID`. A project or a ticket message is deleted in the dashboard.
 
 ## Uninstall
 

@@ -1,51 +1,38 @@
 ---
-title: Domain and design
-description: Use your own domain, and change the layout, colors, header and footer of your portal.
+title: Design and settings
+description: Change the layout, colors, header and footer of your portal, and its general settings.
 ---
 
 Changes of the appearance, the header and footer, and the general settings show on your portal after the next publish. Select **Republish** at the top of the page.
 
+The layout, the color, the icon, your own header and footer links, the Copy options and the tweaks are part of advanced customization: see [Pricing](https://app.revdoku.com/pricing). Without it, your portal uses the settings of your `docs.json`.
+
 ## Custom domain
 
-Your portal starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `help.acme.com`. A custom domain needs a paid plan.
-
-1. Open **Settings** → **Domain**, enter your domain and select **Continue**.
-2. Add the DNS records that the page shows at your DNS provider. Each record has a copy button.
-3. Revdoku checks the records every few seconds. When they are correct, it gets an HTTPS certificate and the domain goes live.
-4. Select **Republish** once, so that the sitemap and the links of your pages use the new domain.
-
-| Record | Purpose |
-| --- | --- |
-| Ownership (`TXT`) | Proves that you own the domain. Add it within 72 hours. |
-| Website routing (`CNAME`) | Sends visitors to your portal. |
-| HTTPS | Lets Revdoku get the certificate for your domain. |
-
-If your DNS is on Cloudflare, set each `CNAME` to **DNS only** (proxy off). Keep the records after the domain goes live: HTTPS renewal needs them.
-
-On your own domain, add a security check for Ask: see [Security check on your domain](/guides/ask-security-check).
+Your portal starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `help.acme.com`. Open **Settings** → **Domain** and follow its three steps: see [Connect your own domain](/guides/custom-domain).
 
 To change the `revdoku.net` address, select the pencil beside **Website address** on the same page. The support email address moves to the new name too.
 
 ## Appearance
 
-**Settings** → **Appearance**:
+**Settings** → **Appearance** has four tabs.
 
-| Setting | Choices |
+| Tab | What you set |
 | --- | --- |
-| Layout | **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). |
-| Colors | The primary color of links and buttons. White text must be easy to read on it. |
-| Announcement | One line at the top of every page, such as news or a sale. Needs a paid plan. |
-| Icon | The `favicon` in `docs.json`. |
+| Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The primary color of links and buttons: white text must be easy to read on it. The icon of the site. |
+| Top announcement | One line at the top of every page, such as news or a sale. Needs a paid plan. |
+| Copy options | The items of the **Copy page** button beside the title of each page, such as **View as Markdown** or **Open in ChatGPT**. |
+| Tweaks | Small additions to your pages, such as **Open images on click in a popup**. |
 
 `layout`, `logo`, `favicon` and `colors` in `docs.json` work too. A setting that you save in the dashboard wins over `docs.json`.
 
 ## Header and footer
 
-**Settings** → **Navigation** has two tabs, **Header** and **Footer**. Each tab shows a preview.
+**Settings** → **Navigation** shows the header and the footer of your portal as a preview.
 
-- **Header**: up to 8 links and one button, such as **Sign up**. Revdoku adds the links of your sections (Docs, Articles and Support) itself.
-- **Footer**: up to 4 columns of links.
-- **Copy from** → **GitHub repository** fills the fields from `docs.json`.
+- With **Use custom links instead of docs.json** off, the links come from `navbar` and `footer` in your `docs.json`.
+- Turn the switch on to edit them in the dashboard. The **Header** tab has the links and one button, such as **Sign up**. The **Footer** tab has up to 4 columns of links. Drag a row to change the order.
+- Revdoku adds the **Support** button to the header itself.
 
 ## General settings
 
@@ -54,9 +41,8 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Setting | What it does |
 | --- | --- |
 | Name | The name of your portal. It is also the sender name of your replies. |
-| Knowledge base address | The address of your articles, `/help/` by default. |
-| Show Revdoku badge | The small "published with Revdoku" link. Paid plans can hide it. |
-| Hide this site from search engines | Asks search engines not to list your portal. |
+| Show Revdoku badge | The small "published with Revdoku" link. Some plans can hide it: see [Pricing](https://app.revdoku.com/pricing). |
+| Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
 | Unpublish site… | Takes the portal offline. Your files, settings and domain stay. |
 
 ## From code

@@ -30,7 +30,7 @@ Three lists tell you what to write next:
 - searches without results (**Search**),
 - pages that readers marked as not helpful (**Feedback**).
 
-Write the answer in your docs on GitHub or in an [article](/knowledge-base), then publish.
+Write the answer in your [docs](/docs-sites), then publish.
 
 ## Emails
 

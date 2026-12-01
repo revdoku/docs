@@ -255,7 +255,7 @@ AI apps connect to `<portal>/mcp`. See [Docs for AI agents](/ai-agents).
 
 ## 7. Read a support ticket
 
-Open your portal's support page, `<portal>/support/`, and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the newest one.
+Open your portal, select **Support** in the header and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the newest one.
 
 While the AI junk filter checks a new message, a read answers `503 EMAIL_LABELING_PENDING` with `Retry-After`. The code waits and reads again.
 
@@ -270,7 +270,7 @@ const projectId = process.env.REVDOKU_PROJECT_ID!;
 
 const { data } = await client.listTickets({ projectId, status: 'open', limit: 5 });
 const ticket = data.tickets[0];
-if (!ticket) throw new Error('No ticket yet. Send a message from the support page, then run this again.');
+if (!ticket) throw new Error('No ticket yet. Send a message from the Support button of your portal, then run this again.');
 console.log(ticket.id, ticket.number, ticket.subject, ticket.requester?.address);
 
 const { data: thread } = await client.listTicketMessages({ projectId, ticketId: ticket.id });
@@ -299,7 +299,7 @@ project_id = os.environ["REVDOKU_PROJECT_ID"]
 
 tickets = client.list_tickets(project_id, status="open", limit=5).data.tickets
 if not tickets:
-    raise SystemExit("No ticket yet. Send a message from the support page, then run this again.")
+    raise SystemExit("No ticket yet. Send a message from the Support button of your portal, then run this again.")
 ticket = tickets[0]
 print(ticket.id, ticket.number, ticket.subject, ticket.requester.address if ticket.requester else None)
 
@@ -360,6 +360,6 @@ The reply arrives in your email, and the ticket becomes `pending`. Each sent rep
 | --- | --- |
 | Understand responses, lists and errors | [API guide](/api) |
 | Get an event for each new ticket | [Webhooks and events](/guides/email-events) |
-| Write articles from code | [Articles](/knowledge-base#articles-in-the-api) |
+| Edit your docs from code | [Files](/api#files) |
 | Let a coding agent write the integration | [Build with AI coding agents](/coding-agents) |
 | Look up an operation | [API reference](/api-reference) |

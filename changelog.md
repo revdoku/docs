@@ -2,6 +2,26 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.731 — 2026-12-01
+
+### Added
+
+- Connect your own domain with a guided setup: choose the address, add the records in the words of your DNS provider, and see the domain go live. See [Connect your own domain](/guides/custom-domain).
+
+### Improved
+
+- A portal with only one page publishes as a docs site.
+- Emails are simpler: a new support request, a published site, and the daily and weekly recaps show less and start with what needs you.
+- In Support, **Generate reply** is a button with its name, the draft is the text of the reply box, and a ticket says why when it has no draft or no reply box.
+- The captcha of Ask for your own domain is **Captcha for your domain** in **Settings** → **Domain**. See [Captcha on your own domain](/guides/ask-security-check).
+- The link attribute that opens the Ask panel on your website has a new name. See [Widget](/widget).
+- All your projects show in one simple list.
+- **Docs** previews Markdown, text, images and HTML. Other files download.
+- Every portal is public. Password and email-code access to a site are removed.
+- A project receives support email at its built-in address. Own email domains, extra addresses and the list of allowed senders are removed.
+- The copy of a project and its move to another account are removed.
+- The API, the MCP server and the CLI are simpler, with fewer operations and options. Reconnect or restart your AI app so that it loads the new tool list. See [API](/api), [MCP](/mcp) and [CLI](/cli).
+
 ## 1.0.729 — 2026-11-28
 
 ### Added

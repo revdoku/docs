@@ -1,22 +1,20 @@
 ---
 title: "Accounts API reference"
 sidebarTitle: "Accounts"
-description: "The connection of your key, the accounts that it reaches and their limits. An agency also creates client accounts here."
+description: "The connection of your key, with the accounts that it reaches (GET /v1/status), and the limits of an account. An agency also creates client accounts here."
 ---
 
 | Operation | Request |
 | --- | --- |
-| [Read the connection and selected account](#read-the-connection-and-selected-account) | `GET /v1/status` |
-| [List accounts granted to this credential](#list-accounts-granted-to-this-credential) | `GET /v1/accounts` |
+| [Read the connection and its accounts](#read-the-connection-and-its-accounts) | `GET /v1/status` |
 | [Create a client account](#create-a-client-account) | `POST /v1/accounts` |
-| [Read one granted account](#read-one-granted-account) | `GET /v1/accounts/{account_id}` |
 | [Read effective account limits](#read-effective-account-limits) | `GET /v1/account/limits` |
 
-## Read the connection and selected account
+## Read the connection and its accounts
 
 `GET /v1/status`
 
-Works with every API key, including project-scoped keys. The answer is status: the account, the connection, the user and the versions. Read quotas with GET /v1/account/limits.
+Works with every API key, including project-scoped keys. The answer is status: the selected account, every account that the key reaches (accounts, with default_account_id), the connection, the user and the versions. Send an id of accounts as account_id to act in that account. Read quotas with GET /v1/account/limits.
 
 **Example**
 
@@ -51,12 +49,11 @@ curl "https://api.revdoku.com/v1/status" \
 | --- | --- | --- |
 | `status` | Status | The connection of this API key and the account that it selected. |
 | `status.connected` | boolean |  |
-| `status.account` | Account | An account, in one shape in every answer: status.account, status.accounts, the account list and an account read. Fields: see `Account` in [OpenAPI](/openapi.json). |
-| `status.default_account_id` | string or null |  |
-| `status.accounts` | array of Account | The accounts that this connection may use. Fields: see `Account` in [OpenAPI](/openapi.json). |
+| `status.account` | Account | An account, in one shape in every answer: status.account, status.accounts and a created client account. Fields: see `Account` in [OpenAPI](/openapi.json). |
+| `status.default_account_id` | string or null | Account used when a request does not send account_id. |
+| `status.accounts` | array of Account | Every account that this connection may use: its own account and the client accounts that an agency owner granted to it. Fields: see `Account` in [OpenAPI](/openapi.json). |
 | `status.server_version` | string |  |
 | `status.client_version` | string | Current CLI and skill release. |
-| `status.features` | object | Fields: `email_domains`. |
 | `status.connection` | Connection | The connection of a credential: the answer of a sign-in (with api_key) and status.connection (api_key is null). One shape in both. Fields: see `Connection` in [OpenAPI](/openapi.json). |
 | `status.user` | object | The signed-in person behind this credential. Fields: `id`, `email`, `name`. |
 | `status.dashboard_url` | string (uri) or null | Dashboard link for the account. It grants no access. Null when the server has no public address. |
@@ -96,7 +93,6 @@ curl "https://api.revdoku.com/v1/status" \
       ],
       "server_version": "1.0.575",
       "client_version": "1.0.575",
-      "features": {"email_domains": true},
       "account": {
         "id": "acct_example",
         "name": "Acme",
@@ -154,118 +150,11 @@ curl "https://api.revdoku.com/v1/status" \
 
 Guide: [Accounts](/api#accounts)
 
-## List accounts granted to this credential
-
-`GET /v1/accounts`
-
-Works with every API key. Lists the account of this credential and the client accounts that an agency owner granted to it. Send an id from this list as account_id to act in that account.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `limit` | integer | no |  |
-| `cursor` | string | no | pagination.next_cursor from the previous page. |
-
-**Example**
-
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.listAccounts();
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.list_accounts()
-print(response.data)
-```
-
-```sh cURL
-curl "https://api.revdoku.com/v1/accounts" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY"
-```
-
-</CodeGroup>
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `accounts` | array of Account |  |
-| `accounts[].id` | string |  |
-| `accounts[].name` | string | Account name, separate from the client person or business. |
-| `accounts[].account_kind` | string: `standard`, `agency`, `client` |  |
-| `accounts[].client_name` | string or null | Client person or business name, or null when unset. |
-| `accounts[].agency_account` | object or null | Parent agency only when granted to this credential. Null does not make a client independent. Fields: `id`, `name`. |
-| `accounts[].region` | string or null |  |
-| `accounts[].status` | string: `active`, `read_only` | The state of the account, which Revdoku or billing sets. It is not background work and has its own values, not those of WorkStatus: active, or read_only (changes are refused with 423 ACCOUNT_READ_ONLY or ACCOUNT_SUSPENDED; reads still work). |
-| `accounts[].status_reason` | string or null | Why the account is read_only, for example suspended or agency_subscription_inactive. Null while active. |
-| `accounts[].previous_status` | string or null | The status before the last change. Null without a change. |
-| `accounts[].status_updated_at` | string (date-time) or null | When the status changed last. |
-| `accounts[].restriction` | object or null | What a read_only account cannot do and why: {code, message}, with the policy link and the support address of a suspension. Null without a restriction. |
-| `accounts[].support_email` | string or null | The address that a suspended account writes to. Else null. |
-| `accounts[].billing_message` | string or null | How a client account is billed (its agency pays). Null for other accounts. |
-| `accounts[].can_create_client_account` | boolean | True when this connection can create a client account here (client_account_create). |
-| `accounts[].can_manage_billing` | boolean | True when the person of this connection manages the billing of the account. |
-| `accounts[].permissions` | object | What this connection may do in the account. Fields: `scope`, `project_access`, `can_create_projects`. |
-| `default_account_id` | string or null | Account used when a request does not send account_id. |
-| `pagination` | Pagination | One page of a list. Request the next page with cursor=next_cursor and the same filters. Cursors are opaque strings: do not build or decode them. |
-| `pagination.limit` | integer |  |
-| `pagination.has_more` | boolean | True when another page exists. |
-| `pagination.next_cursor` | string or null | Cursor for the next page; null on the last page. |
-
-<Accordion title="Example response">
-
-```json
-{
-  "success": true,
-  "data": {
-    "default_account_id": "acct_example",
-    "accounts": [
-      {
-        "id": "acct_example",
-        "name": "Acme",
-        "account_kind": "standard",
-        "client_name": null,
-        "agency_account": null,
-        "region": "us",
-        "status": "active",
-        "status_reason": null,
-        "previous_status": null,
-        "status_updated_at": null,
-        "restriction": null,
-        "support_email": null,
-        "billing_message": null,
-        "can_create_client_account": false,
-        "can_manage_billing": true,
-        "permissions": {
-          "scope": "project_admin",
-          "project_access": "all",
-          "can_create_projects": true
-        }
-      }
-    ],
-    "pagination": {"limit": 50, "has_more": false, "next_cursor": null}
-  }
-}
-```
-
-</Accordion>
-
-Guide: [Accounts](/api#accounts)
-
 ## Create a client account
 
 `POST /v1/accounts`
 
-The credential default does not change; send the new account_id on later requests. Never retry it automatically after an unknown result: read the resource first.
+The credential default does not change; send the new account_id on later requests. Never retry it automatically after an unknown result: read status.accounts of GET /v1/status first.
 
 Requires an agency owner credential with client-account access.
 
@@ -313,84 +202,25 @@ curl -X POST "https://api.revdoku.com/v1/accounts" \
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `account` | Account | An account, in one shape in every answer: status.account, status.accounts, the account list and an account read. Fields as in [List accounts granted to this credential](#list-accounts-granted-to-this-credential). |
+| `account` | Account | An account, in one shape in every answer: status.account, status.accounts and a created client account. |
+| `account.id` | string |  |
+| `account.name` | string | Account name, separate from the client person or business. |
+| `account.account_kind` | string: `standard`, `agency`, `client` |  |
+| `account.client_name` | string or null | Client person or business name, or null when unset. |
+| `account.agency_account` | object or null | Parent agency only when granted to this credential. Null does not make a client independent. Fields: `id`, `name`. |
+| `account.region` | string or null |  |
+| `account.status` | string: `active`, `read_only` | The state of the account, which Revdoku or billing sets. It is not background work and has its own values, not those of WorkStatus: active, or read_only (changes are refused with 423 ACCOUNT_READ_ONLY or ACCOUNT_SUSPENDED; reads still work). |
+| `account.status_reason` | string or null | Why the account is read_only, for example suspended or agency_subscription_inactive. Null while active. |
+| `account.previous_status` | string or null | The status before the last change. Null without a change. |
+| `account.status_updated_at` | string (date-time) or null | When the status changed last. |
+| `account.restriction` | object or null | What a read_only account cannot do and why: {code, message}, with the policy link and the support address of a suspension. Null without a restriction. |
+| `account.support_email` | string or null | The address that a suspended account writes to. Else null. |
+| `account.billing_message` | string or null | How a client account is billed (its agency pays). Null for other accounts. |
+| `account.can_create_client_account` | boolean | True when this connection can create a client account here (client_account_create). |
+| `account.can_manage_billing` | boolean | True when the person of this connection manages the billing of the account. |
+| `account.permissions` | object | What this connection may do in the account. Fields: `scope`, `project_access`, `can_create_projects`. |
 
 Guide: [Client accounts](/api#client-accounts)
-
-## Read one granted account
-
-`GET /v1/accounts/{account_id}`
-
-Works with every API key. Returns the name, kind, region and status of one account that this credential can use, and the permissions of the credential in it. Other account IDs return 403.
-
-**Example**
-
-<CodeGroup>
-
-```ts TypeScript
-import { Revdoku } from 'revdoku';
-
-const client = new Revdoku();
-const { data } = await client.api.getAccount({ accountId: 'acct_example' });
-console.log(data);
-```
-
-```python Python
-from revdoku import Revdoku
-
-client = Revdoku()
-response = client.api.get_account("acct_example")
-print(response.data)
-```
-
-```sh cURL
-curl "https://api.revdoku.com/v1/accounts/acct_example" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY"
-```
-
-</CodeGroup>
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `account` | Account | An account, in one shape in every answer: status.account, status.accounts, the account list and an account read. Fields as in [List accounts granted to this credential](#list-accounts-granted-to-this-credential). |
-
-<Accordion title="Example response">
-
-```json
-{
-  "success": true,
-  "data": {
-    "account": {
-      "id": "acct_example",
-      "name": "Acme",
-      "account_kind": "standard",
-      "client_name": null,
-      "agency_account": null,
-      "region": "us",
-      "status": "active",
-      "status_reason": null,
-      "previous_status": null,
-      "status_updated_at": null,
-      "restriction": null,
-      "support_email": null,
-      "billing_message": null,
-      "can_create_client_account": false,
-      "can_manage_billing": true,
-      "permissions": {
-        "scope": "project_admin",
-        "project_access": "all",
-        "can_create_projects": true
-      }
-    }
-  }
-}
-```
-
-</Accordion>
-
-Guide: [Accounts](/api#accounts)
 
 ## Read effective account limits
 
@@ -438,18 +268,15 @@ curl "https://api.revdoku.com/v1/account/limits" \
 | `limits.max_storage_bytes` | integer (int64) or null |  |
 | `limits.max_file_size_bytes` | integer (int64) or null |  |
 | `limits.max_file_versions_per_file` | integer or null |  |
-| `limits.max_email_domains` | integer or null |  |
 | `limits.max_received_emails_per_month` | integer or null |  |
 | `limits.max_received_email_bytes_per_month` | integer (int64) or null |  |
 | `limits.max_received_email_message_bytes` | integer (int64) or null |  |
 | `limits.max_sent_emails_per_month` | integer or null | Sent-email recipients per billing period, shared by the billing group. Each recipient counts once. |
-| `limits.max_email_address_rotations_per_month` | integer or null |  |
 | `limits.max_account_members` | integer or null |  |
 | `limits.max_api_keys` | integer or null |  |
 | `limits.max_agent_connections` | integer or null |  |
 | `limits.api_rate_limit_requests_per_minute` | integer or null |  |
 | `limits.audit_retention_days` | integer or null |  |
-| `limits.max_email_aliases_per_project` | integer | Active retained email addresses (aliases) per project. Zero means that the plan has no aliases. |
 | `limits.credit_balance` | object | The credits of the account now. It is no credits object: credits names what one action used. Fields: `left`, `monthly`, `next_refill_at`. |
 | `limits.usage` | object or null | The usage of the account. Null for a connection that may not read it: a connection to selected projects, or without the scope project_admin. Fields: `project_creations`. |
 
@@ -468,13 +295,10 @@ curl "https://api.revdoku.com/v1/account/limits" \
       "max_storage_bytes": 2147483648,
       "max_file_size_bytes": 52428800,
       "max_file_versions_per_file": 15,
-      "max_email_aliases_per_project": 4,
-      "max_email_domains": 3,
       "max_received_emails_per_month": 1500,
       "max_received_email_bytes_per_month": 268435456,
       "max_received_email_message_bytes": 20971520,
       "max_sent_emails_per_month": 750,
-      "max_email_address_rotations_per_month": 6,
       "max_account_members": 3,
       "max_api_keys": 4,
       "max_agent_connections": 7,

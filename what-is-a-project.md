@@ -1,17 +1,16 @@
 ---
 title: What is a project
-description: A project is one support portal for one product, with docs, articles, AI answers and support tickets.
+description: A project is one support portal for one product, with docs, AI answers and support tickets.
 ---
 
 A project is one support portal for one product. It holds what your customers need to help themselves, and what your team needs to help them.
 
 | Part | What it is | Where you manage it |
 | --- | --- | --- |
-| Docs | Your documentation, copied from a GitHub repository. Each push updates it. | GitHub, and **Settings** → **GitHub** |
-| Articles | Help articles that visitors read, and private notes for your team. | **Help Center** |
-| Site | The portal that people visit: your docs, your articles, search, Ask and a support page. | **Overview** and **Settings** |
-| Ask | The AI Support Agent. It answers questions from your docs and articles. | **Settings** → **Search & Ask** |
-| Support tickets | Requests from the contact form and from email. You reply by email. | **Tickets** |
+| Docs | Your documentation: a copy of your GitHub repository, or pages that you write in Revdoku. | **Docs**, and **Settings** → **GitHub** |
+| Site | The portal that people visit: your docs with search, Ask and a way to reach your team. | **Overview** and **Settings** |
+| Ask | The AI Support Agent. It answers questions from your docs. | **Settings** → **Search & Ask** |
+| Support tickets | Requests from the contact form and from email. You reply by email. | **Support** |
 | Analytics | Who reads your portal (people, AI agents and bots) and what they search and ask. | **Analytics** |
 
 ## How a visitor gets help
@@ -20,7 +19,7 @@ A project is one support portal for one product. It holds what your customers ne
 
 <Step title="Search and read">
 
-A visitor opens your portal and searches your docs and articles.
+A visitor opens your portal and searches your docs.
 
 </Step>
 <Step title="Ask">
@@ -45,17 +44,21 @@ The message becomes a support ticket. You reply in the dashboard, and the visito
 
 A project has one name. For the project `acme`:
 
-- The portal is at `https://acme.revdoku.net`. You can connect your own domain, such as `help.acme.com`. See [Domain and design](/customize#custom-domain).
+- The portal is at `https://acme.revdoku.net`. You can connect your own domain, such as `help.acme.com`. See [Connect your own domain](/guides/custom-domain).
 - The support email address is `support@acme.revdoku.net`. Your replies to visitors come from this address.
 
 ## Addresses of a portal
 
+Your docs are at the root of the portal.
+
 | Address | What it shows |
 | --- | --- |
-| `/` | The main page, with links to your docs, your articles and support. |
-| `/docs/` | Your docs from GitHub. |
-| `/help/` | Your articles. You can change this address in **Settings** → **General**. |
-| `/support/` | The support page with the contact form. |
+| `/` | The first page of your docs. |
+| `/guides/setup/` | The page of the file `guides/setup.md`. |
+| `/guides/setup.md` | The Markdown of that page, for AI agents. |
+| `/llms.txt` and `/mcp` | Your docs for AI agents. See [Docs for AI agents](/ai-agents). |
+
+Every page has **Search or ask** and, when your portal has a way to reach your team, a **Support** button in the header.
 
 ## Projects in the API
 
