@@ -2,6 +2,26 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.733 — 2026-12-03
+
+### Added
+
+- Turn the email inbox of a project on or off in **Settings** → **Support email**. The page has a switch each for incoming emails, replies and forwarded emails. The contact form and the widget of your portal still open tickets while the email inbox is off.
+- Create docs pages from the README of a public GitHub repository in the setup of a new portal, without a connection to GitHub.
+
+### Improved
+
+- Plans changed: the built-in support mailbox is part of the paid plans. On the Free plan, a request starts on your portal or widget, and **Send** opens your own email app with the reply. See [Pricing](https://app.revdoku.com/pricing).
+- Set up a new portal faster: enter a GitHub repository or your website in one field, and see each docs page when Revdoku creates it.
+- See the state of a site that is not live in one line above the project, on every view.
+- Find **Docs** before **Support** in the sidebar.
+- Every date range starts on **This Week**, and the Analytics pages show their tables also when a range has no data.
+- **Contact support** opens the support widget in the dashboard and on the sign-up, sign-in and Pricing pages. **Settings** → **Widget** gives a link that opens the widget on **Contact us** on your own website. See [Widget](/widget).
+- A docs page that a website scan creates gets a short file name.
+- The AI junk filter is off for a new account. Turn it on in **Settings** → **Tickets**. Existing accounts keep their setting.
+- The email of several new support requests is shorter, and each request opens its ticket.
+- The Pricing page shows the Free plan as six lines with their details. See [Pricing](https://app.revdoku.com/pricing).
+
 ## 1.0.732 — 2026-12-02
 
 ### Improved
