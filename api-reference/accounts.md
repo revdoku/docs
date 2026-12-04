@@ -119,7 +119,7 @@ curl "https://api.revdoku.com/v1/status" \
         "agent": null,
         "transport": "api_key",
         "renewal": {"recommended": false, "next_action": null, "browser_url": null},
-        "manage_access_url": "https://app.revdoku.com/account/access?key=atok_example"
+        "manage_access_url": "https://app.revdoku.com/account/access?account_id=acct_example&key=atok_example"
       }
     }
   }

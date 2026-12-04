@@ -2,6 +2,20 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.736 — 2026-12-04
+
+### Improved
+
+- Hand off a client account to your client in one step. **Hand off account…** makes a person of the client the owner and removes your agency from the account. The account keeps its GitHub repositories and publishes as before.
+- Find **Hide this site from search engines** and **Show Revdoku badge** on the page **Settings** → **Misc**. **Settings** → **General** has the name of the portal and **Unpublish site…**.
+
+## 1.0.734 — 2026-12-04
+
+### Improved
+
+- An AI app that is connected to your agency account builds a portal in a client account: it creates the client account and the project, connects a repository of a GitHub account that the agency connected, and publishes. The connection needs access to your client accounts. See [Client accounts](/api#client-accounts).
+- An error about a GitHub account that is not connected, or about client accounts, says what to do next.
+
 ## 1.0.733 — 2026-12-03
 
 ### Added

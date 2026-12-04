@@ -39,9 +39,14 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Setting | What it does |
 | --- | --- |
 | Name | The name of your portal. It is also the sender name of your replies. |
-| Show Revdoku badge | The small "published with Revdoku" link. |
-| Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
 | Unpublish site… | Takes the portal offline. Your files, settings and domain stay. |
+
+**Settings** → **Misc**:
+
+| Setting | What it does |
+| --- | --- |
+| Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
+| Show Revdoku badge | The small "published with Revdoku" link. |
 
 ## From code
 

@@ -140,6 +140,10 @@ The reference lists the errors of each operation. The OpenAPI schema `ErrorCode`
 
 An agency creates a client account with `POST /v1/accounts`: send `name`, and optionally `client_name`. A client account shares the agency's limits and credits, and keeps its own projects and members.
 
+A key of the agency owner reaches the client accounts only with access to client accounts: the owner turns on **Include all client accounts** for it in **Account Settings** → **Access**. Without it, `POST /v1/accounts` answers `403 AGENCY_ACCOUNT_REQUIRED`, and `details.manage_connections_url` is that page. With it, the key also uses the GitHub accounts of the agency in a client account (see [GitHub repositories](#github-repositories)).
+
+The agency owner hands a client account off to the client in the dashboard: **Hand off account…** in **Account Settings** → **Access**. A person of the client becomes the owner, and the agency leaves the account. After that, a key of the agency no longer reaches the account: a request with its `account_id` answers `403 ACCOUNT_ACCESS_UNAVAILABLE`. The account keeps its connected repository, so its sync and its publishes go on without a new setup.
+
 ### Limits
 
 `data.limits` has the effective limits of the account, such as `max_projects`, `max_storage_bytes` and `max_sent_emails_per_month`. `0` means no allowance, and `null` means no limit. An agency and its client accounts share them.
@@ -309,16 +313,18 @@ A preview of a branch needs a connected repository and a live site. Without `bra
 
 A person installs the Revdoku GitHub App on GitHub once, for the account or organization that owns the repository. Then the API connects the repository. See [Docs from GitHub](/docs-sites) and the [GitHub reference](/api-reference/github).
 
-1. `GET /v1/account/github/installations` lists the connected GitHub accounts. When the owner of the repository is missing, `GET …/github/setup_link` gives `install_url`: a person opens it while signed in to Revdoku.
+1. `GET /v1/account/github/installations` lists the connected GitHub accounts. When the owner of the repository is missing, `GET …/github/setup_link` gives two links for a person who is signed in to Revdoku: `authorization_url` when the Revdoku GitHub App is already installed on that GitHub account, and `install_url` when it is not.
 2. `GET …/github/scan?repo_owner=acme&repo_name=docs` finds the docs folder: `recommended_path`.
 3. `POST …/github` with `repo_owner`, `repo_name` and `repo_path` connects the repository. The answer is `201` with `status` `queued`.
 4. Read `GET …/github` until `status` is `ready`. Then publish the site.
 
 Each push to the connected branch then updates the files and publishes the site again, while `auto_publish` is on. These operations need a key of an account owner or administrator with `project_admin` for all projects.
 
+In a client account, a key of the agency owner with access to client accounts also lists, scans and connects the repositories of the GitHub accounts that the agency connected. The client account gets that one repository: the whole repository, and no other repository of the GitHub account. A key that was made in the client account uses only the GitHub accounts of the client account.
+
 | Error | What to do |
 | --- | --- |
-| `403 GITHUB_APP_NOT_INSTALLED` | Give `details.install_url` to the person who owns the key. |
+| `403 GITHUB_APP_NOT_INSTALLED` | The GitHub account is not connected to this Revdoku account. Give the person who owns the key `details.authorization_url` when the App is already installed on the GitHub account: they then select **Connect** on the project's GitHub page. Else give them `details.install_url`. |
 | `409 GITHUB_SYNC_PROJECT_NOT_EMPTY` | The project has files. After a person agrees, connect again with `project_files: "replace"`. |
 | `422 GITHUB_SYNC_REPO_UNAVAILABLE` | The App cannot read the repository. Its owner gives access on GitHub, at `details.settings_url`. |
 | `422 GITHUB_SYNC_PATH_NOT_FOUND` | The branch has no folder `repo_path`. |
