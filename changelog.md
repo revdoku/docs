@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.736 — 2026-12-04
+
+### Improved
+
+- Hand off a client account to your client in one step. **Hand off account…** makes a person of the client the owner and removes your agency from the account. The account keeps its GitHub repositories and publishes as before.
+- Find **Hide this site from search engines** and **Show Revdoku badge** on the page **Settings** → **Misc**. **Settings** → **General** has the name of the portal and **Unpublish site…**.
+
 ## 1.0.734 — 2026-12-04
 
 ### Improved
