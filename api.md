@@ -142,6 +142,8 @@ An agency creates a client account with `POST /v1/accounts`: send `name`, and op
 
 A key of the agency owner reaches the client accounts only with access to client accounts: the owner turns on **Include all client accounts** for it in **Account Settings** → **Access**. Without it, `POST /v1/accounts` answers `403 AGENCY_ACCOUNT_REQUIRED`, and `details.manage_connections_url` is that page. With it, the key also uses the GitHub accounts of the agency in a client account (see [GitHub repositories](#github-repositories)).
 
+The agency owner hands a client account off to the client in the dashboard: **Hand off account…** in **Account Settings** → **Access**. A person of the client becomes the owner, and the agency leaves the account. After that, a key of the agency no longer reaches the account: a request with its `account_id` answers `403 ACCOUNT_ACCESS_UNAVAILABLE`. The account keeps its connected repository, so its sync and its publishes go on without a new setup.
+
 ### Limits
 
 `data.limits` has the effective limits of the account, such as `max_projects`, `max_storage_bytes` and `max_sent_emails_per_month`. `0` means no allowance, and `null` means no limit. An agency and its client accounts share them.
