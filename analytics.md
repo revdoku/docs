@@ -7,7 +7,15 @@ Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claud
 
 ## Overview
 
-The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Open tickets**, **Recent chats** and **Recent searches**. An amber count marks what needs a person, such as questions without an answer.
+The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer.
+
+**Support Tickets** lists the tickets that are open now first, whatever period you select. The pending and solved tickets of the selected period follow.
+
+## How a change is counted
+
+A change, such as ↓ 20%, compares completed days only. A period in progress leaves today out: on a Saturday, This Week compares Monday to Friday with Monday to Friday of the week before. The number beside the change is the whole period, with today. Today, and the first day of a week or a month, show no change.
+
+Every day and every date in Analytics is in the time zone of your account. You set it in Account Settings.
 
 ## Analytics pages
 

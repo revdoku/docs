@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.737 — 2026-12-05
+
+### Added
+
+- Subscribe to a paid plan on the Pricing page before you have an account: create the account, and the payment opens next.
+
+### Improved
+
+- Plans changed: Standard and Agency include more websites, members and AI app connections. See [Pricing](https://app.revdoku.com/pricing).
+- A change in Analytics compares completed days only, so a week in progress compares the same weekdays as the week before. Dates show in the time zone of your account. See [Analytics](/analytics).
+- The Overview of a project lists **Support Tickets** first, with the open tickets at the top, then **Chats** and **Searches**.
+- Ask links the pages that it used in the words of its answer, and **Previous chat** brings back the chat before **New chat**. When Ask is not available, it offers a way to a person. Your portal gets these changes at its next publish.
+- The Ask widget shows the outline of its panel at once while it loads.
+- A pause of incoming email in **Settings** → **Support email** stops only email: the contact form and the widget of your portal still open tickets.
+- The analytics of the API give both sides of each change. See [Site analytics](/api#site-analytics).
+
 ## 1.0.736 — 2026-12-04
 
 ### Improved
