@@ -34,7 +34,7 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 | **Support** in the header | The contact form. Each request becomes a [support ticket](/tickets), and our team answers it by email. |
 | **Copy page** beside each title | The page as Markdown, and links that open it in ChatGPT or Claude. |
 | The links for AI agents at the bottom of each page | An MCP server, `llms.txt` and a Markdown copy of each page. See [Docs for AI agents](/ai-agents). |
-| The address `docs.revdoku.com` | Our [own domain](/guides/custom-domain). Without it, the site has a `revdoku.net` address. |
+| The address `support.revdoku.com` | Our [own domain](/guides/custom-domain). Without it, the site has a `revdoku.net` address. |
 
 ## What we learn from it
 
@@ -44,6 +44,6 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 
 You need a GitHub repository with your docs, or your company's website. The setup takes about ten minutes. [Set up your portal](/get-started) has the steps.
 
-<Card title="Publish your docs like this" href="https://app.revdoku.com/users/sign_up?utm_source=docs.revdoku.com&utm_medium=docs&utm_campaign=how-this-site-works">
+<Card title="Publish your docs like this" href="https://app.revdoku.com/users/sign_up?utm_source=support.revdoku.com&utm_medium=docs&utm_campaign=how-this-site-works">
   Start free: sign up and enter your GitHub repository.
 </Card>

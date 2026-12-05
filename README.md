@@ -1,6 +1,6 @@
 # Revdoku documentation
 
-This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [docs.revdoku.com](https://docs.revdoku.com/):
+This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [support.revdoku.com](https://support.revdoku.com/):
 the guides, the API reference and the MCP and CLI guides. No other repository has a copy to edit.
 Revdoku publishes this repository as a docs site. Each push to `main` publishes the site again.
 A preview of another branch is made on request (the menu beside **Republish** in the dashboard) and lasts 24 hours.
@@ -15,21 +15,14 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `quickstart.md`, `api.md`, `guides/authentication.md`, `guides/email-events.md`, `coding-agents.md`, `mcp.md`, `support.md` | Guides for developers, MCP and support. | Here |
 | `changelog.md` | The public changelog. It starts with an H1 and has no front matter, because the release check reads that format. It is high level only: what a person can do now, never how Revdoku works. Add the entry of a release after the release is live. | Here |
 | `examples/` | Runnable JavaScript, TypeScript and Python examples with their checks. | Here |
-| `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Generated |
-| `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Generated |
-| `cli.md` | The CLI guide. | Generated |
+| `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Here |
+| `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Here |
+| `cli.md` | The CLI guide. | Here |
 
-## Generated files
+## Every file is edited here
 
-Do not edit `openapi.json`, `api-reference/` or `cli.md` by hand. The Revdoku application generates them:
-
-| File | Generated from |
-| --- | --- |
-| `openapi.json` | The OpenAPI document of the API. |
-| `api-reference/` | The OpenAPI document. |
-| `cli.md` | The README of the `revdoku` command-line tool. |
-
-The next generation replaces a change that you make in these files. To change one of them, change its source in the application.
+This repository is separate from the Revdoku application. Nothing copies files into it or generates them: edit every page here, also `openapi.json`, `api-reference/` and `cli.md`.
+When the API changes, update `openapi.json`, the page of each changed resource in `api-reference/` and the guides that show it, in one pull request.
 
 ## Edit a page
 

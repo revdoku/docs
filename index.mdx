@@ -1,10 +1,10 @@
 ---
 title: Revdoku documentation
 sidebarTitle: Introduction
-description: Revdoku turns your docs into a support portal, with search, AI answers and support tickets on one site.
+description: Revdoku publishes your documentation as a website loved by AI agents and humans, with AI search and answers, built-in analytics and a simple customer support desk.
 ---
 
-Revdoku builds a support portal for your product. Connect the GitHub repository with your docs, or let Revdoku write starter pages from your website, and Revdoku publishes one site with search, AI answers and a contact form. Questions that the AI cannot answer become support tickets, and your team replies by email.
+Update the content from GitHub, Claude or ChatGPT. Visitors and AI agents search your docs and get AI answers, analytics show what they read and ask, and the requests that need a person go to your support desk. In these docs the website of a project is called your portal.
 
 <CardGroup cols={3}>
   <Card title="Set up your portal" href="/get-started">
@@ -18,15 +18,24 @@ Revdoku builds a support portal for your product. Connect the GitHub repository 
   </Card>
 </CardGroup>
 
-## What a portal includes
+## Website and widget
 
-| Part | What it does |
+| Feature | What it does |
 | --- | --- |
-| [Docs](/docs-sites) | Your Markdown and MDX pages, from GitHub or written in Revdoku. A Mintlify repository works as it is. |
-| [Ask](/ask) | The AI Support Agent. It answers questions from your docs on every page. |
-| [Support tickets](/tickets) | A contact form and a support email address. Each request is a ticket that you answer by email. |
-| [Website widget](/widget) | Ask and the contact form on your own website, with one line of code. |
-| [Docs for AI agents](/ai-agents) | An MCP server and `llms.txt`, so that AI apps read your docs too. |
+| [Docs from GitHub](/docs-sites) | Connect the GitHub repository with your docs, and every push publishes the site. Plain files, Markdown and Mintlify work, and other formats publish their Markdown pages. |
+| [Updates from Claude or ChatGPT](/mcp) | Connect Claude or ChatGPT and ask it to update your docs. Preview the changes, or publish them. |
+| [AI search and answers](/ask) | Visitors search your docs or ask questions, and the AI Support Agent answers from your pages. This works on the site and in the [widget](/widget) on your own website. |
+| [Docs for AI agents](/ai-agents) | An MCP server, `llms.txt` and the Markdown of each page, so that AI apps read your docs too. |
+| [Analytics](/analytics) | The searches, the AI chats and the pages that AI agents and humans read. |
+
+## Support desk
+
+| Feature | What it does |
+| --- | --- |
+| [Support requests](/tickets) | Visitors send a request from the site or the widget. You get a notification for each new request and each update. |
+| [AI reply drafts](/tickets#the-ai-reply-drafter) | **Generate reply** writes a draft from your docs in seconds. You edit it and send it. |
+| [Private replies](/tickets#answer-a-ticket) | Your reply goes by email, only to the visitor who asked. |
+| [Support email address](/tickets) | An email to `support@<name>.revdoku.net` becomes a request. It needs a paid plan: see [Pricing](https://app.revdoku.com/pricing). |
 
 ## Choose how to work
 

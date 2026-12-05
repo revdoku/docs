@@ -1,9 +1,9 @@
 ---
 title: What is a project
-description: A project is one support portal for one product, with docs, AI answers and support tickets.
+description: A project is the documentation website of one product, with AI search and answers, analytics and a support desk.
 ---
 
-A project is one support portal for one product. It holds what your customers need to help themselves, and what your team needs to help them.
+A project is the documentation website of one product: your portal. It holds what your customers and their AI agents need to help themselves, and what your team needs to help them.
 
 | Part | What it is | Where you manage it |
 | --- | --- | --- |
