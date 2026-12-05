@@ -54,7 +54,7 @@ Select **Edit** beside **Republish** and choose **Live site** or a preview. The 
 
 ## What Revdoku publishes
 
-A folder with `docs.json` or `mint.json`, or with at least one Markdown page and no `index.html`, becomes a docs site. A Mintlify repository works as it is. A folder with its own `index.html` at the root is published as it is. A project without a page has nothing to publish.
+A folder with `docs.json` or `mint.json`, or with at least one Markdown page and no `index.html`, becomes a docs site. A Mintlify repository works as it is, and so does a folder of plain Markdown files. A repository of another docs tool, such as Docusaurus, MkDocs or GitBook, publishes its Markdown pages, and the sidebar follows its folders. A folder with its own `index.html` at the root is published as it is. A project without a page has nothing to publish.
 
 | Feature | How it works |
 | --- | --- |
