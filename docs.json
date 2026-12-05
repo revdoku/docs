@@ -6,13 +6,17 @@
   "favicon": "/favicon.svg",
   "navbar": {
     "links": [
+      { "label": "How this site works", "href": "/how-this-site-works" },
       { "label": "Sign in", "href": "https://app.revdoku.com/users/sign_in" }
     ],
-    "primary": { "label": "Start Free", "href": "https://app.revdoku.com/users/sign_up" }
+    "primary": {
+      "label": "Start Free",
+      "href": "https://app.revdoku.com/users/sign_up?utm_source=docs.revdoku.com&utm_medium=docs&utm_campaign=header"
+    }
   },
   "navigation": {
     "groups": [
-      { "group": "Get started", "pages": ["index", "what-is-a-project", "get-started"] },
+      { "group": "Get started", "pages": ["index", "what-is-a-project", "get-started", "how-this-site-works"] },
       {
         "group": "Your portal",
         "pages": [
