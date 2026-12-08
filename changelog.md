@@ -2,6 +2,17 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.741 — 2026-12-08
+
+### Improved
+
+- An agency reads the analytics of its account and its client accounts together. On **Analytics** of all projects, choose **Your account and clients**: the table has one row for each account, which opens to its projects.
+- Every column of that table sorts, also on a phone.
+
+### Fixed
+
+- **Notify search engines of changes** sends the pages of a publish. In 1.0.740 the notifications were not sent.
+
 ## 1.0.740 — 2026-12-08
 
 ### Added
