@@ -2,6 +2,34 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.740 — 2026-12-08
+
+### Added
+
+- Publish a MkDocs or a Docusaurus repository as it is. Revdoku reads its config, its navigation and its Markdown syntax, and the pages keep their addresses. See [What Revdoku publishes](/docs-sites#what-revdoku-publishes).
+- Tell search engines about your changes. After each publish, Revdoku notifies Bing and other search engines of new, changed and removed pages. Find **Notify search engines of changes** in **Settings** → **Misc**. It needs a paid plan.
+
+### Improved
+
+- A portal is a docs site: Revdoku publishes Markdown and MDX pages with their images and files. It no longer publishes the HTML pages, scripts and style sheets of a repository. See [Files that sync and publish](/docs-sites#files-that-sync-and-publish).
+- The sitemap of a portal gives each page the date of its last change.
+- A relative link in a page starts at the folder of its file, as on GitHub, and a link to the file of another page opens that page. See [Links in a page](/docs-sites#links-in-a-page).
+- **Support** in the last row of each page opens the same form, address or link as the **Support** button of the header.
+- The links for AI agents in the last row of each page start with `llms.txt`.
+- **Settings** → **Contact form** takes a link to a page on GitHub, such as your Discussions or Issues. A link to another website needs a paid plan.
+- The API, MCP and the CLI change the search engine setting too. See [Change the site settings](/api-reference/publications#change-the-site-settings).
+
+Your portal gets the changes of its pages at its next publish.
+
+## 1.0.739 — 2026-12-07
+
+### Improved
+
+- The setup of a new portal copies the README of a public GitHub repository as it is, with the pages that it links. No AI rewrites them.
+- An AI app or your code starts the same copy. See [Docs from a public GitHub repository](/api#docs-from-a-public-github-repository).
+- To use another custom domain, remove the current one first in **Settings** → **Domain**. The dashboard asks you to type the domain.
+- The Revdoku docs are at [support.revdoku.com](/). Links to `docs.revdoku.com` still open them.
+
 ## 1.0.737 — 2026-12-05
 
 ### Added

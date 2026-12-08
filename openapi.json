@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "10.1.0",
+    "version": "10.5.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -2742,7 +2742,7 @@
           "Files"
         ],
         "summary": "Scan a website for docs pages",
-        "description": "Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one docs page per page into _docs/, listed in one navigation group of docs.json. A scan never replaces a file, and the pages wait for the next publish. A project with a connected GitHub repository keeps its docs there: a scan answers 409 SYNCED_COPY_READ_ONLY. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans the website of its owner's work email: the domain of that email and its subdomains. Another website answers 403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED with details.allowed_domain and details.field urls. An account whose owner has a free email address has no scan: 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.",
+        "description": "Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one docs page per page into _docs/, listed in one navigation group of docs.json. The github.com address of a public repository, alone in urls, copies the README that GitHub shows and the Markdown pages that it links, as they are, without an AI (at most 3 pages): use it for a repository without docs to connect. It needs no work email. A scan never replaces a file, and the pages wait for the next publish. A project with a connected GitHub repository keeps its docs there: a scan answers 409 SYNCED_COPY_READ_ONLY. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans the website of its owner's work email: the domain of that email and its subdomains. Another website answers 403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED with details.allowed_domain and details.field urls. An account whose owner has a free email address has no scan: 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -2910,7 +2910,7 @@
           "Publications"
         ],
         "summary": "Publish the site",
-        "description": "Publishes the project's files as its site, or republishes them. The build runs in the background: get the site until status is ready or failed. A project without a repository publishes the docs in _docs/. A first publish before the first copy of the connected GitHub repository is done builds nothing yet: the answer has status queued with waiting_for github_sync, and the site publishes when the copy finishes. A publish of a link whose auto_publish is off does not wait: it returns 409 GITHUB_SYNC_PENDING, and the client publishes again after the copy. While a publish or an unpublish of the site runs, the answer is 409 PUBLICATION_PUBLISH_IN_PROGRESS with details.status: read the site until status is ready or failed. A copy that failed returns 409 GITHUB_SYNC_FAILED, and a project with nothing to publish returns 422 PUBLICATION_NOTHING_TO_PUBLISH. A publish of a connected repository without a live site checks the copied folder: when it looks like source code, not like a docs site or a static site, the answer is 409 PUBLICATION_SOURCE_CODE and nothing is built, because a site serves every file of the folder. Scan the repository for a docs folder, or send confirm_source_code: true after a person agrees. A first publish that waits for the first copy is checked when the copy is done: the site then reads status failed with error.code PUBLICATION_SOURCE_CODE. A refused publish changes nothing, also not support. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.",
+        "description": "Publishes the project's files as its site, or republishes them. The build runs in the background: get the site until status is ready or failed. A project without a repository publishes the docs in _docs/. A first publish before the first copy of the connected GitHub repository is done builds nothing yet: the answer has status queued with waiting_for github_sync, and the site publishes when the copy finishes. A publish of a link whose auto_publish is off does not wait: it returns 409 GITHUB_SYNC_PENDING, and the client publishes again after the copy. While a publish or an unpublish of the site runs, the answer is 409 PUBLICATION_PUBLISH_IN_PROGRESS with details.status: read the site until status is ready or failed. A copy that failed returns 409 GITHUB_SYNC_FAILED, and a project with nothing to publish returns 422 PUBLICATION_NOTHING_TO_PUBLISH. A publish of a connected repository without a live site checks the copied folder: when it looks like source code, not like docs, the answer is 409 PUBLICATION_SOURCE_CODE and nothing is built, because a site serves the JSON and YAML files of the folder beside its pages. Scan the repository for a docs folder, or send confirm_source_code: true after a person agrees. A first publish that waits for the first copy is checked when the copy is done: the site then reads status failed with error.code PUBLICATION_SOURCE_CODE. A refused publish changes nothing, also not support. Never retry it automatically after an unknown result: read the resource first. Uses credits; see https://app.revdoku.com/pricing.json.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -6985,7 +6985,7 @@
                   "null"
                 ],
                 "maxLength": 300,
-                "description": "With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link needs a paid plan: on Free the answer is 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason."
+                "description": "With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link to a website other than GitHub (github.com, github.io) needs a paid plan: 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason."
               }
             },
             "description": "How visitors of the site reach a person, as publication.support. Omit or null to keep the current setting. The publish saves it and applies it."
@@ -7332,7 +7332,7 @@
           },
           "publishable": {
             "type": "boolean",
-            "description": "True when the folder looks like a site: a docs site, or a static site with its own index.html. False when it looks like source code or has no pages: a site serves every file of the folder, so a first publish of it answers 409 PUBLICATION_SOURCE_CODE unless confirm_source_code is true."
+            "description": "True when the folder looks like docs: a docs.json or mint.json, or Markdown pages. False when it looks like source code or has no Markdown page. A first publish of a folder that looks like source code answers 409 PUBLICATION_SOURCE_CODE unless confirm_source_code is true. A folder of HTML pages is no site: Revdoku publishes docs, not static websites."
           },
           "not_publishable_reason": {
             "type": [
@@ -7369,7 +7369,7 @@
                 },
                 "format": {
                   "type": "string",
-                  "description": "The docs format that its files name, such as mintlify, docusaurus or mkdocs; markdown for plain Markdown pages, static for a static site."
+                  "description": "The docs format that its files name, such as mintlify, docusaurus or mkdocs; markdown for plain Markdown pages."
                 },
                 "publishable": {
                   "type": "boolean",
@@ -9402,6 +9402,7 @@
           "project_id",
           "layout",
           "hide_from_search_engines",
+          "notify_search_engines",
           "show_badge",
           "ask",
           "support",
@@ -9438,6 +9439,13 @@
               "null"
             ],
             "description": "true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED."
+          },
+          "notify_search_engines": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, off on Free. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED)."
           },
           "show_badge": {
             "type": [
@@ -9825,6 +9833,13 @@
             ],
             "description": "true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED."
           },
+          "notify_search_engines": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, off on Free. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED)."
+          },
           "show_badge": {
             "type": [
               "boolean",
@@ -9943,7 +9958,7 @@
                   "null"
                 ],
                 "maxLength": 300,
-                "description": "With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link needs a paid plan: on Free the answer is 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason."
+                "description": "With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link to a website other than GitHub (github.com, github.io) needs a paid plan: 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason."
               }
             },
             "description": "How a visitor reaches a person, as site_settings.support. Null: the default, form with Step 2 on."
@@ -10336,13 +10351,13 @@
             "items": {
               "type": "string"
             },
-            "description": "Pages of one public website, such as acme.com or https://acme.com/pricing. One address: that page and the pages it links. Two or more: exactly those pages."
+            "description": "Pages of one public website, such as acme.com or https://acme.com/pricing. One address: that page and the pages it links. Two or more: exactly those pages. Or one address of a public GitHub repository, such as github.com/acme/tool or github.com/acme/tool/tree/main."
           },
           "max_pages": {
             "type": "integer",
             "minimum": 1,
             "maximum": 8,
-            "description": "The most docs pages to write. Default 8."
+            "description": "The most docs pages to write. Default 8, and 3 for a repository (at most 3)."
           },
           "account_id": {
             "type": "string",

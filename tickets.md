@@ -24,7 +24,7 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 | Contact form | A form for an email address and a message. |
 | Contact form and email | The form, and your support address on every page. |
 | Email address only | Your support address. |
-| Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
+| Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. A link to a website other than GitHub (`github.com`, `github.io`) needs a paid plan. |
 | Nothing | No **Contact us** and no **Support** button. |
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.

@@ -40,7 +40,7 @@ Revdoku publishes the portal and shows its address. Select **Go to the dashboard
 
 <Note>
 
-For a repository without a docs folder, the setup can write starter pages from its README. Without a repository and without a website, the portal starts with a welcome page that you edit in **Docs**.
+For a repository without a docs folder, the setup can copy its README and its Markdown pages as they are. Without a repository and without a website, the portal starts with a welcome page that you edit in **Docs**.
 
 With a personal email address, such as Gmail, the setup has no website step. To get pages from your website, sign up with an email of that website.
 
