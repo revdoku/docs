@@ -386,7 +386,7 @@ Guide: [Docs from a website](/api#docs-from-a-website)
 
 `POST /v1/projects/{project_id}/website_scan`
 
-Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one docs page per page into _docs/, listed in one navigation group of docs.json. A scan never replaces a file, and the pages wait for the next publish. A project with a connected GitHub repository keeps its docs there: a scan answers 409 SYNCED_COPY_READ_ONLY. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans the website of its owner's work email: the domain of that email and its subdomains. Another website answers 403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED with details.allowed_domain and details.field urls. An account whose owner has a free email address has no scan: 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.
+Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one docs page per page into _docs/, listed in one navigation group of docs.json. The github.com address of a public repository, alone in urls, copies the README that GitHub shows and the Markdown pages that it links, as they are, without an AI (at most 3 pages): use it for a repository without docs to connect. It needs no work email. A scan never replaces a file, and the pages wait for the next publish. A project with a connected GitHub repository keeps its docs there: a scan answers 409 SYNCED_COPY_READ_ONLY. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans the website of its owner's work email: the domain of that email and its subdomains. Another website answers 403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED with details.allowed_domain and details.field urls. An account whose owner has a free email address has no scan: 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.
 
 **Parameters**
 
@@ -398,8 +398,8 @@ Starts a scan in the background: Revdoku reads the public pages of a website, an
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `urls` | array of string | yes | Pages of one public website, such as acme.com or https://acme.com/pricing. One address: that page and the pages it links. Two or more: exactly those pages. |
-| `max_pages` | integer | no | The most docs pages to write. Default 8. |
+| `urls` | array of string | yes | Pages of one public website, such as acme.com or https://acme.com/pricing. One address: that page and the pages it links. Two or more: exactly those pages. Or one address of a public GitHub repository, such as github.com/acme/tool or github.com/acme/tool/tree/main. |
+| `max_pages` | integer | no | The most docs pages to write. Default 8, and 3 for a repository (at most 3). |
 
 **Example**
 

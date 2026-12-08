@@ -148,7 +148,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/github/scan" \
 | `scan.repo_full_name` | string |  |
 | `scan.branch` | string | The branch that was read. |
 | `scan.repo_path` | string or null | The folder that publishable and reason describe: the repo_path that you sent, else the folder of the connected link when you scan the connected repository, else recommended_path. |
-| `scan.publishable` | boolean | True when the folder looks like a site: a docs site, or a static site with its own index.html. False when it looks like source code or has no pages: a site serves every file of the folder, so a first publish of it answers 409 PUBLICATION_SOURCE_CODE unless confirm_source_code is true. |
+| `scan.publishable` | boolean | True when the folder looks like docs: a docs.json or mint.json, or Markdown pages. False when it looks like source code or has no Markdown page. A first publish of a folder that looks like source code answers 409 PUBLICATION_SOURCE_CODE unless confirm_source_code is true. A folder of HTML pages is no site: Revdoku publishes docs, not static websites. |
 | `scan.not_publishable_reason` | string or null | Why the folder does not look like a site, in one sentence. Null when publishable is true. |
 | `scan.recommended_path` | string or null | The folder that Revdoku recommends: the first entry of folders. Pass it as repo_path to connectGithubRepository. Null is the whole repository. |
 | `scan.folders` | array of object | The folders that hold docs, the best first, at most 8, and the whole repository (path null) always listed. Fields: `path`, `format`, `publishable`. |

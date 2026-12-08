@@ -77,6 +77,7 @@ curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/publication" -H
 
 - `url` is the address of your portal, such as `https://acme.revdoku.net/`. From now on, each push to the connected branch publishes the site again.
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees that every file of the folder is public.
+- A folder without a Markdown page answers `422 PUBLICATION_NOTHING_TO_PUBLISH`: Revdoku publishes docs, not HTML pages.
 - Each publish uses credits. Never repeat a publish after a timeout: read the site first.
 
 ## 6. Check what AI agents read

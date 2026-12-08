@@ -46,8 +46,9 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Setting | What it does |
 | --- | --- |
 | Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
+| Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It needs a paid plan, and it is off while the site is hidden from search engines. |
 | Show Revdoku badge | The small "published with Revdoku" link. |
 
 ## From code
 
-`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the layout, Ask, the contact form, the header, the footer, the color and the announcement. See [Change the site settings](/api-reference/publications#change-the-site-settings). The custom domain and the website address change only in the dashboard.
+`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the layout, Ask, the contact form, the header, the footer, the color, the announcement and the search engine settings. See [Change the site settings](/api-reference/publications#change-the-site-settings). The custom domain and the website address change only in the dashboard.

@@ -276,6 +276,10 @@ A website scan reads the public pages of a website, and an AI writes one docs pa
 
 An account scans the website of its owner's work email and its subdomains. Another website answers `403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED`.
 
+### Docs from a public GitHub repository
+
+For a public repository without docs to connect, send its address alone in `urls`, such as `github.com/acme/app`. Revdoku copies the README, and the Markdown pages that the README links, as they are: no AI rewrites them. The copy is a snapshot. To follow the repository, connect it: see [Connect a GitHub repository](/quickstart#4-connect-your-github-repository).
+
 ## Sites
 
 A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. Every site is public. The API calls the site a `publication`. See the [Publications reference](/api-reference/publications).

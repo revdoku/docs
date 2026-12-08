@@ -4,7 +4,7 @@ sidebarTitle: Docs
 description: Your docs come from a GitHub repository, or you write them in Revdoku. Revdoku publishes them as your portal.
 ---
 
-The docs of a project are Markdown and MDX pages, in the format of Mintlify. They come from one of two places:
+The docs of a project are Markdown and MDX pages. Revdoku reads plain Markdown and the formats of Mintlify, MkDocs and Docusaurus: see [What Revdoku publishes](#what-revdoku-publishes). The docs come from one of two places:
 
 | Source | Where you change a page | When the portal changes |
 | --- | --- | --- |
@@ -54,7 +54,20 @@ Select **Edit** beside **Republish** and choose **Live site** or a preview. The 
 
 ## What Revdoku publishes
 
-A folder with `docs.json` or `mint.json`, or with at least one Markdown page and no `index.html`, becomes a docs site. A Mintlify repository works as it is, and so does a folder of plain Markdown files. A repository of another docs tool, such as Docusaurus, MkDocs or GitBook, publishes its Markdown pages, and the sidebar follows its folders. A folder with its own `index.html` at the root is published as it is. A project without a page has nothing to publish.
+Revdoku publishes docs. A folder with a docs config, or with at least one Markdown or MDX page, becomes your portal. Revdoku reads these formats:
+
+| Format | Revdoku finds it by | What Revdoku reads |
+| --- | --- | --- |
+| Mintlify | `docs.json` or `mint.json` | The navigation, the colors, the logo, the header and the footer, the redirects and the components. |
+| MkDocs | `mkdocs.yml` | The name, `nav`, the color and the logo of the Material theme, the redirects, and the pages of `docs_dir`. Admonitions, content tabs and snippets work. |
+| Docusaurus | `docusaurus.config.js` (or `.ts`) | The navbar, the footer, the sidebars and the docs folder. Admonitions, `Tabs` and partials work. |
+| Plain Markdown | A folder of `.md` and `.mdx` pages | The sidebar follows your folders. |
+
+- For MkDocs and Docusaurus, connect the folder that holds the config file, not the `docs` folder inside it.
+- A site that moves from MkDocs or Docusaurus keeps the addresses of its pages.
+- A repository of another docs tool, such as VitePress, Starlight or GitBook, publishes as plain Markdown.
+- Revdoku never runs code of your repository. So plugins, React pages and components, and the CSS of a theme are not read.
+- A folder of HTML pages is not a docs site: Revdoku publishes no HTML page of a repository. A project without a Markdown page has nothing to publish.
 
 | Feature | How it works |
 | --- | --- |
@@ -62,6 +75,7 @@ A folder with `docs.json` or `mint.json`, or with at least one Markdown page and
 | Navigation | From `navigation` in `docs.json` or `mint.json`, or from your folders. |
 | API reference | One page for each tag of your OpenAPI document. Each endpoint has **Try it**, which sends a real request from the visitor's browser. Your API must allow browser requests (CORS). |
 | Search | Every page is in the search of the portal. |
+| Search engines | `sitemap.xml` lists every page with the date of its last change. Revdoku can also tell Bing and other search engines about new and changed pages after each publish: see **Notify search engines of changes** in [Design and settings](/customize#general-settings). |
 | Header and footer | `logo`, `favicon`, `navbar`, `footer` and `banner` in `docs.json`. **Settings** → **Navigation** can replace the links. See [Design and settings](/customize). |
 | Page menu | **Copy page** and a menu to view the page as Markdown or open it in ChatGPT or Claude. Choose the items with `contextual.options`. |
 
@@ -90,17 +104,30 @@ Your docs are at the root of the portal.
 | `guides/setup.md` | `/guides/setup/` |
 | The Markdown of a page | The address of the page with `.md`, such as `/guides/setup.md` |
 
-Write links between your pages as on Mintlify, such as `/guides/setup` or a relative link. Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and other files keep their addresses.
+Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and the other published files keep their addresses.
+
+### Links in a page
+
+| Link | Where it leads |
+| --- | --- |
+| A path from the root, such as `/guides/setup` | That address of your portal. |
+| A relative link, such as `shot.png` or `../install` | It starts at the folder of its file, as on GitHub. In `guides/setup.md`, `shot.png` is `/guides/shot.png`. |
+| A relative link to the file of a page, such as `../install.md` | The address of that page. |
+| A full address, such as `https://github.com/acme/app/issues` | It stays as you wrote it. |
+
+Revdoku adds no link to GitHub by itself. To link a file that is not on your portal, such as the license of your repository, write its full address.
 
 ## Files that sync and publish
 
 | Group | Files | What happens |
 | --- | --- | --- |
 | Never copied | Secrets and keys (`.env`, `.pem`, `credentials.*`), cloud and tool folders (`.aws`, `.ssh`), databases and logs, archives and programs, `.git`, `node_modules`, `.github/workflows`, and files above the size limit of your account | They never enter the project. **Settings** → **GitHub** lists the files that were too large. |
-| Copied, never published | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and other instructions for AI coding agents, dot files and dot folders (except `.well-known`), lock files and scripts | The project keeps them, but the site never serves them. |
-| Published | Every other file of the published folder: pages, images and the OpenAPI document | A page that `docs.json` does not list is not in the sidebar, but it still has an address and is in search. |
+| Copied, never published | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and other instructions for AI coding agents, dot files and dot folders (except `.well-known`), lock files, HTML pages, scripts, style sheets, fonts, source code and every other file type that is not in the next row | The project keeps them, and **Docs** shows them, but the site never serves them. |
+| Published | Markdown and MDX pages, the docs config, images (`png`, `jpg`, `gif`, `webp`, `avif`, `svg`, `ico`), video and audio (`mp4`, `webm`, `mp3`, `wav`), PDF files, JSON and YAML files, and the OpenAPI document | A page that `docs.json` does not list is not in the sidebar, but it still has an address and is in search. |
 
-Never keep private files in the published folder of a repository. In **Docs**, the dashboard previews Markdown, text, code, images and HTML. Other files download.
+Your own `robots.txt`, `sitemap.xml`, `llms.txt` or `llms-full.txt` at the root of the published folder replaces the file that Revdoku writes.
+
+Never keep private files in the published folder of a repository: the site serves its JSON and YAML files. In **Docs**, the dashboard previews Markdown, text, code, images and HTML. Other files download.
 
 ## Docs for AI agents
 
