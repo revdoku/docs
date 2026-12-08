@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.743 — 2026-12-08
+
+### Added
+
+- Answer a ticket from your mail app. Reply to the email of a new request, and write above the quoted message: your reply goes to the customer from your support address, and the ticket becomes pending. It needs a paid plan.
+- **Settings** → **Support email** has **Reply to tickets by email**. Choose whether such a reply is sent to the customer or added to the ticket as an internal note.
+
 ## 1.0.741 — 2026-12-08
 
 ### Improved
