@@ -13,8 +13,10 @@ People ask ChatGPT, Claude and coding agents about your product. Every portal gi
 | `<page>.md` | The Markdown of one page: its address with `.md` in place of the last slash, such as `/guides/setup.md`. |
 | `<portal>/_revdoku/search?q=` | Search results as JSON. |
 | `<portal>/.well-known/mcp` | The discovery document that names the MCP server. |
+| `<portal>/all` | **Site Index**: one page that lists every page of the portal by section, for people and for AI agents that work in a browser. |
 
-The footer of every page links these addresses under **For AI agents**.
+The last line of every page links these addresses under **For AI agents**, and the page list ends with **Site Index**.
+The Markdown of a page starts with one line that links `llms.txt`, `llms-full.txt` and the MCP server, so an agent that reads one page finds the others.
 
 ## Add your docs to an AI app
 

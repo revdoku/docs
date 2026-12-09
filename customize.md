@@ -17,12 +17,27 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 
 | Tab | What you set |
 | --- | --- |
-| Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The primary color of links and buttons: white text must be easy to read on it. The icon of the site. |
+| Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The colors: see [Colors](#colors). The icon of the site. |
 | Top announcement | One line at the top of every page, such as news or a sale. |
 | Copy options | The items of the **Copy page** button beside the title of each page, such as **View as Markdown** or **Open in ChatGPT**. |
 | Tweaks | Small additions to your pages, such as **Open images on click in a popup**. |
 
 `layout`, `logo`, `favicon` and `colors` in `docs.json` work too. A setting that you save in the dashboard wins over `docs.json`.
+
+### Colors
+
+A portal has one primary color for its links and buttons. You can set it in two places.
+
+| Where | What you set |
+| --- | --- |
+| `docs.json` | `colors.primary`: the primary color. `colors.light`: the color of links in the dark theme. `colors.dark`: the color of buttons. These are the keys of Mintlify. |
+| **Settings** → **Appearance** → **Colors** | **Primary color** and **Color in the dark theme**. A color that you save here wins over `docs.json`. |
+
+- Use `docs.json` when your docs are in a GitHub repository: the colors change with a commit, as the pages do.
+- Use the dashboard when you have no repository, or to change a color without a commit. **Use the color of docs.json** puts the colors of `docs.json` back.
+- Leave **Automatic** on for the dark theme, and Revdoku makes a lighter color from your primary color, so links stay easy to read on the dark page.
+- A color must be easy to read: white text on the primary color, and the color of the dark theme on the dark page. The dashboard shows both themes before you save.
+- A page follows the theme of the visitor's device, light or dark. The visitor can switch the theme on the page.
 
 ## Header and footer
 
@@ -51,4 +66,4 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 
 ## From code
 
-`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the layout, Ask, the contact form, the header, the footer, the color, the announcement and the search engine settings. See [Change the site settings](/api-reference/publications#change-the-site-settings). The custom domain and the website address change only in the dashboard.
+`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the layout, Ask, the contact form, the header, the footer, the colors, the announcement and the search engine settings. See [Change the site settings](/api-reference/publications#change-the-site-settings). The custom domain and the website address change only in the dashboard.
