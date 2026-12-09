@@ -79,6 +79,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
 | `publication` | Publication | A project's published site, or its 24-hour preview. |
 | `publication.id` | string or null | Publication ID. Null while a first publish waits for the first copy of the GitHub repository. |
 | `publication.url` | string or null | The site address. |
+| `publication.edit_url` | string or null | The address that opens the site, or the preview, in edit mode. Give it to a person: the person changes text and writes comments in the browser, then copies them as one prompt for the AI app, which writes the files. The link gives no access. Null while the site does not serve. |
 | `publication.preview` | boolean | True for a 24-hour preview. |
 | `publication.branch` | string or null | The branch of the connected GitHub repository that a branch preview shows. Null for the site and for a preview of the project's files. |
 | `publication.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |
@@ -462,7 +463,8 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `character`, `widget_websites`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
 | `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; Free reads null. Fields: `links`, `primary`, `footer_columns`. |
-| `site_settings.primary_color` | string or null | The site color, such as #2563eb. White text on it needs a contrast of 4.5:1. docs.json colors.primary wins. Null: none. A paid plan sets it; Free reads null. |
+| `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; Free reads null. |
+| `site_settings.primary_color_dark` | string or null | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). A paid plan sets it; Free reads null. |
 | `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
 | `site_settings.redirects` | array of object or null | The redirect rules of the site, applied before a page is served. Null: none. The live site gets a change at the next publish. Fields: `from`, `to`, `status`. |
 | `site_settings.headers` | array of object or null | Response headers of the site by path. Null: none. The live site gets a change at the next publish. Fields: `for`, `headers`. |
@@ -505,7 +507,8 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `navigation.links` | array of object or null | no | The header links of the owner. Null: the header follows docs.json. Fields: `label`, `href`. |
 | `navigation.primary` | object or null | no | The button of the header. Null: none (or the button of docs.json while links is null). |
 | `navigation.footer_columns` | array of object or null | no | The footer columns of the owner. Null: the footer follows docs.json. Fields: `header`, `items`. |
-| `primary_color` | string or null | no | The site color, such as #2563eb. White text on it needs a contrast of 4.5:1. docs.json colors.primary wins. Null: none. |
+| `primary_color` | string or null | no | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. |
+| `primary_color_dark` | string or null | no | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
 | `redirects` | array of object or null | no | The redirect rules, replaced as a whole. A wrong rule answers 422 INVALID_ARGUMENT with details.field redirects. Null removes them. |
 | `redirects[].from` | string | yes | A path of the site that starts with /. A trailing * matches every path under it. |

@@ -295,7 +295,7 @@ A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a 
 
 ### Site settings
 
-`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the settings of the site: `layout`, `ask`, `support` (the way to a person), `navigation` (the header and the footer), `primary_color`, `announcement`, `redirects` and more. A `PATCH` changes only the fields that you send, and `null` removes a setting.
+`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the settings of the site: `layout`, `ask`, `support` (the way to a person), `navigation` (the header and the footer), `primary_color` and `primary_color_dark` (the colors), `announcement`, `redirects` and more. A `PATCH` changes only the fields that you send, and `null` removes a setting.
 
 A change never publishes. While the site's `republish_reasons` is not empty, publish again. The custom domain and the website address change only in the dashboard.
 
