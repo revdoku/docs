@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Revdoku Support",
+  "name": "Revdoku Docs",
   "colors": { "primary": "#2563eb" },
   "logo": { "light": "/logo-light.svg", "dark": "/logo-dark.svg" },
   "favicon": "/favicon.svg",
