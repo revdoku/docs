@@ -1,7 +1,7 @@
 # Revdoku documentation
 
 This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [support.revdoku.com](https://support.revdoku.com/):
-the guides, the API reference and the MCP and CLI guides. No other repository has a copy to edit.
+the guides, the API reference and the MCP guide. No other repository has a copy to edit.
 Revdoku publishes this repository as a docs site. Each push to `main` publishes the site again.
 A preview of another branch is made on request (the menu beside **Republish** in the dashboard) and lasts 24 hours.
 
@@ -17,11 +17,10 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `examples/` | Runnable JavaScript, TypeScript and Python examples with their checks. | Here |
 | `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Here |
 | `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Here |
-| `cli.md` | The CLI guide. | Here |
 
 ## Every file is edited here
 
-This repository is separate from the Revdoku application. Nothing copies files into it or generates them: edit every page here, also `openapi.json`, `api-reference/` and `cli.md`.
+This repository is separate from the Revdoku application. Nothing copies files into it or generates them: edit every page here, also `openapi.json` and `api-reference/`.
 When the API changes, update `openapi.json`, the page of each changed resource in `api-reference/` and the guides that show it, in one pull request.
 
 ## Edit a page

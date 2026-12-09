@@ -57,17 +57,17 @@ See [Docs for AI agents](/ai-agents).
 
 ## Build a portal with an AI app
 
-An AI app can build and run a whole portal through the API, [MCP](/mcp) or the [CLI](/cli), with the same steps:
+An AI app can build and run a whole portal through the API or [MCP](/mcp), with the same steps:
 
-| Step | REST | MCP | CLI |
-| --- | --- | --- | --- |
-| 1. Choose or create a project | `GET`, `POST /v1/projects` | `project_list`, `project_create` | `revdoku ls`, `revdoku create` |
-| 2. Connect the docs on GitHub | `GET …/github/scan`, `POST …/github` | `project_github` | `revdoku github scan`, `revdoku github connect` |
-| 3. Without a repository: get docs from a website | `POST …/website_scan` | `project_website_scan` | `revdoku scan URL` |
-| 4. Write or change docs | `POST …/files` | `project_file_write` | — |
-| 5. Publish | `POST …/publication` | `project_publish` | `revdoku publish` |
-| 6. Change the site settings | `PATCH …/site_settings` | `project_publish` with `action: "settings"` | `revdoku settings set` |
-| 7. Answer tickets | `…/tickets`, `…/draft`, `…/messages` | `project_ticket_*` | `revdoku tickets`, `ticket-draft`, `ticket-reply` |
+| Step | REST | MCP |
+| --- | --- | --- |
+| 1. Choose or create a project | `GET`, `POST /v1/projects` | `project_list`, `project_create` |
+| 2. Connect the docs on GitHub | `GET …/github/scan`, `POST …/github` | `project_github` |
+| 3. Without a repository: get docs from a website | `POST …/website_scan` | `project_website_scan` |
+| 4. Write or change docs | `POST …/files` | `project_file_write` |
+| 5. Publish | `POST …/publication` | `project_publish` |
+| 6. Change the site settings | `PATCH …/site_settings` | `project_publish` with `action: "settings"` |
+| 7. Answer tickets | `…/tickets`, `…/draft`, `…/messages` | `project_ticket_*` |
 
 A GitHub copy, a website scan and a publish run in the background: wait until each one is `ready`. With a repository, a change of the docs is a commit on a `revdoku/` branch: publish that branch to put it live. The custom domain and the email settings change only in the dashboard, and so does the delete of a project or a ticket.
 

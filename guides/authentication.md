@@ -21,7 +21,7 @@ Never ask a person to paste a password, a two-factor code or an API key into an 
 POST https://app.revdoku.com/oauth/register
 Content-Type: application/json
 
-{"client_name": "Acme CLI", "redirect_uris": [], "grant_types": ["urn:ietf:params:oauth:grant-type:device_code", "refresh_token"], "response_types": [], "token_endpoint_auth_method": "none"}
+{"client_name": "Acme agent", "redirect_uris": [], "grant_types": ["urn:ietf:params:oauth:grant-type:device_code", "refresh_token"], "response_types": [], "token_endpoint_auth_method": "none"}
 
 POST https://app.revdoku.com/oauth/device_authorization
 Content-Type: application/json
@@ -33,8 +33,6 @@ Content-Type: application/json
 3. The person checks that the browser shows the same Connection ID, chooses the projects and the permission, and selects **Connect**.
 4. Poll `POST /oauth/token` every `interval` seconds. `authorization_pending` means wait, `slow_down` means poll less often, and `access_denied` or `expired_token` means start again.
 5. The token answer has `revdoku_api_key`, an API key for the REST API. Store it privately.
-
-The `revdoku` command-line tool does this with `revdoku login`.
 
 ## Permissions
 
@@ -52,6 +50,6 @@ Optional headers show your tool in the activity log of the account:
 
 ```http
 User-Agent: AcmeCLI/1.0
-X-Revdoku-Agent: acme-cli
+X-Revdoku-Agent: acme-agent
 X-Revdoku-Agent-Version: 1.0.0
 ```
