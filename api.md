@@ -282,7 +282,7 @@ For a public repository without docs to connect, send its address alone in `urls
 
 ## Sites
 
-A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. Every site is public. The API calls the site a `publication`. See the [Publications reference](/api-reference/publications).
+A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. A site is public, or its owner protects it with a password in the dashboard. The API calls the site a `publication`. See the [Publications reference](/api-reference/publications).
 
 1. Publish: `POST /v1/projects/{project_id}/publication`. Before the first copy of the repository is done, the answer has `waiting_for` `github_sync`, and the site publishes when the copy is done.
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`.

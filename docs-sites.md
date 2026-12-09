@@ -94,6 +94,20 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 - Each publish uses credits. See [Pricing](https://app.revdoku.com/pricing).
 - Disconnect the repository in **Settings** → **GitHub**. The project keeps its files, and the portal stays live.
 
+## Protect a site with a password
+
+On a paid plan, a site can ask its visitors for one shared password, for example while your team reviews the docs before a launch.
+
+1. Open **Settings** → **General** and select **Protect with password**.
+2. Type the password and select **Save**. Select **Copy** to share it.
+3. Republish the site. The publish moves the files of the site to private storage.
+
+- The password page shows at once, on the site and on its previews. Visitors and AI agents need the password for every page, `llms.txt`, the Markdown of the pages, the MCP server, the search and Ask.
+- A browser keeps the password for 30 days. A new password asks every visitor again.
+- Search engines stop listing the site, and the Ask widget does not show on other websites.
+- Analytics still count the visits after the password.
+- To remove the password, clear **Protect with password**, then republish the site.
+
 ## Site addresses
 
 Your docs are at the root of the portal.
