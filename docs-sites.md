@@ -35,7 +35,7 @@ Without a repository, Revdoku keeps your docs and you edit them in **Docs**.
 
 The menu of a page has **Move…** and **Delete…**. A page shows whether it is on the live site, with **View on site**. The file `docs.json` holds the navigation: edit it the same way.
 
-With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub.
+With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub, or from your AI app through Revdoku (see [MCP](/mcp)).
 
 ### Get pages from your website
 

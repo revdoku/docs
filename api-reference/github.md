@@ -1,7 +1,7 @@
 ---
 title: "GitHub API reference"
 sidebarTitle: "GitHub"
-description: "Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku only reads the repository."
+description: "Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku also writes to the repository: a docs write (POST /v1/projects/{project_id}/files) is a commit on a `revdoku/` branch, and a publish of that branch puts it on the live branch, or opens a pull request when the branch is protected."
 ---
 
 | Operation | Request |
@@ -251,7 +251,7 @@ Guide: [GitHub repositories](/api#github-repositories)
 
 `POST /v1/projects/{project_id}/github`
 
-Makes the project's files a read-only copy of one branch of a repository, or of one folder of it. Scan it first (scanGithubRepository) and pass a docs folder as repo_path: a site serves every file of the folder. A repo_path that the branch does not have answers 422 GITHUB_SYNC_PATH_NOT_FOUND, and nothing is saved. The first sync copies the files, and each later push to the branch updates them. Revdoku writes to the repository only through POST /v1/projects/{project_id}/files and a publish of its branch. The copy is in the project folder _docs/. A project that has files there needs project_files: replace (the repository's files replace them); its tickets stay. GitHub is the source: change the files there. Needs an account owner or administrator key with admin access to all projects. A connected GitHub account must read the repository: 403 GITHUB_APP_NOT_INSTALLED gives the links for the person in error.details. In a client account, a key of the agency owner with client-account access also connects a repository of a GitHub account of its agency: the client account then has that whole repository (every branch and folder), and no other repository of that GitHub account. Never retry it automatically after an unknown result: read the resource first.
+Makes the project's docs a copy of one branch of a repository, or of one folder of it. Scan it first (scanGithubRepository) and pass a docs folder as repo_path: a site serves every file of the folder. A repo_path that the branch does not have answers 422 GITHUB_SYNC_PATH_NOT_FOUND, and nothing is saved. The first sync copies the files, and each later push to the branch updates them. Revdoku writes to the repository through POST /v1/projects/{project_id}/files (a commit on a revdoku/ branch) and a publish of that branch. The copy is in the project folder _docs/. A project that has files there needs project_files: replace (the repository's files replace them); its tickets stay. GitHub is the source: change the files there, or with a docs write. Needs an account owner or administrator key with admin access to all projects. A connected GitHub account must read the repository: 403 GITHUB_APP_NOT_INSTALLED gives the links for the person in error.details. In a client account, a key of the agency owner with client-account access also connects a repository of a GitHub account of its agency: the client account then has that whole repository (every branch and folder), and no other repository of that GitHub account. Never retry it automatically after an unknown result: read the resource first.
 
 **Parameters**
 
