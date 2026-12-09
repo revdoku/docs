@@ -106,7 +106,7 @@ The site of a project: publish it, make a 24-hour preview, read its status and a
 
 ## [GitHub](/api-reference/github)
 
-Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku only reads the repository.
+Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku also writes to the repository: a docs write (POST /v1/projects/{project_id}/files) is a commit on a `revdoku/` branch, and a publish of that branch puts it on the live branch, or opens a pull request when the branch is protected.
 
 | Operation | Request |
 | --- | --- |
