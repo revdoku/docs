@@ -2,6 +2,16 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.747 — 2026-12-09
+
+### Improved
+
+- In Ask, the email field is easier to find when a visitor asks for a person: it is highlighted, an arrow points to it, and its button says **Send**. A chat in the middle of the page is only as tall as its content.
+- **Connect your AI app** copies a short setup prompt at once. You sign in from your AI app.
+- The Pricing page shows the monthly prices first.
+
+Your portal gets the Ask changes at its next publish.
+
 ## 1.0.746 — 2026-12-09
 
 ### Added
