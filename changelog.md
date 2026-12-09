@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.748 — 2026-12-10
+
+### Improved
+
+- Connect your AI app through the [MCP server](/mcp) or the [API](/api). The Revdoku command-line tool is retired: **Connect your AI app** offers the setup prompt and the MCP server, and an AI app in a terminal adds the MCP server itself.
+
 ## 1.0.747 — 2026-12-09
 
 ### Improved
