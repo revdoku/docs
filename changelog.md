@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.746 — 2026-12-09
+
+### Added
+
+- Protect a site with a password. Turn on **Protect with password** in **Settings** → **General**, then republish: visitors and AI agents need the password, and the files of the site move to private storage. It needs a paid plan. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password).
+- A version menu for docs that list their versions in `docs.json` (`navigation.versions`). The search and Ask answer from the version of the page.
+- On a page that syncs from GitHub, **Edit** gives you a prompt for your AI app, or asks you to connect one.
+
+### Improved
+
+- New plans and prices: every paid plan is monthly or annual, and the plans include more members and AI app connections. See [Pricing](https://app.revdoku.com/pricing).
+- The search box of every site searches the full text of its pages.
+- In Ask, **Contact us** asks for your email in the chat box.
+
+Your portal gets the changes of its pages at its next publish.
+
 ## 1.0.743 — 2026-12-08
 
 ### Added
