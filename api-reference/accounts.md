@@ -34,7 +34,7 @@ curl "https://api.revdoku.com/v1/status" \
 | `status.accounts` | array of Account | Every account that this connection may use: its own account and the client accounts that an agency owner granted to it. Fields: see `Account` in [OpenAPI](/openapi.json). |
 | `status.server_version` | string |  |
 | `status.client_version` | string | Current CLI and skill release. |
-| `status.connection` | Connection | The connection of a credential: the answer of a sign-in (with api_key) and status.connection (api_key is null). One shape in both. Fields: see `Connection` in [OpenAPI](/openapi.json). |
+| `status.connection` | Connection | The connection of a credential. It never holds the API key. Fields: see `Connection` in [OpenAPI](/openapi.json). |
 | `status.user` | object | The signed-in person behind this credential. Fields: `id`, `email`, `name`. |
 | `status.dashboard_url` | string (uri) or null | Dashboard link for the account. It grants no access. Null when the server has no public address. |
 
@@ -103,7 +103,6 @@ curl "https://api.revdoku.com/v1/status" \
       "dashboard_url": "https://app.revdoku.com/projects?account_id=acct_example",
       "connection": {
         "id": "atok_example",
-        "api_key": null,
         "label": "Orders backend",
         "token_type": "api",
         "scope": "project_admin",

@@ -10,7 +10,6 @@ A command-line tool or a local AI agent can sign in to an existing account inste
 | Flow | Use it for | Endpoints |
 | --- | --- | --- |
 | OAuth device flow | Local tools and agents. The person approves in the browser. | `https://app.revdoku.com/oauth/device_authorization`, `/oauth/token` |
-| Connection code | A one-time code that the dashboard gives to an AI app. | `POST /v1/auth/grant/exchange` |
 
 Never ask a person to paste a password, a two-factor code or an API key into an AI chat.
 
@@ -36,19 +35,6 @@ Content-Type: application/json
 5. The token answer has `revdoku_api_key`, an API key for the REST API. Store it privately.
 
 The `revdoku` command-line tool does this with `revdoku login`.
-
-## Connection code
-
-In the dashboard, **Connect** → **Connect your AI** → **Copy setup prompt** puts a one-time connection code into the prompt for an AI app. The app exchanges the code for its own API key:
-
-```http
-POST https://api.revdoku.com/v1/auth/grant/exchange
-Content-Type: application/json
-
-{"grant_token": "...", "label": "Acme agent on laptop"}
-```
-
-The answer has `data.connection.api_key`. Only this answer shows the key. A code works once: when it is refused, the person copies a new prompt.
 
 ## Permissions
 

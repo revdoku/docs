@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "10.9.0",
+    "version": "11.0.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -48,10 +48,6 @@
     {
       "name": "GitHub",
       "description": "Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku also writes to the repository: a docs write (POST /v1/projects/{project_id}/files) is a commit on a `revdoku/` branch, and a publish of that branch puts it on the live branch, or opens a pull request when the branch is protected."
-    },
-    {
-      "name": "Authentication",
-      "description": "Sign-in for command-line tools and AI agents: exchange a one-time connection code from the dashboard for an API key. A server application uses an API key from the dashboard instead."
     }
   ],
   "paths": {
@@ -159,7 +155,6 @@
                       "dashboard_url": "https://app.revdoku.com/projects?account_id=acct_example",
                       "connection": {
                         "id": "atok_example",
-                        "api_key": null,
                         "label": "Orders backend",
                         "token_type": "api",
                         "scope": "project_admin",
@@ -4392,78 +4387,6 @@
           }
         }
       }
-    },
-    "/v1/auth/grant/exchange": {
-      "post": {
-        "operationId": "exchangeConnectionGrant",
-        "tags": [
-          "Authentication"
-        ],
-        "summary": "Exchange a one-time dashboard connection code for an API key",
-        "description": "The dashboard creates the one-time code when a signed-in administrator copies a connection prompt. The answer is connection, with the new API key. Never retry it: a code works once.",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "grant_token": {
-                    "type": "string"
-                  },
-                  "label": {
-                    "type": "string"
-                  },
-                  "account_id": {
-                    "type": "string",
-                    "description": "Select another granted account for this request."
-                  }
-                },
-                "required": [
-                  "grant_token"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "data": {
-                      "type": "object",
-                      "required": [
-                        "connection"
-                      ],
-                      "properties": {
-                        "connection": {
-                          "$ref": "#/components/schemas/Connection"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/Error"
-          }
-        }
-      }
     }
   },
   "components": {
@@ -4634,7 +4557,6 @@
           "INTERNAL_ERROR",
           "INVALID_ARGUMENT",
           "INVALID_CHECKSUM",
-          "INVALID_GRANT",
           "INVALID_SHA256",
           "INVALID_TEXT_ENCODING",
           "LOCKED",
@@ -5056,13 +4978,6 @@
             ],
             "description": "The ID of the credential (atok_...)."
           },
-          "api_key": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The secret API key. It has its value only in the answer that makes the key (a sign-in). Store it securely: no later answer shows it again. Null in status.connection."
-          },
           "label": {
             "type": [
               "string",
@@ -5217,7 +5132,6 @@
         },
         "required": [
           "id",
-          "api_key",
           "label",
           "token_type",
           "scope",
@@ -5235,7 +5149,7 @@
           "renewal",
           "manage_access_url"
         ],
-        "description": "The connection of a credential: the answer of a sign-in (with api_key) and status.connection (api_key is null). One shape in both."
+        "description": "The connection of a credential: status.connection of GET /v1/status. It never holds the API key."
       },
       "Status": {
         "type": "object",
