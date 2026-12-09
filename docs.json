@@ -46,8 +46,7 @@
           "api-reference/events",
           "api-reference/files",
           "api-reference/publications",
-          "api-reference/github",
-          "api-reference/authentication"
+          "api-reference/github"
         ]
       },
       { "group": "MCP", "pages": ["mcp"] },

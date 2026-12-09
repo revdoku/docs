@@ -120,11 +120,3 @@ Connect a GitHub repository to a project. Its docs become the project's `_docs/`
 | [Sync the GitHub repository now](/api-reference/github#sync-the-github-repository-now) | `POST /v1/projects/{project_id}/github/sync` |
 | [List the branches that can get a preview](/api-reference/github#list-the-branches-that-can-get-a-preview) | `GET /v1/projects/{project_id}/github/branches` |
 | [Get the links to add a GitHub account](/api-reference/github#get-the-links-to-add-a-github-account) | `GET /v1/projects/{project_id}/github/setup_link` |
-
-## [Authentication](/api-reference/authentication)
-
-Sign-in for command-line tools and AI agents: exchange a one-time connection code from the dashboard for an API key. A server application uses an API key from the dashboard instead.
-
-| Operation | Request |
-| --- | --- |
-| [Exchange a one-time dashboard connection code for an API key](/api-reference/authentication#exchange-a-one-time-dashboard-connection-code-for-an-api-key) | `POST /v1/auth/grant/exchange` |

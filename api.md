@@ -25,7 +25,7 @@ Create an API key in the dashboard: **Connect** → **Connect via API** → **Co
 
 **Connect via API** creates a `project_admin` key for all projects. In a project, **This project** creates a key for that project only, which can read it and answer its tickets. `GET /v1/status` shows the scope and the projects of a key.
 
-Command-line tools and AI agents can also sign in in the browser, or with a connection code from the dashboard. See [Authentication](/guides/authentication). AI apps can use the [MCP server](/mcp) instead of a key.
+Command-line tools and AI agents can also sign in in the browser. See [Authentication](/guides/authentication). AI apps can use the [MCP server](/mcp) instead of a key.
 
 ## Requests and responses
 
