@@ -2,6 +2,18 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.749 — 2026-12-10
+
+### Improved
+
+- Each code block on a docs page has a bar above the code with its title or language, **Ask about this code** and **Copy**. The buttons no longer cover the code.
+
+### Fixed
+
+- Steps, tabs and other components in a Markdown page show their indented text as text, not as code.
+
+Your portal gets these changes at its next publish.
+
 ## 1.0.748 — 2026-12-10
 
 ### Improved
