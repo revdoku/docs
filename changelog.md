@@ -2,6 +2,18 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.751 — 2026-12-10
+
+### Improved
+
+- In Ask, **Contact us** opens a short form in place of the chat input: the visitor's email above the message, sent with one **Send**. After a chat, the message starts with the visitor's question.
+
+### Fixed
+
+- Tip, Note and Warning boxes, cards and accordions on a docs page no longer show an empty band above or below their text.
+
+Your portal gets these changes at its next publish.
+
 ## 1.0.749 — 2026-12-10
 
 ### Improved
