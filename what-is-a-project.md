@@ -62,6 +62,6 @@ Every page has **Search or ask** and, when your portal has a way to reach your t
 
 ## Projects in the API
 
-The API, MCP and the CLI use the same word: `/v1/projects`, the `project_*` tools and `--project-id`. A project ID starts with `prj_`. The published website of a project is its site, which the API calls a `publication`.
+The API and MCP use the same word: `/v1/projects` and the `project_*` tools. A project ID starts with `prj_`. The published website of a project is its site, which the API calls a `publication`.
 
 The number of projects is a limit of your account: see [Pricing](https://app.revdoku.com/pricing).

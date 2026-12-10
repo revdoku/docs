@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.748 — 2026-12-10
+
+### Improved
+
+- Connect your AI app through the [MCP server](/mcp) or the [API](/api). The Revdoku command-line tool is retired: **Connect your AI app** offers the setup prompt and the MCP server, and an AI app in a terminal adds the MCP server itself.
+
 ## 1.0.747 — 2026-12-09
 
 ### Improved
@@ -149,7 +155,7 @@ Your portal gets the changes of its pages at its next publish.
 - Every portal is public. Password and email-code access to a site are removed.
 - A project receives support email at its built-in address. Own email domains, extra addresses and the list of allowed senders are removed.
 - The copy of a project and its move to another account are removed.
-- The API, the MCP server and the CLI are simpler, with fewer operations and options. Reconnect or restart your AI app so that it loads the new tool list. See [API](/api), [MCP](/mcp) and [CLI](/cli).
+- The API, the MCP server and the CLI are simpler, with fewer operations and options. Reconnect or restart your AI app so that it loads the new tool list. See [API](/api) and [MCP](/mcp).
 
 ## 1.0.729 — 2026-11-28
 
@@ -640,7 +646,7 @@ Your portal gets the changes of its pages at its next publish.
 - Connect a GitHub repository with less setup: Revdoku finds the folder that holds your docs and names its format before the first sync. You can change the folder and the branch.
 - See and change the address of your site when you connect GitHub. You can add your own domain later.
 - Choose when a newly connected repository is published.
-- Read and answer support tickets, follow ticket events and preview a branch of a connected repository from the CLI. See the [CLI guide](/cli).
+- Read and answer support tickets, follow ticket events and preview a branch of a connected repository from the CLI.
 
 ## 1.0.644 — 2026-11-10
 
@@ -1091,7 +1097,7 @@ Your portal gets the changes of its pages at its next publish.
 
 ## 1.0.513 — 2026-09-29
 
-- Install the CLI on its own from GitHub Releases. The skill and plugin installs still work: see the [CLI guide](/cli).
+- Install the CLI on its own from GitHub Releases. The skill and plugin installs still work.
 - Run JavaScript or TypeScript examples that create a mailbox, read mail, download attachments, upload files and read quotas.
 
 ## 1.0.508 — 2026-09-29
@@ -1107,7 +1113,7 @@ Your portal gets the changes of its pages at its next publish.
 
 ## 1.0.506 — 2026-09-28
 
-- Name the path that you upload from the CLI, and check the selection before you upload. See the [CLI guide](/cli).
+- Name the path that you upload from the CLI, and check the selection before you upload.
 - Confirm a permanent deletion in the CLI after a preview of what it deletes.
 - Improve the security of the CLI.
 - Fix CLI uploads on macOS. Deletion previews show complete counts.

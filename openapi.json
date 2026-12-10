@@ -124,7 +124,6 @@
                         }
                       ],
                       "server_version": "1.0.575",
-                      "client_version": "1.0.575",
                       "account": {
                         "id": "acct_example",
                         "name": "Acme",
@@ -5177,10 +5176,6 @@
           "server_version": {
             "type": "string"
           },
-          "client_version": {
-            "type": "string",
-            "description": "Current CLI and skill release."
-          },
           "connection": {
             "$ref": "#/components/schemas/Connection"
           },
@@ -5218,7 +5213,6 @@
           "default_account_id",
           "accounts",
           "server_version",
-          "client_version",
           "account",
           "user",
           "connection",

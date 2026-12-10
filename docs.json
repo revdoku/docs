@@ -50,7 +50,6 @@
         ]
       },
       { "group": "MCP", "pages": ["mcp"] },
-      { "group": "CLI", "pages": ["cli"] },
       { "group": "Resources", "pages": ["support", "changelog"] }
     ]
   },

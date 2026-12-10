@@ -84,4 +84,4 @@ Your support email address does not change: it stays `support@<name>.revdoku.net
 
 Select **Get help** on the Domain page to ask a question, or email [support@revdoku.com](mailto:support@revdoku.com) with your domain and the name of your DNS provider.
 
-The custom domain changes only in the dashboard: the API, MCP and the CLI do not set it.
+The custom domain changes only in the dashboard: the API and MCP do not set it.
