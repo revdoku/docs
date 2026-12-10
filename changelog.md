@@ -2,6 +2,20 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.752 — 2026-12-11
+
+### Added
+
+- When you open your site from the dashboard, the site shows a bar with **Edit and suggest**, **Overview** and **Settings**. Only people who can publish the project get the bar. Visitors do not see it.
+
+### Improved
+
+- The email of a new support request is easier to answer from your mail app: the reply address is short, the app shows it as **Reply to Ticket** with the ticket number, and a line at the top marks where to write.
+- A reply that you send to a customer shows the earlier messages as a folded quote in Gmail and Apple Mail.
+- A project receives email only at its support address, `support@<your site>.revdoku.net`. Addresses that end with `@revdokumail.com` no longer receive.
+
+Your portal gets the bar at its next publish.
+
 ## 1.0.751 — 2026-12-10
 
 ### Improved
