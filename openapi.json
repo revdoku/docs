@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "12.0.0",
+    "version": "12.1.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -276,7 +276,7 @@
           "Accounts"
         ],
         "summary": "Read effective account limits",
-        "description": "Answers one resource, limits. Values come from the plan and account overrides. Zero means no allowance; null means no cap. Storage, project and email traffic allowances are shared within a billing group. limits.credit_balance is the balance now, with the plan's monthly pool and its next refill. limits.usage is null for a connection that may not read it.",
+        "description": "Answers one resource, limits. Values come from the plan and account overrides. Zero means no allowance; null means no cap. Storage, project and email traffic allowances are shared within a billing group. limits.plan is the plan of the account and its state: trial (with trial_ends_at), active, payment_failed or ended; the account works in every state. limits.credit_balance is the balance now, with the plan's monthly pool and its next refill. limits.usage is null for a connection that may not read it.",
         "parameters": [
           {
             "$ref": "#/components/parameters/AccountId"
@@ -332,6 +332,11 @@
                       "max_agent_connections": 7,
                       "api_rate_limit_requests_per_minute": 240,
                       "audit_retention_days": 45,
+                      "plan": {
+                        "name": "Starter",
+                        "status": "trial",
+                        "trial_ends_at": "2027-01-14T09:30:00.000000Z"
+                      },
                       "credit_balance": {
                         "left": 8840,
                         "monthly": 10000,
@@ -5076,6 +5081,7 @@
           "max_agent_connections",
           "api_rate_limit_requests_per_minute",
           "audit_retention_days",
+          "plan",
           "credit_balance",
           "usage"
         ],
@@ -5200,6 +5206,43 @@
               "null"
             ],
             "minimum": 0
+          },
+          "plan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "status",
+              "trial_ends_at"
+            ],
+            "description": "The plan of the account and its state. A client account answers the plan of its agency.",
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The name of the plan, for example Starter."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "trial",
+                  "active",
+                  "payment_failed",
+                  "ended"
+                ],
+                "description": "trial: the 30-day trial runs. payment_failed: a payment failed, and the payment provider still tries. ended: the trial or the subscription ended, and the credits get no refill. active: every other account. The account works in every status."
+              },
+              "trial_ends_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "The end of the trial while the status is trial, else null."
+              }
+            }
           },
           "credit_balance": {
             "type": "object",

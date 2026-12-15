@@ -179,7 +179,7 @@ Guide: [Client accounts](/api#client-accounts)
 
 `GET /v1/account/limits`
 
-Answers one resource, limits. Values come from the plan and account overrides. Zero means no allowance; null means no cap. Storage, project and email traffic allowances are shared within a billing group. limits.credit_balance is the balance now, with the plan's monthly pool and its next refill. limits.usage is null for a connection that may not read it.
+Answers one resource, limits. Values come from the plan and account overrides. Zero means no allowance; null means no cap. Storage, project and email traffic allowances are shared within a billing group. limits.plan is the plan of the account and its state: trial (with trial_ends_at), active, payment_failed or ended; the account works in every state. limits.credit_balance is the balance now, with the plan's monthly pool and its next refill. limits.usage is null for a connection that may not read it.
 
 **Example**
 
@@ -210,6 +210,10 @@ curl "https://api.revdoku.com/v1/account/limits" \
 | `limits.max_agent_connections` | integer or null |  |
 | `limits.api_rate_limit_requests_per_minute` | integer or null |  |
 | `limits.audit_retention_days` | integer or null |  |
+| `limits.plan` | object | The plan of the account and its state. A client account answers the plan of its agency. Fields: `name`, `status`, `trial_ends_at`. |
+| `limits.plan.name` | string or null | The name of the plan, for example Starter. |
+| `limits.plan.status` | string | `trial`: the 30-day trial runs. `payment_failed`: a payment failed, and the payment provider still tries. `ended`: the trial or the subscription ended, and the credits get no refill. `active`: every other account. The account works in every status. |
+| `limits.plan.trial_ends_at` | string or null | The end of the trial while the status is trial, else null. |
 | `limits.credit_balance` | object | The credits of the account now. It is no credits object: credits names what one action used. Fields: `left`, `monthly`, `next_refill_at`. |
 | `limits.usage` | object or null | The usage of the account. Null for a connection that may not read it: a connection to selected projects, or without the scope project_admin. Fields: `project_creations`. |
 
@@ -237,6 +241,11 @@ curl "https://api.revdoku.com/v1/account/limits" \
       "max_agent_connections": 7,
       "api_rate_limit_requests_per_minute": 240,
       "audit_retention_days": 45,
+      "plan": {
+        "name": "Starter",
+        "status": "trial",
+        "trial_ends_at": "2027-01-14T09:30:00.000000Z"
+      },
       "credit_balance": {
         "left": 8840,
         "monthly": 10000,
