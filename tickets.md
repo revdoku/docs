@@ -46,7 +46,7 @@ Your reply comes from your support address, with the project's name as the sende
 
 ## The AI reply drafter
 
-The AI reply drafter writes a draft from your docs and your instructions. It never sends anything: a person reads each draft and sends it.
+The AI reply drafter writes a draft from your docs, your [notes](/ask#notes) and your instructions. It never sends anything: a person reads each draft and sends it.
 
 - **Generate reply** in the reply box asks for a draft of the open ticket. When it can write none, it says why, such as "no answer found in the docs".
 - For a draft in each new ticket, turn on **Automatic** in **Settings** → **Tickets**.
@@ -61,7 +61,7 @@ An instruction is a short rule or fact of your team that the drafter follows: th
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
-Only the AI reply drafter reads the instructions. Visitors and the AI Support Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone of the answers on your portal, use the character in [Ask](/ask#settings).
+Only the AI reply drafter reads the instructions. Visitors and the AI Support Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone of the answers on your portal, use the character in [Ask](/ask#settings). For facts that the AI Support Agent gives to visitors, use [Notes](/ask#notes).
 
 ## Support email
 

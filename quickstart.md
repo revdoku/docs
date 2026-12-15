@@ -77,7 +77,7 @@ curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/publication" -H
 
 - `url` is the address of your portal, such as `https://acme.revdoku.net/`. From now on, each push to the connected branch publishes the site again.
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees that every file of the folder is public.
-- A folder without a Markdown page answers `422 PUBLICATION_NOTHING_TO_PUBLISH`: Revdoku publishes docs, not HTML pages.
+- A folder without a Markdown page has no docs pages: Revdoku publishes docs, not HTML pages. [Sites](/api#sites) says what a project without docs pages publishes.
 - Each publish uses credits. Never repeat a publish after a timeout: read the site first.
 
 ## 6. Check what AI agents read
@@ -125,5 +125,6 @@ The reply arrives in your email, and the ticket becomes `pending`. Each sent rep
 | Understand responses, lists and errors | [API guide](/api) |
 | Get an event for each new ticket | [Webhooks and events](/guides/email-events) |
 | Edit your docs from code | [Files](/api#files) |
+| Give the AI Support Agent facts from your website | [Notes](/api#notes) |
 | Let a coding agent write the integration | [Build with AI coding agents](/coding-agents) |
 | Look up an operation | [API reference](/api-reference) |

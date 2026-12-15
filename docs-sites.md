@@ -37,16 +37,7 @@ The menu of a page has **Move…** and **Delete…**. A page shows whether it is
 
 With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub, or from your AI app through Revdoku (see [MCP](/mcp)).
 
-### Get pages from your website
-
-Revdoku can read the public pages of your website and write one docs page for each page that helps a customer.
-
-1. In **Docs**, select **Scan website…**.
-2. Enter your website, or a list of its pages.
-3. Select **Scan website**. When the scan finishes, open each page and check it.
-4. Select **Republish** to show the pages on your portal.
-
-A scan never replaces a page. It works for a project without a repository, and an account scans the website of its owner's work email. Each written page uses credits. See [Pricing](https://app.revdoku.com/pricing).
+A website scan writes no docs page. It reads the public pages of your website and writes notes: facts that the AI Support Agent answers from, which are not pages of your portal. **Scan website…** is in **Support** → **Notes**. See [Notes](/ask#notes).
 
 ## Review the live site and suggest changes
 
@@ -67,7 +58,7 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 - A site that moves from MkDocs or Docusaurus keeps the addresses of its pages.
 - A repository of another docs tool, such as VitePress, Starlight or GitBook, publishes as plain Markdown.
 - Revdoku never runs code of your repository. So plugins, React pages and components, and the CSS of a theme are not read.
-- A folder of HTML pages is not a docs site: Revdoku publishes no HTML page of a repository. A project without a Markdown page has nothing to publish.
+- A folder of HTML pages is not a docs site: Revdoku publishes no HTML page of a repository. A project without a Markdown page has no docs to publish: while Ask is on, its portal is the [support page](/ask#the-support-page) alone.
 
 | Feature | How it works |
 | --- | --- |
@@ -118,7 +109,7 @@ Your docs are at the root of the portal.
 | `guides/setup.md` | `/guides/setup/` |
 | The Markdown of a page | The address of the page with `.md`, such as `/guides/setup.md` |
 
-Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and the other published files keep their addresses.
+Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and the other published files keep their addresses. A portal with Ask also has a support page at `/support/`: see [The support page](/ask#the-support-page).
 
 ### Links in a page
 

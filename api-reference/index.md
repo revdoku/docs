@@ -61,6 +61,20 @@ The team's rules and facts for the AI reply drafter: the tone, the signature, po
 | [Change a support instruction](/api-reference/support-instructions#change-a-support-instruction) | `PATCH /v1/projects/{project_id}/support_instructions/{support_instruction_id}` |
 | [Delete a support instruction](/api-reference/support-instructions#delete-a-support-instruction) | `DELETE /v1/projects/{project_id}/support_instructions/{support_instruction_id}` |
 
+## [Notes](/api-reference/notes)
+
+Facts that the AI Support Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish.
+
+| Operation | Request |
+| --- | --- |
+| [List the notes](/api-reference/notes#list-the-notes) | `GET /v1/projects/{project_id}/notes` |
+| [Create a note](/api-reference/notes#create-a-note) | `POST /v1/projects/{project_id}/notes` |
+| [Change a note](/api-reference/notes#change-a-note) | `PATCH /v1/projects/{project_id}/notes/{note_id}` |
+| [Delete a note](/api-reference/notes#delete-a-note) | `DELETE /v1/projects/{project_id}/notes/{note_id}` |
+| [Get the website scan](/api-reference/notes#get-the-website-scan) | `GET /v1/projects/{project_id}/website_scan` |
+| [Scan a website for notes](/api-reference/notes#scan-a-website-for-notes) | `POST /v1/projects/{project_id}/website_scan` |
+| [Stop the website scan](/api-reference/notes#stop-the-website-scan) | `DELETE /v1/projects/{project_id}/website_scan` |
+
 ## [Events](/api-reference/events)
 
 Get an event when a ticket opens or a new message arrives: one signed webhook per project, or a live WebSocket subscription.
@@ -74,7 +88,7 @@ Get an event when a ticket opens or a new message arrives: one signed webhook pe
 
 ## [Files](/api-reference/files)
 
-A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, write docs, and scan a website for docs pages.
+A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, and write docs.
 
 | Operation | Request |
 | --- | --- |
@@ -84,9 +98,6 @@ A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or th
 | [Read file metadata](/api-reference/files#read-file-metadata) | `GET /v1/projects/{project_id}/files/{file_id}` |
 | [Get a download link for a file](/api-reference/files#get-a-download-link-for-a-file) | `GET /v1/projects/{project_id}/files/{file_id}/download` |
 | [List file versions](/api-reference/files#list-file-versions) | `GET /v1/projects/{project_id}/files/{file_id}/versions` |
-| [Get the website scan](/api-reference/files#get-the-website-scan) | `GET /v1/projects/{project_id}/website_scan` |
-| [Scan a website for docs pages](/api-reference/files#scan-a-website-for-docs-pages) | `POST /v1/projects/{project_id}/website_scan` |
-| [Stop the website scan](/api-reference/files#stop-the-website-scan) | `DELETE /v1/projects/{project_id}/website_scan` |
 
 ## [Publications](/api-reference/publications)
 

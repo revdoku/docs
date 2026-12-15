@@ -19,9 +19,11 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
+After the site is published, **Support page** under the code shows the address of the support page of your portal, such as `https://acme.revdoku.net/support/`, with a copy button. The support page is the AI Support Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
+
 ## Websites
 
-The widget opens only on the websites that you list, at most 10.
+The widget opens only on the websites that you list, at most 10. The setup after signup saves the website that you entered there, with its subdomains, as the first entry.
 
 | Entry | Matches |
 | --- | --- |

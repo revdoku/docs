@@ -38,9 +38,9 @@ Content-Type: application/json
 
 | `permission_scope` | Access |
 | --- | --- |
-| `project_read` | Read projects, files, tickets and messages. |
+| `project_read` | Read projects, files, notes, tickets and messages. |
 | `project_write` | Also reply to tickets and change them. |
-| `project_admin` | Also change projects, edit the docs and publish sites. |
+| `project_admin` | Also change projects, edit the docs and the notes, scan a website and publish sites. |
 
 The person can narrow or remove each connection in **Account Settings** → **Access**.
 

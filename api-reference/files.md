@@ -1,7 +1,7 @@
 ---
 title: "Files API reference"
 sidebarTitle: "Files"
-description: "A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, write docs, and scan a website for docs pages."
+description: "A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, and write docs."
 ---
 
 | Operation | Request |
@@ -12,9 +12,6 @@ description: "A project's docs, in the folder `_docs/`: a copy of its GitHub rep
 | [Read file metadata](#read-file-metadata) | `GET /v1/projects/{project_id}/files/{file_id}` |
 | [Get a download link for a file](#get-a-download-link-for-a-file) | `GET /v1/projects/{project_id}/files/{file_id}/download` |
 | [List file versions](#list-file-versions) | `GET /v1/projects/{project_id}/files/{file_id}/versions` |
-| [Get the website scan](#get-the-website-scan) | `GET /v1/projects/{project_id}/website_scan` |
-| [Scan a website for docs pages](#scan-a-website-for-docs-pages) | `POST /v1/projects/{project_id}/website_scan` |
-| [Stop the website scan](#stop-the-website-scan) | `DELETE /v1/projects/{project_id}/website_scan` |
 
 ## List files
 
@@ -354,111 +351,3 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/versions"
 | `pagination` | Pagination | One page of a list. Request the next page with cursor=next_cursor and the same filters. Cursors are opaque strings: do not build or decode them. Fields as in [List files](#list-files). |
 
 Guide: [Files](/api#files)
-
-## Get the website scan
-
-`GET /v1/projects/{project_id}/website_scan`
-
-Returns the newest website scan of the project, or null when it has none. After startWebsiteScan, get it every few seconds until status is ready or failed, then list the docs pages in _docs/. Requires project read permission. An account without the scan answers 403 WEBSITE_SCAN_UNAVAILABLE.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `project_id` | string | yes |  |
-
-**Example**
-
-```sh
-curl "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY"
-```
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `website_scan` | WebsiteScan or null |  |
-
-Guide: [Docs from a website](/api#docs-from-a-website)
-
-## Scan a website for docs pages
-
-`POST /v1/projects/{project_id}/website_scan`
-
-Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one docs page per page into _docs/, listed in one navigation group of docs.json. The github.com address of a public repository, alone in urls, copies the README that GitHub shows and the Markdown pages that it links, as they are, without an AI (at most 3 pages): use it for a repository without docs to connect. It needs no work email. A scan never replaces a file, and the pages wait for the next publish. A project with a connected GitHub repository keeps its docs there: a scan answers 409 SYNCED_COPY_READ_ONLY. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans the website of its owner's work email: the domain of that email and its subdomains. Another website answers 403 WEBSITE_SCAN_DOMAIN_NOT_ALLOWED with details.allowed_domain and details.field urls. An account whose owner has a free email address has no scan: 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `project_id` | string | yes |  |
-
-**Request body**
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `urls` | array of string | yes | Pages of one public website, such as acme.com or https://acme.com/pricing. One address: that page and the pages it links. Two or more: exactly those pages. Or one address of a public GitHub repository, such as github.com/acme/tool or github.com/acme/tool/tree/main. |
-| `max_pages` | integer | no | The most docs pages to write. Default 8, and 3 for a repository (at most 3). |
-
-**Example**
-
-```sh
-curl -X POST "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"urls": ["example"]}'
-```
-
-**Response** `202`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `website_scan` | WebsiteScan | A scan of a website: Revdoku reads its public pages and an AI writes one docs page per page into _docs/. The pages wait for the next publish. |
-| `website_scan.id` | string |  |
-| `website_scan.project_id` | string |  |
-| `website_scan.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |
-| `website_scan.waiting_for` | string:  or null | Always null. |
-| `website_scan.error` | WorkError or null | Why the scan failed, for example WEBSITE_SCAN_REFUSED, WEBSITE_SCAN_NO_PAGES, INSUFFICIENT_CREDITS or WEBSITE_SCAN_CANCELED (a person stopped it). Null unless status is failed. The pages that a failed scan wrote stay. |
-| `website_scan.urls` | array of string | The addresses as Revdoku reads them. One address: that page and the pages it links. More: exactly those pages. |
-| `website_scan.max_pages` | integer | The most docs pages that the scan writes. |
-| `website_scan.pages` | array of object | The outcome of each page that the scan handled. Never page text. Fields: `url`, `title`, `state`, `path`. |
-| `website_scan.pages_written` | integer |  |
-| `website_scan.credits_used` | integer |  |
-| `website_scan.site_facts_applied` | array of string: `name`, `header`, `footer`, `color` | What a completed scan wrote from the website's home page: the project's name (only while nobody chose one), and the header, the footer and the color of site_settings (only where the project had none). |
-| `website_scan.created_at` | string (date-time) |  |
-| `website_scan.finished_at` | string (date-time) or null |  |
-| `credits` | CreditsUsed | The credits of an action: what this request spent, the account's balance after it and, for a publish or a preview, the price that a new version pays when it goes live. See https://app.revdoku.com/pricing.json. |
-| `credits.used` | integer | The credits that this request spent: a sent reply pays at once. 0 for work that pays later: a publish pays when its version goes live, and a draft pays when it is written. |
-| `credits.price` | integer or null | The credits of work that pays later: a draft when it is written; a publish or a preview when a new version goes live, for each started 100 pages of the site. For a publish it is the price for the pages of the last build of the site, or of one step (100 pages) when no build is known: the build pays for its own pages. Null for an action that pays nothing later. |
-| `credits.left` | integer | The account's balance now. |
-
-Guide: [Docs from a website](/api#docs-from-a-website)
-
-## Stop the website scan
-
-`DELETE /v1/projects/{project_id}/website_scan`
-
-Stops the scan that runs and returns its ID. The pages that it wrote stay, and a later get shows status failed with error.code WEBSITE_SCAN_CANCELED. Without a running scan the answer is 404 WEBSITE_SCAN_NOT_FOUND. Requires publish permission. An account without the scan answers 403 WEBSITE_SCAN_UNAVAILABLE.
-
-**Parameters**
-
-| Name | Type | Required | Description |
-| --- | --- | --- | --- |
-| `project_id` | string | yes |  |
-
-**Example**
-
-```sh
-curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
-  -H "Authorization: Bearer $REVDOKU_API_KEY"
-```
-
-**Response** `200`
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `deleted` | boolean `true` |  |
-| `id` | string | ID of the deleted resource. A webhook delete returns the project ID. |
-
-Guide: [Docs from a website](/api#docs-from-a-website)
