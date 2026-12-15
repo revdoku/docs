@@ -2,6 +2,23 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.753 — 2026-12-15
+
+### Added
+
+- Every new account starts with a 30-day free trial, without a card. When a trial ends without a subscription, the portal goes offline and the account is read-only until you subscribe. Nothing is deleted. See [Pricing](https://app.revdoku.com/pricing).
+- Every portal with Ask has a support page at `/support/`: Ask as a page of its own, for a link in an email or on your website.
+- In **Edit and suggest**, **Show changes** marks what you changed: removed words are struck out, and new words are highlighted.
+- The Ask widget on your website can show a short greeting above its button. The code in **Settings → Widget** has it.
+
+### Improved
+
+- Plans changed: the Free plan is no longer offered. An account that was on it moves to the 30-day trial. See [Pricing](https://app.revdoku.com/pricing).
+- In Ask, a visitor who asks for a demo, a call or sales gets **Contact us** at once.
+- In Ask, the note that AI answers may contain mistakes is on the **AI** tag of an answer, not in the answer.
+
+Your portal gets the support page and the changes of Ask at its next publish.
+
 ## 1.0.752 — 2026-12-11
 
 ### Added
