@@ -10691,7 +10691,7 @@
               "string",
               "null"
             ],
-            "description": "Why the account is read_only, for example suspended, agency_subscription_inactive or subscription_required (the trial or the subscription ended). Null while active."
+            "description": "Why the account is read_only, for example suspended, billing (an operator made the account read-only because its plan ended) or agency_subscription_inactive. Null while active."
           },
           "previous_status": {
             "type": [
