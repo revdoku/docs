@@ -1975,7 +1975,16 @@
             "$ref": "#/components/parameters/AccountId"
           },
           {
-            "$ref": "#/components/parameters/Limit"
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            },
+            "description": "Page size, 1 to 50."
           },
           {
             "$ref": "#/components/parameters/Cursor"
@@ -2103,10 +2112,10 @@
                       "title": "Shipping and returns",
                       "text": "Orders ship in 2 days.\n\n## Returns\n\nReturn an order in 30 days for a refund.",
                       "version": 0,
-                      "source_url": "https://acme.com/shipping",
-                      "scanned_at": "2026-12-15T12:05:00.000000Z",
-                      "created_at": "2026-11-27T12:05:00.000000Z",
-                      "updated_at": "2026-11-27T12:05:00.000000Z",
+                      "source_url": null,
+                      "scanned_at": null,
+                      "created_at": "2026-12-15T12:05:00.000000Z",
+                      "updated_at": "2026-12-15T12:05:00.000000Z",
                       "created_by": {
                         "id": "user_3Hq8LmV2",
                         "name": "Dana Smith",

@@ -27,7 +27,7 @@ Requires project read permission.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `project_id` | string | yes |  |
-| `limit` | integer | no |  |
+| `limit` | integer | no | Page size, 1 to 50. The default is 20. |
 | `cursor` | string | no | pagination.next_cursor from the previous page. |
 
 **Example**
@@ -89,7 +89,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/notes" \
         "updated_by_api_key": null
       }
     ],
-    "pagination": {"limit": 50, "has_more": false, "next_cursor": null}
+    "pagination": {"limit": 20, "has_more": false, "next_cursor": null}
   }
 }
 ```
