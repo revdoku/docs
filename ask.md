@@ -27,7 +27,7 @@ A note is a fact sheet for the AI Support Agent: a title and a text, such as you
 
 1. Open **Support** → **Notes**.
 2. To write a note, select **New note**, enter a title and the text, and select **Save**.
-3. To get notes from your website, select **Scan website…** and enter the website, or a list of its pages. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
+3. To get notes from your website, enter the website on the empty **Notes** page and select **Scan website**. With notes, select **Scan website…**. To read only some pages, enter the addresses of those pages in the field. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
 4. Open **Overview** and select **Republish**. The agent answers from the notes of the last publish. Until then, **Notes** shows "The notes changed. Republish to use them on the live site.".
 
 To change a note, open it. To remove it, open it and select **Delete…**.
@@ -35,11 +35,12 @@ To change a note, open it. To remove it, open it and select **Delete…**.
 | Fact | Detail |
 | --- | --- |
 | Who changes notes | People who can publish the project. Other members read them. |
-| Update from website | A note from a website page has **Update from website**. It reads the page again and puts the new text into the note. Check the text, then select **Save**. |
-| A second scan | A page that already has a note is not read again, so a scan never changes a note. |
+| Scan again | After a scan, **Notes** shows your website with **Scan again**. It looks for new pages, and it reads the pages of your notes again, up to 8 notes in one scan. A page never gets a second note. |
+| Suggested update | When a page states another fact than its note, the note gets the tag **Update suggested**. Open the note to see the lines that change. Select a line, or **Edit**, to change the suggested text. Then select **Accept update**, or **Keep current text**. A scan never changes a note by itself. |
+| Update from website | A note from a website page has **Update from website**. It reads that one page again and gives the note a suggested update when a fact changed. |
 | Which websites | You can scan any public website. Scan only pages whose facts every visitor may get. |
 | Limits | A project has at most 200 notes. |
-| Credits | A scan and an update from the website use credits. See [Pricing](https://app.revdoku.com/pricing). |
+| Credits | A new note of a scan and a suggested update use credits. See [Pricing](https://app.revdoku.com/pricing). |
 
 The [AI reply drafter](/tickets#the-ai-reply-drafter) reads the notes too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
 
