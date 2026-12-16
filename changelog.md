@@ -2,6 +2,27 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.754 — 2026-12-16
+
+### Added
+
+- The setup of a new project starts with customer support. Enter your website, and Revdoku reads it and creates notes for the AI Support Agent. You try the support widget in the setup, then copy its code for your website. Docs from a GitHub repository are the second step, and you can skip it.
+- **Support → Notes** holds the facts that the AI Support Agent answers from. A note is not a public page. Write a note yourself, or create notes from your website with **Scan website…**.
+- **Scan again** reads the pages of your notes again. When a page has a new fact, its note gets a suggested update: you see the lines that change, edit them if you want, then accept the update or keep your text.
+- A project without docs publishes its support page alone, so the support widget works before you have docs.
+- In **Edit and suggest**, **Copy as prompt** copies the changes of the open page, and **Copy as prompt (all)** copies the changes of every page. Cmd or Ctrl with Return makes a new line in a block.
+- The dashboard shows the days that are left of your trial.
+- For developers: the API and the MCP server read and write notes, and the account limits say the plan of the account and the state of its trial. See [the API](/api).
+
+### Improved
+
+- When a trial ends, your portal stays online and your support keeps working. The owner gets an email, and the dashboard says that the trial expired. This replaces the rule of 1.0.753.
+- When a payment fails, the dashboard shows **Fix payment**, which opens the page where you change your card.
+- A website scan creates notes for the AI Support Agent. It no longer writes docs pages. Every account can scan a public website.
+- The pricing page shows the plans side by side. See [Pricing](https://app.revdoku.com/pricing).
+
+Your portal gets the changes of Edit and suggest at its next publish.
+
 ## 1.0.753 — 2026-12-15
 
 ### Added
