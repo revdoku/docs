@@ -1,38 +1,43 @@
 ---
 title: Set up your support portal
 sidebarTitle: Set up your portal
-description: Sign up with your work email, give Revdoku your docs from GitHub or your website, publish the portal, then add the widget to your website.
+description: Sign up, give Revdoku your website, try the support widget and add it to your website, then connect the GitHub repository with your docs.
 ---
 
-You need the GitHub repository with your docs, or your company's website. The setup takes about ten minutes and ends with a published portal.
+You need your company's website, the GitHub repository with your docs, or both. The setup takes about ten minutes. It sets up the support widget first and your docs second, and you can skip each part.
 
 ## Create the portal
 
 <Steps>
 
-<Step title="Sign up with your work email">
+<Step title="Sign up">
 
-Open the [sign-up page](https://app.revdoku.com/users/sign_up) and use your work email, such as `you@acme.com`.
-
-</Step>
-<Step title="Enter your GitHub repository with docs">
-
-Enter the address of the repository, such as `github.com/acme/docs`, and select **Continue**. No repository? Select **I don't have GitHub**: the setup then asks for your website, such as `acme.com`.
+Open the [sign-up page](https://app.revdoku.com/users/sign_up) and sign up.
 
 </Step>
-<Step title="Name your portal">
+<Step title="Enter your website">
 
-Check the **Name** and the **Subdomain**. The subdomain is the address of your portal, such as `acme.revdoku.net`, and of its support email. You can connect your own domain later. Select **Continue**.
-
-</Step>
-<Step title="Revdoku gets your docs">
-
-With a repository: give Revdoku access on GitHub, choose the repository and select **Use this repository**. Revdoku copies your docs. With a website: Revdoku reads its public pages and writes a few starter pages. You can change them later in **Docs**.
+Enter the address of your website, such as `acme.com`, and select **Continue**. Revdoku reads a few of its public pages and writes [notes](/ask#notes) from them. The AI Support Agent answers your visitors from these notes. No website? Select **No, skip it**.
 
 </Step>
-<Step title="Open your portal">
+<Step title="Try your support widget">
 
-Revdoku publishes the portal and shows its address. Select **Go to the dashboard…**.
+Revdoku publishes your portal and shows the support widget in a small browser. Ask it a question about your product, then select **Continue**.
+
+</Step>
+<Step title="Add the widget to your website">
+
+Select **Copy as prompt for AI** and paste the prompt into your AI app, or select **Show code** and paste the code into the HTML of your website, before `</body>`. The widget works on the website that you entered and on its subdomains. The screen also shows the address of your portal and your support email address. To change the address, select the pen beside it.
+
+</Step>
+<Step title="Connect your docs">
+
+Select **Connect GitHub**, enter the repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them on your portal. No docs yet? Select **Later**.
+
+</Step>
+<Step title="Open the dashboard">
+
+The last screen shows the address of your portal and what is ready. Select **Go to the dashboard…**.
 
 </Step>
 
@@ -40,9 +45,9 @@ Revdoku publishes the portal and shows its address. Select **Go to the dashboard
 
 <Note>
 
-For a repository without a docs folder, the setup can copy its README and its Markdown pages as they are. Without a repository and without a website, the portal starts with a welcome page that you edit in **Docs**.
+In place of a website, you can enter the address of a public GitHub repository, such as `github.com/acme/app`. The setup then makes the notes from its README, and your portal has a [support page](/ask#the-support-page). The code of the widget is in **Settings** → **Widget**, for when you have a website.
 
-With a personal email address, such as Gmail, the setup has no website step. To get pages from your website, sign up with an email of that website.
+Without a repository for your docs, select **I don't have GitHub**: your docs start with a welcome page that you edit in **Docs**. When you skip both parts, the setup creates nothing, and it opens again at your next sign-in.
 
 </Note>
 
@@ -52,7 +57,7 @@ The last screen of the setup has **Connect Claude or ChatGPT**. Select **Copy se
 
 ## Add the widget to your website
 
-The widget puts Ask and the contact form on your own website, so customers get help without leaving it.
+The widget puts Ask and the contact form on your own website, so customers get help without leaving it. The setup gives you its code and saves your website for it. To get the code again, or to add another website:
 
 1. Open **Settings** → **Widget**.
 2. Under **Websites that show the widget**, enter your website, such as `acme.com`. Use `*.acme.com` to include its subdomains. Select **Save**.
@@ -67,6 +72,7 @@ See [Website widget](/widget) for the options.
 | Task | Guide |
 | --- | --- |
 | Answer requests from customers | [Support tickets](/tickets) |
+| Give the AI Support Agent more facts | [Notes](/ask#notes) |
 | Write and edit your docs | [Docs](/docs-sites) |
 | Use your own domain | [Connect your own domain](/guides/custom-domain) |
 | Change colors, links and the layout | [Design and settings](/customize) |
