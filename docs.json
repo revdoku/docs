@@ -80,6 +80,8 @@
     { "source": "/docs/quickstart", "destination": "/quickstart" },
     { "source": "/docs/coding-agents", "destination": "/coding-agents" },
     { "source": "/docs/sdks/:slug*", "destination": "/quickstart" },
+    { "source": "/examples", "destination": "/quickstart" },
+    { "source": "/examples/:slug*", "destination": "/quickstart" },
     { "source": "/api/reference", "destination": "/api-reference" },
     { "source": "/api/reference/:slug*", "destination": "/api-reference/:slug*" },
     { "source": "/api-reference/emails", "destination": "/api-reference/tickets" },

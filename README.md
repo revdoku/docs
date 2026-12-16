@@ -14,7 +14,6 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `docs-sites.md`, `ask.md`, `tickets.md`, `widget.md`, `customize.md`, `guides/custom-domain.md`, `analytics.md`, `ai-agents.md`, `guides/ask-security-check.md` | Guides for the owner of a portal. | Here |
 | `quickstart.md`, `api.md`, `guides/authentication.md`, `guides/email-events.md`, `coding-agents.md`, `mcp.md`, `support.md` | Guides for developers, MCP and support. | Here |
 | `changelog.md` | The public changelog. It starts with an H1 and has no front matter, because the release check reads that format. It is high level only: what a person can do now, never how Revdoku works. Add the entry of a release after the release is live. | Here |
-| `examples/` | Runnable JavaScript, TypeScript and Python examples with their checks. | Here |
 | `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Here |
 | `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Here |
 
@@ -40,20 +39,5 @@ For questions, email [support@revdoku.com](mailto:support@revdoku.com).
 
 ## Examples
 
-`examples/` holds runnable JavaScript, TypeScript and Python examples that call the Revdoku API directly, with plain HTTP requests.
-The examples live only in this repository. Start with [examples/README.md](examples/README.md).
-
-Run the checks after each change to an example:
-
-```sh
-cd examples
-npm ci
-npm run build
-npm run check
-python3 test/python_examples_test.py
-pip install flask requests
-python3 test/python_receiver_test.py
-```
-
-Edit the TypeScript files. `npm run build` writes the matching JavaScript, and `npm run check` fails when the two differ.
-Do not commit `.env` or `node_modules`.
+Code examples are snippets inside the pages: cURL in the quickstart, the API guide and the API reference, and JavaScript, TypeScript and Python in [Webhooks and events](guides/email-events.md).
+This repository has no separate example project. The API playground of the reference pages sends a real request.

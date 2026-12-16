@@ -89,6 +89,41 @@ def verify(body: bytes, timestamp: str, signature: str, secret: str) -> bool:
 4. Catch up: list tickets with `updated_after` set to your last check, and read their new messages.
 5. Handle each live event. After a disconnect, get a new token, connect again and catch up again.
 
-## Examples
+The steps in JavaScript, for Node.js 22 or newer:
 
-The [examples folder](https://github.com/revdoku/docs/tree/main/examples) has a webhook receiver and a live subscription client in JavaScript, TypeScript and Python, with signature checks and reconnects.
+```js JavaScript
+const api = 'https://api.revdoku.com/v1';
+const headers = { Authorization: `Bearer ${process.env.REVDOKU_API_KEY}` };
+
+// 1. Get a token. It works for 60 seconds.
+const response = await fetch(`${api}/projects/${process.env.REVDOKU_PROJECT_ID}/events/subscription`, { headers });
+const { subscription } = (await response.json()).data;
+
+// 2. Open the WebSocket with the token. Never put the API key in this address.
+const url = new URL(subscription.websocket_url);
+url.searchParams.set('subscription_token', subscription.token);
+const socket = new WebSocket(url, 'actioncable-v1-json');
+
+// 3. Subscribe to the events of the project.
+const identifier = JSON.stringify({
+  channel: subscription.channel,
+  account_id: subscription.account_id,
+  project_id: subscription.project_id
+});
+socket.addEventListener('open', () => socket.send(JSON.stringify({ command: 'subscribe', identifier })));
+
+socket.addEventListener('message', ({ data }) => {
+  const frame = JSON.parse(data);
+  // 4. Subscribed: list the tickets that changed since your last check.
+  if (frame.type === 'confirm_subscription') console.log('Subscribed. Catch up now.');
+  // 5. A live event: read the ticket with the ticket operations.
+  if (frame.message?.type) console.log(frame.message.type, frame.message.data.ticket_id);
+  if (frame.type === 'reject_subscription' || frame.type === 'disconnect') socket.close();
+});
+
+// After a close, get a new token, connect again and catch up again.
+socket.addEventListener('close', () => console.log('Closed.'));
+```
+
+- When the server refuses the subscription (`reject_subscription`), do not connect again in a loop: check the key and its access to the project.
+- Wait longer before each new connection, up to 30 seconds.
