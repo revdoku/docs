@@ -16,7 +16,6 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Improved
 
-- When a trial ends, your portal stays online and your support keeps working. The owner gets an email, and the dashboard says that the trial expired. This replaces the rule of 1.0.753.
 - When a payment fails, the dashboard shows **Fix payment**, which opens the page where you change your card.
 - A website scan creates notes for the AI Support Agent. It no longer writes docs pages. Every account can scan a public website.
 - The pricing page shows the plans side by side. See [Pricing](https://app.revdoku.com/pricing).
@@ -27,7 +26,7 @@ Your portal gets the changes of Edit and suggest at its next publish.
 
 ### Added
 
-- Every new account starts with a 30-day free trial, without a card. When a trial ends without a subscription, the portal goes offline and the account is read-only until you subscribe. Nothing is deleted. See [Pricing](https://app.revdoku.com/pricing).
+- Every new account starts with a 30-day free trial, without a card. See [Pricing](https://app.revdoku.com/pricing).
 - Every portal with Ask has a support page at `/support/`: Ask as a page of its own, for a link in an email or on your website.
 - In **Edit and suggest**, **Show changes** marks what you changed: removed words are struck out, and new words are highlighted.
 - The Ask widget on your website can show a short greeting above its button. The code in **Settings → Widget** has it.
