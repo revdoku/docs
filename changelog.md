@@ -2,6 +2,19 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.758 — 2026-12-17
+
+### Added
+
+- In **Edit and suggest**, you can change the text of a code block and the title of a card or a step. Shift with Return makes a new line in a block.
+- In **Edit and suggest**, select a picture to comment on it or to remove it, and paste a picture to add one. **Add text** puts a new text at a point of the page.
+
+### Improved
+
+- The Ask widget on your website opens faster. Its panel shows complete at once, with its starter questions.
+
+Your portal gets these changes at its next publish.
+
 ## 1.0.754 — 2026-12-16
 
 ### Added
