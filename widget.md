@@ -63,4 +63,4 @@ Without a script, add an attribute to a link or a button of your page:
 <a href="mailto:support@acme.com" data-revdoku-widget="contact">Contact support</a>
 ```
 
-The widget sends no request until a visitor uses it. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).
+The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your portal, so the panel opens faster. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).
