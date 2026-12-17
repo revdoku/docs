@@ -10,7 +10,7 @@
       { "label": "Sign in", "href": "https://app.revdoku.com/users/sign_in" }
     ],
     "primary": {
-      "label": "Start Free",
+      "label": "Free Trial",
       "href": "https://app.revdoku.com/users/sign_up?utm_source=support.revdoku.com&utm_medium=docs&utm_campaign=header"
     }
   },

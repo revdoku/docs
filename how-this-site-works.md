@@ -45,5 +45,5 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 You need a GitHub repository with your docs, or your company's website. The setup takes about ten minutes. [Set up your portal](/get-started) has the steps.
 
 <Card title="Publish your docs like this" href="https://app.revdoku.com/users/sign_up?utm_source=support.revdoku.com&utm_medium=docs&utm_campaign=how-this-site-works">
-  Start free: sign up, enter your website and connect your GitHub repository.
+  Start a 30-day free trial: sign up, enter your website and connect your GitHub repository. You need no card.
 </Card>
