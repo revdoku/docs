@@ -456,15 +456,15 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | --- | --- | --- |
 | `site_settings` | SiteSettings | The settings of the project's site, as the dashboard saves them. A field is null when the project has no setting: the site follows docs.json or the default. A change never publishes: read publication.republish_reasons and publish again. |
 | `site_settings.project_id` | string | The project of the site. |
-| `site_settings.layout` | string: `sidebar`, `notebook`, `minimal` or null | The docs layout. Null: docs.json chooses, else sidebar. A paid plan sets it; Free reads null. |
+| `site_settings.layout` | string: `sidebar`, `notebook`, `minimal` or null | The docs layout. Null: docs.json chooses, else sidebar. A paid plan sets it; an account without a plan reads null. |
 | `site_settings.hide_from_search_engines` | boolean or null | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
-| `site_settings.notify_search_engines` | boolean or null | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, off on Free. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
+| `site_settings.notify_search_engines` | boolean or null | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `site_settings.show_badge` | boolean or null | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `character`, `widget_websites`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
-| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; Free reads null. Fields: `links`, `primary`, `footer_columns`. |
-| `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; Free reads null. |
-| `site_settings.primary_color_dark` | string or null | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). A paid plan sets it; Free reads null. |
+| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`. |
+| `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; an account without a plan reads null. |
+| `site_settings.primary_color_dark` | string or null | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). A paid plan sets it; an account without a plan reads null. |
 | `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
 | `site_settings.redirects` | array of object or null | The redirect rules of the site, applied before a page is served. Null: none. The live site gets a change at the next publish. Fields: `from`, `to`, `status`. |
 | `site_settings.headers` | array of object or null | Response headers of the site by path. Null: none. The live site gets a change at the next publish. Fields: `for`, `headers`. |
@@ -476,7 +476,7 @@ Guide: [Site settings](/api#site-settings)
 
 `PATCH /v1/projects/{project_id}/site_settings`
 
-Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the Ask title, the character of AI answers, the layout, the primary color and the navigation (a Free site reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
+Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the Ask title, the character of AI answers, the layout, the primary color and the navigation (a site of an account without a plan reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
 
 **Parameters**
 
@@ -490,7 +490,7 @@ Changes the fields that the body sends and returns every setting. null removes a
 | --- | --- | --- | --- |
 | `layout` | string: `sidebar`, `notebook`, `minimal` or null | no | The docs layout. Null: docs.json chooses, else sidebar. |
 | `hide_from_search_engines` | boolean or null | no | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
-| `notify_search_engines` | boolean or null | no | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, off on Free. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
+| `notify_search_engines` | boolean or null | no | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `show_badge` | boolean or null | no | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `ask` | object or null | no | Ask on the docs site. |
 | `ask.answers` | boolean or null | no | Step 1: the AI Support Agent answers questions from the docs. Null: on. |

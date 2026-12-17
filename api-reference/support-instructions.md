@@ -93,7 +93,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/support_instructions" \
 
 `POST /v1/projects/{project_id}/support_instructions`
 
-A project has at most the plan's number of instructions (1 on Free, 50 on paid plans; details.max_instructions), and their texts have at most the plan's characters together (details.max_chars). Both answer 422 SUPPORT_INSTRUCTION_LIMIT_REACHED. Never put a requester's personal data in one: the drafter reads it for every ticket. Never retry it automatically after an unknown result: list the instructions first.
+A project has at most the plan's number of instructions (details.max_instructions), and their texts have at most the plan's characters together (details.max_chars). Both answer 422 SUPPORT_INSTRUCTION_LIMIT_REACHED. Never put a requester's personal data in one: the drafter reads it for every ticket. Never retry it automatically after an unknown result: list the instructions first.
 
 Requires project write permission.
 

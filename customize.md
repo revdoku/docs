@@ -61,7 +61,7 @@ A portal has one primary color for its links and buttons. You can set it in two 
 | Setting | What it does |
 | --- | --- |
 | Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
-| Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It needs a paid plan, and it is off while the site is hidden from search engines. |
+| Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It is off while the site is hidden from search engines. |
 | Show Revdoku badge | The small "published with Revdoku" link. |
 
 ## From code
