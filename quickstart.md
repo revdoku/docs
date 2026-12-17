@@ -125,6 +125,6 @@ The reply arrives in your email, and the ticket becomes `pending`. Each sent rep
 | Understand responses, lists and errors | [API guide](/api) |
 | Get an event for each new ticket | [Webhooks and events](/guides/email-events) |
 | Edit your docs from code | [Files](/api#files) |
-| Give the AI Support Agent facts from your website | [Notes](/api#notes) |
+| Give the Public AI Agent facts from your website | [Notes](/api#notes) |
 | Let a coding agent write the integration | [Build with AI coding agents](/coding-agents) |
 | Look up an operation | [API reference](/api-reference) |

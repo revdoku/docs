@@ -35,7 +35,7 @@ A project is one support portal: its docs, its site and its support tickets. Lis
 
 ## [Tickets](/api-reference/tickets)
 
-Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the AI reply drafter for a draft, and solve tickets.
+Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets.
 
 | Operation | Request |
 | --- | --- |
@@ -52,7 +52,7 @@ Support requests from the contact form, Ask and email. Read each ticket and its 
 
 ## [Support instructions](/api-reference/support-instructions)
 
-The team's rules and facts for the AI reply drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft.
+The team's rules and facts for the Private AI Drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft.
 
 | Operation | Request |
 | --- | --- |
@@ -63,7 +63,7 @@ The team's rules and facts for the AI reply drafter: the tone, the signature, po
 
 ## [Notes](/api-reference/notes)
 
-Facts that the AI Support Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish.
+Facts that the Public AI Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish. Three titles have a meaning, for a note that a person or an API client writes: the note `character-and-rules` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies, and a new project starts with that default as a note), the note `starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it Revdoku writes them from the docs and the notes), and the note `welcome-line` is the first line of the panel (its first line, 200 characters at most). These three notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has.
 
 | Operation | Request |
 | --- | --- |

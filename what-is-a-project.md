@@ -9,8 +9,8 @@ A project is the documentation website of one product: your portal. It holds wha
 | --- | --- | --- |
 | Docs | Your documentation: a copy of your GitHub repository, or pages that you write in Revdoku. | **Docs**, and **Settings** → **GitHub** |
 | Site | The portal that people visit: your docs with search, Ask and a way to reach your team. | **Overview** and **Settings** |
-| Ask | The AI Support Agent. It answers questions from your docs and your notes. | **Settings** → **Search & Ask** |
-| Notes | Facts for the AI Support Agent that are not in your docs, such as prices and return rules. A note is not a page of your portal. See [Notes](/ask#notes). | **Support** → **Notes** |
+| Ask | The Public AI Agent. It answers questions from your docs and your notes. | **Settings** → **Search & Ask** |
+| Notes | Facts for the Public AI Agent that are not in your docs, such as prices and return rules. A note is not a page of your portal. See [Notes](/ask#notes). | **Support** → **Public AI Agent** |
 | Support tickets | Requests from the contact form and from email. You reply by email. | **Support** |
 | Analytics | Who reads your portal (people, AI agents and bots) and what they search and ask. | **Analytics** |
 
@@ -25,7 +25,7 @@ A visitor opens your portal and searches your docs.
 </Step>
 <Step title="Ask">
 
-The visitor asks a question. The AI Support Agent answers from your pages and your notes, and links the pages.
+The visitor asks a question. The Public AI Agent answers from your pages and your notes, and links the pages.
 
 </Step>
 <Step title="Contact a person">
@@ -58,7 +58,7 @@ Your docs are at the root of the portal.
 | `/guides/setup/` | The page of the file `guides/setup.md`. |
 | `/guides/setup.md` | The Markdown of that page, for AI agents. |
 | `/llms.txt` and `/mcp` | Your docs for AI agents. See [Docs for AI agents](/ai-agents). |
-| `/support/` | The support page: the AI Support Agent as a page of its own. See [The support page](/ask#the-support-page). |
+| `/support/` | The support page: the Public AI Agent as a page of its own. See [The support page](/ask#the-support-page). |
 
 Every page has **Search or ask** and, when your portal has a way to reach your team, a **Support** button in the header.
 

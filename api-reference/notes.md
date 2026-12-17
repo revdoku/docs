@@ -1,7 +1,7 @@
 ---
 title: "Notes API reference"
 sidebarTitle: "Notes"
-description: "Facts that the AI Support Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish."
+description: "Facts that the Public AI Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish. Three titles have a meaning, for a note that a person or an API client writes: the note `character-and-rules` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies, and a new project starts with that default as a note), the note `starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it Revdoku writes them from the docs and the notes), and the note `welcome-line` is the first line of the panel (its first line, 200 characters at most). These three notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has."
 ---
 
 | Operation | Request |
@@ -18,7 +18,7 @@ description: "Facts that the AI Support Agent of a project's site answers visito
 
 `GET /v1/projects/{project_id}/notes`
 
-The notes with their whole text, oldest first. A note is a fact that the AI Support Agent of the site answers visitors from. It is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.
+The notes with their whole text, oldest first. A note is a fact that the Public AI Agent of the site answers visitors from. It is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.
 
 Requires project read permission.
 
@@ -104,7 +104,7 @@ Guide: [Notes](/api#notes)
 
 A project has at most 200 notes (422 NOTE_LIMIT_REACHED, details.max_notes). Write only public facts, never a person's data. The note is on the site after the next publish: the publication names `notes` in republish_reasons until then. Never retry it automatically after an unknown result: list the notes first.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the AI Support Agent.
+Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
 
 **Parameters**
 
@@ -183,7 +183,7 @@ Guide: [Notes](/api#notes)
 
 Only the fields that you send change. Send expected_version, the version that you read: when someone changed the note since, the answer is 409 NOTE_VERSION_CONFLICT and nothing changes. The change is on the site after the next publish.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the AI Support Agent.
+Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
 
 **Parameters**
 
@@ -230,7 +230,7 @@ Guide: [Notes](/api#notes)
 
 The delete is permanent: the text is gone. The agent stops answering from it after the next publish. expected_version works as in a change.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the AI Support Agent.
+Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
 
 **Parameters**
 
@@ -300,7 +300,7 @@ Guide: [Notes from a website](/api#notes-from-a-website)
 
 `POST /v1/projects/{project_id}/website_scan`
 
-Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one note per page. A note is a fact sheet for the AI Support Agent of the project's site. It is no docs page: no address of the site serves it, and no file of the project holds it. The agent answers visitors from the notes after the next publish, so write no private data into a website that you scan. The github.com address of a public repository, alone in urls, copies the README that GitHub shows and the Markdown pages that it links, as they are, without an AI (at most 3 notes). A project with a connected GitHub repository scans too: a scan changes no file. A page that already has a note is not read again. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans any public website. An account without the scan answers 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.
+Starts a scan in the background: Revdoku reads the public pages of a website, and an AI writes one note per page. A note is a fact sheet for the Public AI Agent of the project's site. It is no docs page: no address of the site serves it, and no file of the project holds it. The agent answers visitors from the notes after the next publish, so write no private data into a website that you scan. The github.com address of a public repository, alone in urls, copies the README that GitHub shows and the Markdown pages that it links, as they are, without an AI (at most 3 notes). A project with a connected GitHub repository scans too: a scan changes no file. A page that already has a note is not read again. The answer is 202 with status queued: get the scan until status is ready or failed. Never send this request again after an unknown result: get the scan first. Requires publish permission (403 PROJECT_PERMISSION_DENIED). An account scans any public website. An account without the scan answers 403 WEBSITE_SCAN_UNAVAILABLE. A scan that runs answers 409 WEBSITE_SCAN_RUNNING with details.website_scan_id and details.status. The daily limit answers 429 WEBSITE_SCAN_LIMIT_REACHED with details.retry_after_seconds. An address that is not a public website answers 422 INVALID_ARGUMENT with details.field urls. Too few credits answer 402 INSUFFICIENT_CREDITS. credits.price is the most that the scan uses. Uses credits; see https://app.revdoku.com/pricing.json.
 
 **Parameters**
 
@@ -328,7 +328,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/website_scan" \
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `website_scan` | WebsiteScan | A scan of a website: Revdoku reads its public pages and an AI writes one note per page. A note is a fact sheet for the AI Support Agent of the site, not a docs page. The agent uses the notes after the next publish. |
+| `website_scan` | WebsiteScan | A scan of a website: Revdoku reads its public pages and an AI writes one note per page. A note is a fact sheet for the Public AI Agent of the site, not a docs page. The agent uses the notes after the next publish. |
 | `website_scan.id` | string |  |
 | `website_scan.project_id` | string |  |
 | `website_scan.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |
