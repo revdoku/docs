@@ -87,7 +87,7 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 
 ## Protect a site with a password
 
-On a paid plan, a site can ask its visitors for one shared password, for example while your team reviews the docs before a launch.
+A site can ask its visitors for one shared password, for example while your team reviews the docs before a launch.
 
 1. Open **Settings** → **General** and select **Protect with password**.
 2. Type the password and select **Save**. Select **Copy** to share it.
