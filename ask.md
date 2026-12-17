@@ -44,7 +44,7 @@ To change a note, open it. To remove it, open it and select **Delete…**.
 
 The [Private AI Drafter](/tickets#the-private-ai-drafter) reads the notes with facts too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
 
-To make a note from a reply that your team wrote, use **Save as instruction for Public AI Agent** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction).
+To make a note from a reply that your team wrote, use **Save as note for Public AI Agent** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction).
 
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
@@ -71,17 +71,17 @@ A change shows on your portal after the next publish. Select **Republish** at th
 
 ## Character, rules, starter questions and welcome line
 
-Three notes with a fixed title are not facts. They say how the Public AI Agent meets a visitor. Write each as a note in **Support** → **Public AI Agent**, with exactly this title. A project has one note of each.
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Three notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `soul` is the one place for rules: the agent follows it in every answer. Write each as a note in **Support** → **Public AI Agent**, with exactly this title. A project has one note of each.
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |
-| `character-and-rules` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
+| `soul` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
 | `starters` | The questions that the Ask panel shows first | One question in each line, at most 8. The panel shows the first three. Without the note, Revdoku writes the questions from your docs and your notes. |
 | `welcome-line` | The first line of the Ask panel | The first line of the note, at most 200 characters. Without the note, the panel shows its own first line. |
 
 The note `starters` has **Generate questions**. It writes new questions from your docs and your notes into the text of the note. Read them, change them, and select **Save**.
 
-A rule in `character-and-rules` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Ask**, and do not rely on it for a legal or a safety promise.
+A rule in `soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Ask**, and do not rely on it for a legal or a safety promise.
 
 As every note, these three notes are on your portal after the next publish.
 

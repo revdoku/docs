@@ -61,16 +61,16 @@ An instruction is a short rule or fact of your team that the drafter follows: th
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
-Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `character-and-rules` of the [Public AI Agent](/ask#character-rules-starter-questions-and-welcome-line). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
+Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `soul` of the [Public AI Agent](/ask#character-rules-starter-questions-and-welcome-line). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
 
 ### Save a reply as an instruction
 
-A reply that your team wrote can be the start of a new instruction or of a new note. The menu of a reply has two entries:
+A reply that your team wrote can be the start of a new instruction of the drafter or of a new note of the Public AI Agent. The menu of a reply has two entries:
 
 | Entry | What it opens |
 | --- | --- |
 | **Save as instruction for Private AI Drafter** | A new instruction with the text of the reply. Only the drafter reads it. |
-| **Save as instruction for Public AI Agent** | A new note with the text of the reply. The agent tells visitors what it says. |
+| **Save as note for Public AI Agent** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `soul`. |
 
 1. While you write a reply, select the button with three dots in the reply box. On a sent reply, open its ⋯ menu.
 2. Select an entry. The new item opens with the subject of the ticket as its name and the text of the reply.
