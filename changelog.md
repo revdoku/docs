@@ -2,6 +2,33 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.760 — 2026-12-18
+
+### Added
+
+- **Analytics → Sources** shows how many times visitors opened your Ask widget on your website, on each page. See [Widget opens](/widget#widget-opens).
+- For developers: copy the README of a public GitHub repository into a project without a repository, and it becomes the docs of your site, with the README as the home page. See [Copy a public GitHub repository](/api#copy-a-public-github-repository).
+
+### Improved
+
+- Revdoku only reads your GitHub repository, and asks for read access only. To change the docs of a project with a repository, change the files in the repository: each push updates your site. See [GitHub repositories](/api#github-repositories).
+- Large docs sites load faster.
+- A long README becomes several notes, and no part of it is lost.
+- The Ask button of the dashboard looks and works like the widget on your website.
+- Developers: reconnect or restart your MCP client to load the changed tools.
+
+### Fixed
+
+- Images of your repository that are outside the connected folder show on your site.
+- Centered text and pictures at the side of a page keep their place, and a picture with a set size keeps its shape on a phone.
+- Long words, paths and addresses wrap on a phone, so a page does not scroll sideways.
+- Links that name a file from the root of your repository open the right page of your site.
+- A folder without an index page opens its introduction or overview page first.
+- The support page of your portal shows the Revdoku name once.
+- More portals show starter questions in the Ask panel.
+
+Revdoku published every live portal again for this release, so your portal has these changes now. A setting or a note that you saved and did not publish went live with it.
+
 ## 1.0.759 — 2026-12-18
 
 ### Added

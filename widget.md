@@ -64,3 +64,7 @@ Without a script, add an attribute to a link or a button of your page:
 ```
 
 The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your portal, so the panel opens faster. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).
+
+## Widget opens
+
+**Analytics** → **Sources** has the table **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who expands the panel, not a page that only shows the button. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it as `sources.humans.widget_opens` of the [analytics API](/api-reference/publications).

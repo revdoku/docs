@@ -72,7 +72,7 @@ Facts that the Public AI Agent of a project's site answers visitors from, such a
 | [Change a note](/api-reference/notes#change-a-note) | `PATCH /v1/projects/{project_id}/notes/{note_id}` |
 | [Delete a note](/api-reference/notes#delete-a-note) | `DELETE /v1/projects/{project_id}/notes/{note_id}` |
 | [Get the website scan](/api-reference/notes#get-the-website-scan) | `GET /v1/projects/{project_id}/website_scan` |
-| [Scan a website for notes](/api-reference/notes#scan-a-website-for-notes) | `POST /v1/projects/{project_id}/website_scan` |
+| [Scan a website for notes, or copy a repository](/api-reference/notes#scan-a-website-for-notes-or-copy-a-repository) | `POST /v1/projects/{project_id}/website_scan` |
 | [Stop the website scan](/api-reference/notes#stop-the-website-scan) | `DELETE /v1/projects/{project_id}/website_scan` |
 
 ## [Events](/api-reference/events)
