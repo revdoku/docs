@@ -57,7 +57,7 @@ Each draft uses credits. The ticket shows which pages and instructions the draft
 
 An instruction is a short rule or fact of your team that the drafter follows: the tone, the signature, a policy, or when a person must answer.
 
-1. Open **Support** → **Private AI Drafter**.
+1. Open **Support** → **Private AI Instructions**.
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
@@ -65,16 +65,37 @@ Only the Private AI Drafter reads the instructions. Visitors and the Public AI A
 
 ### Save a reply as an instruction
 
-A reply that your team wrote can be the start of a new instruction of the drafter or of a new note of the Public AI Agent. The menu of a reply has two entries:
+A reply that your team wrote can be the start of a new instruction of the drafter or of a new note of the Public AI Agent. The menu of a reply has two entries, which name the two pages of **Support**:
 
 | Entry | What it opens |
 | --- | --- |
-| **Save as instruction for Private AI Drafter** | A new instruction with the text of the reply. Only the drafter reads it. |
-| **Save as note for Public AI Agent** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `soul`. |
+| **Save to Private AI Instructions** | A new instruction with the text of the reply. Only the drafter reads it. |
+| **Save to Public AI Instructions** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `soul`. |
 
 1. While you write a reply, select the button with three dots in the reply box. On a sent reply, open its ⋯ menu.
 2. Select an entry. The new item opens with the subject of the ticket as its name and the text of the reply.
 3. Remove names and other personal data, make the text a general rule or fact, and select **Save**.
+
+### Scan sent replies
+
+Revdoku can read the replies that your team sent and suggest what the two AI agents can learn from them: how your team answers, and the facts that your replies tell every customer.
+
+1. Open **Support** → **Private AI Instructions**.
+2. Select **Scan sent replies…**, then **Scan replies**. The scan reads your newest sent replies, each with the message that it answers.
+3. Read each suggestion. You can change its title and its text.
+4. Add the suggestion to one of the two pages, or select **Next** to leave it out.
+
+| Button | What it adds |
+| --- | --- |
+| **Add to Private AI Instructions** | An instruction. Only your draft replies use it. Use it for a rule of your team: the tone, the signature, an internal policy, a voucher or a discount. |
+| **Add to Public AI Instructions** | A note. The Public AI Agent tells visitors what it says, after the next publish, and the drafter reads it too. Use it for a fact that every customer may know. |
+
+A frame around one button says which page fits the suggestion: "Recommended: a rule for your replies" or "Recommended: a fact for customers". You decide.
+
+- Nothing is saved until you add a suggestion.
+- Read each suggestion before you add it. The scan leaves out details of one customer, such as names and order numbers, but it can make mistakes.
+- A scan needs a few sent replies. It suggests nothing that your instructions and notes say already.
+- A scan that gives suggestions uses credits: see [Pricing](https://app.revdoku.com/pricing).
 
 Nothing is saved before you select **Save**.
 

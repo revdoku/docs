@@ -10,7 +10,7 @@ A project is the documentation website of one product: your portal. It holds wha
 | Docs | Your documentation: a copy of your GitHub repository, or pages that you write in Revdoku. | **Docs**, and **Settings** → **GitHub** |
 | Site | The portal that people visit: your docs with search, Ask and a way to reach your team. | **Overview** and **Settings** |
 | Ask | The Public AI Agent. It answers questions from your docs and your notes. | **Settings** → **Search & Ask** |
-| Notes | Facts for the Public AI Agent that are not in your docs, such as prices and return rules. A note is not a page of your portal. See [Notes](/ask#notes). | **Support** → **Public AI Agent** |
+| Notes | Facts for the Public AI Agent that are not in your docs, such as prices and return rules. A note is not a page of your portal. See [Notes](/ask#notes). | **Support** → **Public AI Instructions** |
 | Support tickets | Requests from the contact form and from email. You reply by email. | **Support** |
 | Analytics | Who reads your portal (people, AI agents and bots) and what they search and ask. | **Analytics** |
 

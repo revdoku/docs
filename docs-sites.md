@@ -37,7 +37,7 @@ The menu of a page has **Move…** and **Delete…**. A page shows whether it is
 
 With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub, or from your AI app through Revdoku (see [MCP](/mcp)).
 
-A website scan writes no docs page. It reads the public pages of your website and writes notes: facts that the Public AI Agent answers from, which are not pages of your portal. **Scan website…** is in **Support** → **Public AI Agent**. See [Notes](/ask#notes).
+A website scan writes no docs page. It reads the public pages of your website and writes notes: facts that the Public AI Agent answers from, which are not pages of your portal. **Scan website…** is in **Support** → **Public AI Instructions**. See [Notes](/ask#notes).
 
 ## Review the live site and suggest changes
 

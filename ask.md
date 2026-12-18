@@ -25,7 +25,7 @@ To improve the answers, add the missing facts to your [docs](/docs-sites) or to 
 
 A note is a fact sheet for the Public AI Agent: a title and a text, such as your prices, delivery times and return rules. Use notes for facts that are not in your docs. A note is not a page of your portal: no address shows it, and the search, `llms.txt` and the MCP server of your portal do not have it. Visitors get its facts only in the answers of the agent, so write only public facts in a note.
 
-1. Open **Support** → **Public AI Agent**.
+1. Open **Support** → **Public AI Instructions**.
 2. To write a note, select **New note**, enter a title and the text, and select **Save**.
 3. To get notes from your website, enter the website on the page while it has no notes with facts, and select **Scan website**. With notes, select **Scan website…**. To read only some pages, enter the addresses of those pages in the field. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
 4. Open **Overview** and select **Republish**. The agent answers from the notes of the last publish. Until then, the page shows "The notes changed. Republish to use them on the live site.".
@@ -44,7 +44,7 @@ To change a note, open it. To remove it, open it and select **Delete…**.
 
 The [Private AI Drafter](/tickets#the-private-ai-drafter) reads the notes with facts too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
 
-To make a note from a reply that your team wrote, use **Save as note for Public AI Agent** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction).
+To make a note from a reply that your team wrote, use **Save to Public AI Instructions** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction). **Scan sent replies…** suggests notes from many replies at once: see [Scan sent replies](/tickets#scan-sent-replies).
 
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
@@ -62,7 +62,7 @@ Open **Settings** → **Search & Ask**. It has two tabs.
 | --- | --- | --- |
 | Workflow | Public AI Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
 | Workflow | Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
-| Workflow | Character, rules and notes › | Opens **Support** → **Public AI Agent**, where you set the character and the rules of the answers. See below. |
+| Workflow | Character, rules and notes › | Opens **Support** → **Public AI Instructions**, where you set the character and the rules of the answers. See below. |
 | Workflow | Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
 | Ask panel layout | Open Ask from | A bar at the bottom of the page, or a button at the right or the left. |
 | Ask panel layout | Title | The title of the Ask panel: Support, Questions or Ask. |
