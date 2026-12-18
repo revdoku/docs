@@ -2,6 +2,16 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.762 — 2026-12-19
+
+### Added
+
+- Turn off the support page of your portal at `/support/` in **Settings** → **Contact form**, then republish. See [The support page](/ask#the-support-page).
+
+### Fixed
+
+- The first docs pages of a portal that had only its support page now go live with the next publish.
+
 ## 1.0.761 — 2026-12-19
 
 ### Improved

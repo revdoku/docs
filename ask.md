@@ -54,6 +54,8 @@ Every portal with Ask has a support page at `/support/`, such as `https://acme.r
 
 A project without docs pages publishes only the support page, and the address of the portal opens it. The agent then answers from your notes. A docs page with the address `/support/` replaces the support page.
 
+To publish a portal without the support page, open **Settings** → **Contact form**, clear **Create dedicated support page with contact form at /support**, and republish. The Ask panel of your docs pages and the widget on your website stay. A project without docs pages always keeps its support page, because it is the home page of the portal.
+
 ## Settings
 
 Open **Settings** → **Search & Ask**. It has two tabs.
