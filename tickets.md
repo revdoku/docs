@@ -12,6 +12,7 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 | Contact form | **Contact us** in Ask, the **Support** button in the header of your portal, and the [website widget](/widget). The visitor enters an email address and a message. |
 | Email | An email to your support address, such as `support@acme.revdoku.net`. |
 | Forwarded email | A member of your team forwards a customer's email to the support address. The ticket is from the customer. |
+| Created by your team | A member of your team enters a request that came another way, such as a phone call. See [Create a ticket](#create-a-ticket). |
 
 For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 
@@ -28,6 +29,16 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 | Nothing | No **Contact us** and no **Support** button. |
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.
+
+## Create a ticket
+
+When a customer asks for help in another way, such as by phone, enter the request yourself:
+
+1. Open **Support** → **Inbox**, and select **New ticket**. In an empty Inbox, select **Create new ticket…**.
+2. Enter the customer's email address and the message. The name and the subject are optional: without a subject, the start of the message is the subject.
+3. Select **Create**. The new ticket opens, and you answer it as every ticket.
+
+The other members of your team get the notice of a new request. The address must be able to receive email, and the limits of the contact form apply.
 
 ## Answer a ticket
 

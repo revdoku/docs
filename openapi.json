@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "14.1.0",
+    "version": "14.2.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -902,7 +902,8 @@
               "enum": [
                 "email",
                 "chat",
-                "feedback"
+                "feedback",
+                "manual"
               ]
             },
             "description": "Only tickets that started in this channel."
@@ -6017,9 +6018,10 @@
                 "enum": [
                   "email",
                   "chat",
-                  "feedback"
+                  "feedback",
+                  "manual"
                 ],
-                "description": "How the message arrived, or for ticket.status_changed where the ticket started: an email, a message left on the docs site or an earlier page feedback email."
+                "description": "How the message arrived, or for ticket.status_changed where the ticket started: an email, a message left on the docs site, an earlier page feedback email, or manual: a ticket that a member of the team created in the dashboard."
               },
               "received_at": {
                 "type": [
@@ -7757,9 +7759,10 @@
             "enum": [
               "email",
               "chat",
-              "feedback"
+              "feedback",
+              "manual"
             ],
-            "description": "Where the ticket started: an email, a message left on the docs site or an earlier page feedback email."
+            "description": "Where the ticket started: an email, a message left on the docs site, an earlier page feedback email, or manual: a ticket that a member of the team created in the dashboard."
           },
           "requester": {
             "oneOf": [
@@ -7870,7 +7873,8 @@
                 "enum": [
                   "email",
                   "chat",
-                  "feedback"
+                  "feedback",
+                  "manual"
                 ]
               },
               "body_text": {
