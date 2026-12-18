@@ -73,7 +73,13 @@ A change shows on your portal after the next publish. Select **Republish** at th
 
 ## Character, rules, starter questions and welcome line
 
-The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Three notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `soul` is the one place for rules: the agent follows it in every answer. Write each as a note in **Support** → **Public AI Agent**, with exactly this title. A project has one note of each.
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Three notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `soul` is the one place for rules: the agent follows it in every answer. A project has one note of each.
+
+1. Open **Support** → **Public AI Instructions**.
+2. Under the first line, after **Set up:**, select **Character and rules**, **Starter questions** or **Welcome line**. The link opens that note. When the project does not have the note, the link has a plus sign and opens a new note with its title.
+3. Write the text, and select **Save**.
+
+You can also write such a note with **New note**, with exactly the title of the table below.
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |
