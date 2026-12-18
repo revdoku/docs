@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.761 — 2026-12-19
+
+### Improved
+
+- The sign-up and sign-in pages have no Ask button. **Need help?** there shows our support email.
+
 ## 1.0.760 — 2026-12-18
 
 ### Added
