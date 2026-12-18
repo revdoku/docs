@@ -22,7 +22,7 @@ Every day and every date in Analytics is in the time zone of your account. You s
 | Page | What it shows |
 | --- | --- |
 | Pages | Each page with its views and reads by each audience. |
-| Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. |
+| Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. **Widget opens** counts each time a visitor opens your Ask widget on another website, by page. |
 | Search | What AI agents and people search, and the searches that found nothing. |
 | Ask | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
