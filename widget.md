@@ -3,7 +3,7 @@ title: Website widget
 description: Add Ask and the contact form to your own website with one line of code.
 ---
 
-The widget shows your portal's Ask panel on your own website. Visitors search your docs, ask the AI Support Agent and contact your team without leaving your website.
+The widget shows your portal's Ask panel on your own website. Visitors search your docs, ask the Public AI Agent and contact your team without leaving your website.
 
 ## Add the widget
 
@@ -19,7 +19,7 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-After the site is published, **Support page** under the code shows the address of the support page of your portal, such as `https://acme.revdoku.net/support/`, with a copy button. The support page is the AI Support Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
+After the site is published, **Support page** under the code shows the address of the support page of your portal, such as `https://acme.revdoku.net/support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
 
 ## Websites
 

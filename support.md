@@ -5,7 +5,7 @@ description: Ask a question on this site, or email the Revdoku support or sales 
 
 ## Ask on this site
 
-Type your question in **Search or ask** at the top of any page, or in the bar at the bottom. The AI Support Agent answers from these docs and links the pages that it used. If the answer does not help, select **Contact us**: a person reads your message and replies by email.
+Type your question in **Search or ask** at the top of any page, or in the bar at the bottom. The Public AI Agent answers from these docs and links the pages that it used. If the answer does not help, select **Contact us**: a person reads your message and replies by email.
 
 ## Email us
 

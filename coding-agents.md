@@ -36,7 +36,7 @@ Coding agents read `AGENTS.md` or `CLAUDE.md` before they change code. Paste thi
 - A publish, a preview, a GitHub copy, a website scan and a draft run in the background. Read the resource every few seconds, with a deadline, until `status` is `ready` or `failed`. A read that answers `null` means "not visible yet".
 - Never repeat these after a timeout or an unknown result: creating a project or a note, connecting a repository, a publish, the start of a website scan or of a draft, and a reply to a ticket. Read the resource, or the ticket's messages, first.
 - The docs are the folder `_docs/`. Change them with `POST /v1/projects/{project_id}/files`: with a GitHub repository it commits to a `revdoku/` branch, which a publish with `branch` puts live. Never repeat that write after an unknown result.
-- Notes are facts for the AI Support Agent of the site, not docs pages: `/v1/projects/{project_id}/notes`. A website scan (`POST …/website_scan`) writes notes. The agent uses a changed note after the next publish. Write only public facts in a note.
+- Notes are facts for the Public AI Agent of the site, not docs pages: `/v1/projects/{project_id}/notes`. A website scan (`POST …/website_scan`) writes notes. The agent uses a changed note after the next publish. Write only public facts in a note.
 - On `403 GITHUB_APP_NOT_INSTALLED`, give me `error.details.install_url`. Never ask for GitHub passwords or tokens.
 - On `409 PUBLICATION_SOURCE_CODE`, ask me before you publish with `confirm_source_code: true`.
 - Poll `GET /v1/projects/{project_id}/tickets` with `updated_after` set to the newest `updated_at` that you processed, and deduplicate by message `id`.
@@ -63,14 +63,14 @@ An AI app can build and run a whole portal through the API or [MCP](/mcp), with 
 | Step | REST | MCP |
 | --- | --- | --- |
 | 1. Choose or create a project | `GET`, `POST /v1/projects` | `project_list`, `project_create` |
-| 2. Give the AI Support Agent facts: scan a website for notes, or write notes | `POST …/website_scan`, `…/notes` | `project_website_scan`, `project_notes` |
+| 2. Give the Public AI Agent facts: scan a website for notes, or write notes | `POST …/website_scan`, `…/notes` | `project_website_scan`, `project_notes` |
 | 3. Connect the docs on GitHub | `GET …/github/scan`, `POST …/github` | `project_github` |
 | 4. Write or change docs | `POST …/files` | `project_file_write` |
 | 5. Publish | `POST …/publication` | `project_publish` |
 | 6. Change the site settings | `PATCH …/site_settings` | `project_publish` with `action: "settings"` |
 | 7. Answer tickets | `…/tickets`, `…/draft`, `…/messages` | `project_ticket_*` |
 
-A GitHub copy, a website scan and a publish run in the background: wait until each one is `ready`. The AI Support Agent answers from the notes after a publish, and a project without docs pages publishes its support page alone. With a repository, a change of the docs is a commit on a `revdoku/` branch: publish that branch to put it live. The custom domain and the email settings change only in the dashboard, and so does the delete of a project or a ticket.
+A GitHub copy, a website scan and a publish run in the background: wait until each one is `ready`. The Public AI Agent answers from the notes after a publish, and a project without docs pages publishes its support page alone. With a repository, a change of the docs is a commit on a `revdoku/` branch: publish that branch to put it live. The custom domain and the email settings change only in the dashboard, and so does the delete of a project or a ticket.
 
 ## Improve your docs with an agent
 

@@ -1,7 +1,7 @@
 ---
 title: "Support instructions API reference"
 sidebarTitle: "Support instructions"
-description: "The team's rules and facts for the AI reply drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft."
+description: "The team's rules and facts for the Private AI Drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft."
 ---
 
 | Operation | Request |
@@ -15,7 +15,7 @@ description: "The team's rules and facts for the AI reply drafter: the tone, the
 
 `GET /v1/projects/{project_id}/support_instructions`
 
-The instructions with their whole text, oldest first. The AI reply drafter reads every instruction on every draft and follows the ones that apply to the ticket. Ask, the site search and the site's MCP server never read them.
+The instructions with their whole text, oldest first. The Private AI Drafter reads every instruction on every draft and follows the ones that apply to the ticket. Ask, the site search and the site's MCP server never read them.
 
 Requires project read permission.
 

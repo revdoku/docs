@@ -33,7 +33,7 @@ A change shows on your portal after the next publish. Select **Republish** at th
 
 1. Open **Support**. The list shows open tickets. Choose **Pending**, **Solved** or **All** to see the others.
 2. Open a ticket. The reply box is under the subject.
-3. Write your reply, or select **Generate reply** to let the AI reply drafter write one from your docs. Check the draft.
+3. Write your reply, or select **Generate reply** to let the Private AI Drafter write one from your docs. Check the draft.
 4. Select **Send**. The ticket becomes **Pending**. To choose another status, open the menu beside **Send**: **Send and mark as solved** or **Send and keep open**.
 
 | Status | Meaning |
@@ -44,9 +44,9 @@ A change shows on your portal after the next publish. Select **Republish** at th
 
 Your reply comes from your support address, with the project's name as the sender. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku. Each sent reply uses credits.
 
-## The AI reply drafter
+## The Private AI Drafter
 
-The AI reply drafter writes a draft from your docs, your [notes](/ask#notes) and your instructions. It never sends anything: a person reads each draft and sends it.
+The Private AI Drafter writes a draft from your docs, your [notes](/ask#notes) and your instructions. It never sends anything: a person reads each draft and sends it.
 
 - **Generate reply** in the reply box asks for a draft of the open ticket. When it can write none, it says why, such as "no answer found in the docs".
 - For a draft in each new ticket, turn on **Automatic** in **Settings** → **Tickets**.
@@ -57,11 +57,47 @@ Each draft uses credits. The ticket shows which pages and instructions the draft
 
 An instruction is a short rule or fact of your team that the drafter follows: the tone, the signature, a policy, or when a person must answer.
 
-1. Open **Support** → **Instructions**.
+1. Open **Support** → **Private AI Instructions**.
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
-Only the AI reply drafter reads the instructions. Visitors and the AI Support Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone of the answers on your portal, use the character in [Ask](/ask#settings). For facts that the AI Support Agent gives to visitors, use [Notes](/ask#notes).
+Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `soul` of the [Public AI Agent](/ask#character-rules-starter-questions-and-welcome-line). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
+
+### Save a reply as an instruction
+
+A reply that your team wrote can be the start of a new instruction of the drafter or of a new note of the Public AI Agent. The menu of a reply has two entries, which name the two pages of **Support**:
+
+| Entry | What it opens |
+| --- | --- |
+| **Save to Private AI Instructions** | A new instruction with the text of the reply. Only the drafter reads it. |
+| **Save to Public AI Instructions** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `soul`. |
+
+1. While you write a reply, select the button with three dots in the reply box. On a sent reply, open its ⋯ menu.
+2. Select an entry. The new item opens with the subject of the ticket as its name and the text of the reply.
+3. Remove names and other personal data, make the text a general rule or fact, and select **Save**.
+
+### Scan sent replies
+
+Revdoku can read the replies that your team sent and suggest what the two AI agents can learn from them: how your team answers, and the facts that your replies tell every customer.
+
+1. Open **Support** → **Private AI Instructions**.
+2. Select **Scan sent replies…**, then **Scan replies**. The scan reads your newest sent replies, each with the message that it answers.
+3. Read each suggestion. You can change its title and its text.
+4. Add the suggestion to one of the two pages, or select **Next** to leave it out.
+
+| Button | What it adds |
+| --- | --- |
+| **Add to Private AI Instructions** | An instruction. Only your draft replies use it. Use it for a rule of your team: the tone, the signature, an internal policy, a voucher or a discount. |
+| **Add to Public AI Instructions** | A note. The Public AI Agent tells visitors what it says, after the next publish, and the drafter reads it too. Use it for a fact that every customer may know. |
+
+A frame around one button says which page fits the suggestion: "Recommended: a rule for your replies" or "Recommended: a fact for customers". You decide.
+
+- Nothing is saved until you add a suggestion.
+- Read each suggestion before you add it. The scan leaves out details of one customer, such as names and order numbers, but it can make mistakes.
+- A scan needs a few sent replies. It suggests nothing that your instructions and notes say already.
+- A scan that gives suggestions uses credits: see [Pricing](https://app.revdoku.com/pricing).
+
+Nothing is saved before you select **Save**.
 
 ## Support email
 

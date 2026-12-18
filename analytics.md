@@ -24,7 +24,7 @@ Every day and every date in Analytics is in the time zone of your account. You s
 | Pages | Each page with its views and reads by each audience. |
 | Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. |
 | Search | What AI agents and people search, and the searches that found nothing. |
-| Ask | Every chat with the AI Support Agent, the most asked questions first. A chat that went to your team links its ticket. |
+| Ask | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
 | Errors | The addresses that people and bots asked for and that do not exist. |
 
@@ -34,7 +34,7 @@ The buttons above a page turn each audience on or off. For the length of the his
 
 Three lists tell you what to write next:
 
-- questions that the AI Support Agent could not answer (**Ask**),
+- questions that the Public AI Agent could not answer (**Ask**),
 - searches without results (**Search**),
 - pages that readers marked as not helpful (**Feedback**).
 

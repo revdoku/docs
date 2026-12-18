@@ -460,7 +460,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | `site_settings.hide_from_search_engines` | boolean or null | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
 | `site_settings.notify_search_engines` | boolean or null | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `site_settings.show_badge` | boolean or null | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
-| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `character`, `widget_websites`. |
+| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `widget_websites`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
 | `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`. |
 | `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; an account without a plan reads null. |
@@ -476,7 +476,7 @@ Guide: [Site settings](/api#site-settings)
 
 `PATCH /v1/projects/{project_id}/site_settings`
 
-Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the Ask title, the character of AI answers, the layout, the primary color and the navigation (a site of an account without a plan reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
+Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the Ask title, the layout, the primary color and the navigation (a site of an account without a plan reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.
 
 **Parameters**
 
@@ -493,12 +493,11 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `notify_search_engines` | boolean or null | no | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `show_badge` | boolean or null | no | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `ask` | object or null | no | Ask on the docs site. |
-| `ask.answers` | boolean or null | no | Step 1: the AI Support Agent answers questions from the docs. Null: on. |
+| `ask.answers` | boolean or null | no | Step 1: the Public AI Agent answers questions from the docs. Null: on. |
 | `ask.message` | boolean or null | no | Step 2: a visitor can reach a person (support). Null: on. |
 | `ask.offer` | string: `always`, `second`, `third`, `unhelpful` or null | no | When Contact us shows under an answer: always, from the second or third question, or only after an answer that did not help. Null: always. |
 | `ask.launcher` | string: `bar`, `button_right`, `button_left` or null | no | How a docs page opens Ask: the search bar at the bottom, or a button at the right or the left. Null: bar. |
 | `ask.title` | string: `Support`, `Questions`, `Ask` or null | no | The title of the Ask panel. Needs a plan with advanced customization. Null: Support. |
-| `ask.character` | string or null | no | The character of the AI Support Agent: the tone and persona of its answers in Ask on the site, in the owner's words. It never changes the rules or adds facts. Needs a plan with advanced customization. Null: Revdoku's default character. |
 | `ask.widget_websites` | array of string or null | no | The websites that can show the Ask widget: a hostname, *.example.com or localhost. Null or an empty list: no widget. |
 | `support` | object or null | no | How a visitor reaches a person, as site_settings.support. Null: the default, form with Step 2 on. |
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Another value turns Step 2 on. Null: form. |

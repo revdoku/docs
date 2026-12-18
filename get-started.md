@@ -17,7 +17,7 @@ Open the [sign-up page](https://app.revdoku.com/users/sign_up) and sign up.
 </Step>
 <Step title="Enter your website">
 
-Enter the address of your website, such as `acme.com`, and select **Continue**. Revdoku reads a few of its public pages and writes [notes](/ask#notes) from them. The AI Support Agent answers your visitors from these notes. No website? Select **No, skip it**.
+Enter the address of your website, such as `acme.com`, and select **Continue**. Revdoku reads a few of its public pages and writes [notes](/ask#notes) from them. The Public AI Agent answers your visitors from these notes. No website? Select **No, skip it**.
 
 </Step>
 <Step title="Try your support widget">
@@ -72,7 +72,7 @@ See [Website widget](/widget) for the options.
 | Task | Guide |
 | --- | --- |
 | Answer requests from customers | [Support tickets](/tickets) |
-| Give the AI Support Agent more facts | [Notes](/ask#notes) |
+| Give the Public AI Agent more facts | [Notes](/ask#notes) |
 | Write and edit your docs | [Docs](/docs-sites) |
 | Use your own domain | [Connect your own domain](/guides/custom-domain) |
 | Change colors, links and the layout | [Design and settings](/customize) |

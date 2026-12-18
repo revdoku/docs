@@ -3,7 +3,7 @@ title: API guide
 description: How the Revdoku REST API works, with authentication, responses, lists, background work and errors, and the main workflows.
 ---
 
-The REST API does what the dashboard does for a portal: create projects, connect GitHub, edit the docs, write notes for the AI Support Agent, publish the site, and read and answer support tickets. This guide explains the rules that every operation follows, then each resource. The [API reference](/api-reference) lists every operation with its fields and examples, and the [OpenAPI document](/openapi.json) describes all of them.
+The REST API does what the dashboard does for a portal: create projects, connect GitHub, edit the docs, write notes for the Public AI Agent, publish the site, and read and answer support tickets. This guide explains the rules that every operation follows, then each resource. The [API reference](/api-reference) lists every operation with its fields and examples, and the [OpenAPI document](/openapi.json) describes all of them.
 
 | Setting | Value |
 | --- | --- |
@@ -234,7 +234,7 @@ curl -X POST https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example
 
 ### Draft a reply
 
-The AI reply drafter writes a reply from the project's docs, its notes and its support instructions. A draft sends nothing.
+The Private AI Drafter writes a reply from the project's docs, its notes and its support instructions. A draft sends nothing.
 
 1. Start the draft: `POST …/tickets/{ticket_id}/draft`.
 2. Read `GET …/tickets/{ticket_id}/draft` until `status` is `ready` or `failed`.
@@ -244,11 +244,13 @@ A `failed` draft says why in `error`, such as `NO_ANSWER_IN_DOCS` when your page
 
 ### Support instructions
 
-A support instruction is a short rule or fact that the AI reply drafter follows, such as the tone or a policy. `GET` and `POST /v1/projects/{project_id}/support_instructions` list and create them, and `PATCH` and `DELETE …/support_instructions/{support_instruction_id}` change and remove one. A change takes `expected_version`. See [Support tickets](/tickets#instructions-for-the-drafter) and the [Support instructions reference](/api-reference/support-instructions).
+A support instruction is a short rule or fact that the Private AI Drafter follows, such as the tone or a policy. `GET` and `POST /v1/projects/{project_id}/support_instructions` list and create them, and `PATCH` and `DELETE …/support_instructions/{support_instruction_id}` change and remove one. A change takes `expected_version`. See [Support tickets](/tickets#instructions-for-the-drafter) and the [Support instructions reference](/api-reference/support-instructions).
 
 ## Notes
 
-A note is a fact sheet for the AI Support Agent of the project's site: a title and Markdown text, such as prices, delivery times and return rules. A note is no page of the site and no file of the project. Its words reach visitors only in the answers of the agent. See [Notes](/ask#notes) and the [Notes reference](/api-reference/notes).
+A note is a fact sheet for the Public AI Agent of the project's site: a title and Markdown text, such as prices, delivery times and return rules. A note is no page of the site and no file of the project. Its words reach visitors only in the answers of the agent. See [Notes](/ask#notes) and the [Notes reference](/api-reference/notes).
+
+Three titles have a meaning, and a project has one note of each: `soul` (the character and the rules of every answer, at most 2,000 characters), `starters` (the starter questions of the Ask panel, one in each line) and `welcome-line` (the first line of the panel). To change one, list the notes and update the note with that title. A second note with such a title answers `422 INVALID_ARGUMENT`. The site settings have no `ask.character` field: the character is this note. See [Ask](/ask#character-rules-starter-questions-and-welcome-line).
 
 - `GET` and `POST /v1/projects/{project_id}/notes` list and create notes, and `PATCH` and `DELETE …/notes/{note_id}` change and remove one. The list answers the whole text of each note, so there is no read of one note.
 - A change needs a key that can publish the project: the `project_admin` scope. A change takes `expected_version`.
@@ -269,7 +271,7 @@ A website scan reads the public pages of a website, and an AI writes one note fo
 
 1. Start the scan: `POST /v1/projects/{project_id}/website_scan` with `urls`. One address reads that page and the pages that it links. Two or more addresses read exactly those pages.
 2. Read `GET …/website_scan` until `status` is `ready` or `failed`. Each page in `pages` has its `state` and, when the page has a note, its `note_id`.
-3. Publish the site. The AI Support Agent answers from the notes after the publish.
+3. Publish the site. The Public AI Agent answers from the notes after the publish.
 
 The `pages` of a scan, as a part of `website_scan`:
 
@@ -313,7 +315,7 @@ A write never publishes. Publish the site to show it.
 
 ### Docs from a public GitHub repository
 
-To publish the docs of a GitHub repository, connect it: see [GitHub repositories](#github-repositories). A website scan writes no docs page. With the address of a public repository, a scan copies the README as notes for the AI Support Agent: see [Notes from a public GitHub repository](#notes-from-a-public-github-repository).
+To publish the docs of a GitHub repository, connect it: see [GitHub repositories](#github-repositories). A website scan writes no docs page. With the address of a public repository, a scan copies the README as notes for the Public AI Agent: see [Notes from a public GitHub repository](#notes-from-a-public-github-repository).
 
 ## Sites
 
@@ -323,7 +325,7 @@ A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a 
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`.
 
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`, because a site serves every file of its folder. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees.
-- One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the AI Support Agent as a page of its own, at `/support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
+- One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
 - To put an edit of the docs live, publish its branch: `POST …/publication` with `branch`. The answer has `waiting_for` `github_sync`, or `github_review` with `pull_request` when GitHub protects your branch.
 - `DELETE …/publication` takes the site offline. The files stay.
 - Each publish of a new version uses credits.
@@ -376,5 +378,5 @@ These account modes are chosen when an account is created.
 | --- | --- |
 | Support tickets | Stored encrypted with the account's own key. Search of their content is off. Replies work. |
 | Docs and site files | Published from storage without a HIPAA agreement. They must contain no patient data. |
-| Ask and the AI reply drafter | Off. Visitors reach your team by email. |
+| Ask and the Private AI Drafter | Off. Visitors reach your team by email. |
 | Download links | Signed links that check access and decrypt the file. Fetch them without an API key. |

@@ -1,7 +1,7 @@
 ---
 title: "Tickets API reference"
 sidebarTitle: "Tickets"
-description: "Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the AI reply drafter for a draft, and solve tickets."
+description: "Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets."
 ---
 
 | Operation | Request |
@@ -61,7 +61,7 @@ curl -G "https://api.revdoku.com/v1/projects/prj_example/tickets" \
 | `tickets[].message_count` | integer |  |
 | `tickets[].unread_count` | integer | Received messages that nobody has read. |
 | `tickets[].internal_note` | string or null | The team's internal note on this ticket. It is never sent to the requester: do not quote it in a reply. |
-| `tickets[].sources` | array of TicketSource | What the AI reply drafter used for its drafts on this ticket, the newest last: docs pages and support instructions. Fields: `kind`, `path`, `support_instruction_id`. |
+| `tickets[].sources` | array of TicketSource | What the Private AI Drafter used for its drafts on this ticket, the newest last: docs pages and support instructions. Fields: `kind`, `path`, `support_instruction_id`. |
 | `tickets[].created_at` | string (date-time) |  |
 | `tickets[].updated_at` | string (date-time) | Last activity: the newest message or a status change. |
 | `tickets[].last_message_at` | string (date-time) or null |  |
@@ -236,7 +236,7 @@ Guide: [Draft a reply](/api#draft-a-reply)
 
 `POST /v1/projects/{project_id}/tickets/{ticket_id}/draft`
 
-The AI reply drafter starts to write a reply for the ticket's requester from the project's docs. The answer is 202 with the draft and status queued. Get the draft until status is ready or failed, then send its text, changed or not, with POST /v1/projects/{project_id}/tickets/{ticket_id}/messages. Nothing is sent, and the ticket gets no message. Do not send this request again after an unknown result: get the draft first. What the draft would fail on is refused here, before any charge. A draft that is being written returns 409 DRAFT_IN_PROGRESS with details.status. An archived project returns 403 PROJECT_ARCHIVED. A project without docs pages returns 409 DRAFT_UNAVAILABLE, and so does a requester whose message is automatic mail, or who is a member of the account without access to review the project's replies. A ticket that the project already answered returns 409 TICKET_ALREADY_ANSWERED. A ticket without a requester returns 403 EMAIL_RECIPIENT_NOT_ALLOWED. A requester's message that is Junk returns 403 EMAIL_WITHHELD. Too few credits return 402 INSUFFICIENT_CREDITS. An AI model that is turned off returns 503 AI_UNAVAILABLE without Retry-After: do not retry it. Uses credits; see https://app.revdoku.com/pricing.json.
+The Private AI Drafter starts to write a reply for the ticket's requester from the project's docs. The answer is 202 with the draft and status queued. Get the draft until status is ready or failed, then send its text, changed or not, with POST /v1/projects/{project_id}/tickets/{ticket_id}/messages. Nothing is sent, and the ticket gets no message. Do not send this request again after an unknown result: get the draft first. What the draft would fail on is refused here, before any charge. A draft that is being written returns 409 DRAFT_IN_PROGRESS with details.status. An archived project returns 403 PROJECT_ARCHIVED. A project without docs pages returns 409 DRAFT_UNAVAILABLE, and so does a requester whose message is automatic mail, or who is a member of the account without access to review the project's replies. A ticket that the project already answered returns 409 TICKET_ALREADY_ANSWERED. A ticket without a requester returns 403 EMAIL_RECIPIENT_NOT_ALLOWED. A requester's message that is Junk returns 403 EMAIL_WITHHELD. Too few credits return 402 INSUFFICIENT_CREDITS. An AI model that is turned off returns 503 AI_UNAVAILABLE without Retry-After: do not retry it. Uses credits; see https://app.revdoku.com/pricing.json.
 
 Requires project write permission.
 
@@ -258,7 +258,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_exampl
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `draft` | TicketDraft | A reply that the AI reply drafter writes for the ticket's requester. It is not sent, and it is no message of the ticket. A ticket has one draft: the newest. |
+| `draft` | TicketDraft | A reply that the Private AI Drafter writes for the ticket's requester. It is not sent, and it is no message of the ticket. A ticket has one draft: the newest. |
 | `draft.ticket_id` | string | The ticket of the draft. |
 | `draft.message_id` | string or null | The message of the requester that the draft answers: the ID of the message operations. |
 | `draft.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |

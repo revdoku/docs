@@ -2,6 +2,21 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.759 — 2026-12-18
+
+### Added
+
+- **Scan sent replies…** reads the replies that your team sent and suggests instructions and notes for your AI agents. You add the ones that you want. See [Scan sent replies](/tickets#scan-sent-replies).
+- Save a reply for your AI agents: the menu of a reply has **Save to Private AI Instructions** and **Save to Public AI Instructions**.
+- Set the character and the rules of the AI answers on your portal with the note `soul`, the starter questions with the note `starters`, and the first line of the panel with the note `welcome-line`. See [Ask](/ask#character-rules-starter-questions-and-welcome-line).
+- **Generate questions** writes starter questions from your docs and your notes.
+
+### Improved
+
+- **Support** has one page for each AI agent: **Public AI Instructions** (named Notes before) holds what the Public AI Agent tells visitors, and **Private AI Instructions** (named Instructions before) holds what the Private AI Drafter follows in its drafts.
+- A rule in the note `soul` can keep a topic for a person: the Public AI Agent then sends the visitor to your team.
+- Developers: the character of the AI answers is a note now, not a site setting. Reconnect or restart your MCP client to load the changed tools. See [Notes](/api#notes).
+
 ## 1.0.758 — 2026-12-17
 
 ### Added

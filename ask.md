@@ -1,10 +1,10 @@
 ---
-title: Ask and the AI Support Agent
+title: Ask and the Public AI Agent
 sidebarTitle: Ask
-description: Visitors search your portal and ask questions. The AI Support Agent answers from your docs and your notes, and sends the rest to your team.
+description: Visitors search your portal and ask questions. The Public AI Agent answers from your docs and your notes, and sends the rest to your team.
 ---
 
-Every page of your portal has **Search or ask**. A visitor types a question, sees the matching pages, and presses Enter to ask. The AI Support Agent answers from your docs and your notes, and links the pages that it used.
+Every page of your portal has **Search or ask**. A visitor types a question, sees the matching pages, and presses Enter to ask. The Public AI Agent answers from your docs and your notes, and links the pages that it used.
 
 ## What a visitor sees
 
@@ -17,69 +17,73 @@ Each code block of a page also has **Ask about this code**. The **Support** butt
 
 ## What the AI reads
 
-The AI Support Agent reads the published pages of your docs and your [notes](#notes). It never reads support tickets, the internal note of a ticket or the instructions of the AI reply drafter. When your pages and your notes do not answer a question, it says so and offers **Contact us**.
+The Public AI Agent reads the published pages of your docs and your [notes](#notes). It never reads support tickets, the internal note of a ticket or the instructions of the Private AI Drafter. When your pages and your notes do not answer a question, it says so and offers **Contact us**.
 
 To improve the answers, add the missing facts to your [docs](/docs-sites) or to your notes. **Analytics** → **Ask** shows every question, and which ones got no answer.
 
 ## Notes
 
-A note is a fact sheet for the AI Support Agent: a title and a text, such as your prices, delivery times and return rules. Use notes for facts that are not in your docs. A note is not a page of your portal: no address shows it, and the search, `llms.txt` and the MCP server of your portal do not have it. Visitors get its facts only in the answers of the agent, so write only public facts in a note.
+A note is a fact sheet for the Public AI Agent: a title and a text, such as your prices, delivery times and return rules. Use notes for facts that are not in your docs. A note is not a page of your portal: no address shows it, and the search, `llms.txt` and the MCP server of your portal do not have it. Visitors get its facts only in the answers of the agent, so write only public facts in a note.
 
-1. Open **Support** → **Notes**.
+1. Open **Support** → **Public AI Instructions**.
 2. To write a note, select **New note**, enter a title and the text, and select **Save**.
-3. To get notes from your website, enter the website on the empty **Notes** page and select **Scan website**. With notes, select **Scan website…**. To read only some pages, enter the addresses of those pages in the field. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
-4. Open **Overview** and select **Republish**. The agent answers from the notes of the last publish. Until then, **Notes** shows "The notes changed. Republish to use them on the live site.".
+3. To get notes from your website, enter the website on the page while it has no notes with facts, and select **Scan website**. With notes, select **Scan website…**. To read only some pages, enter the addresses of those pages in the field. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
+4. Open **Overview** and select **Republish**. The agent answers from the notes of the last publish. Until then, the page shows "The notes changed. Republish to use them on the live site.".
 
 To change a note, open it. To remove it, open it and select **Delete…**.
 
 | Fact | Detail |
 | --- | --- |
 | Who changes notes | People who can publish the project. Other members read them. |
-| Scan again | After a scan, **Notes** shows your website with **Scan again**. It looks for new pages, and it reads the pages of your notes again, up to 8 notes in one scan. A page never gets a second note. |
+| Scan again | After a scan, the page shows your website with **Scan again**. It looks for new pages, and it reads the pages of your notes again, up to 8 notes in one scan. A page never gets a second note. |
 | Suggested update | When a page states another fact than its note, the note gets the tag **Update suggested**. Open the note to see the lines that change. Select a line, or **Edit**, to change the suggested text. Then select **Accept update**, or **Keep current text**. A scan never changes a note by itself. |
 | Update from website | A note from a website page has **Update from website**. It reads that one page again and gives the note a suggested update when a fact changed. |
 | Which websites | You can scan any public website. Scan only pages whose facts every visitor may get. |
 | Limits | A project has at most 200 notes. |
 | Credits | A new note of a scan and a suggested update use credits. See [Pricing](https://app.revdoku.com/pricing). |
 
-The [AI reply drafter](/tickets#the-ai-reply-drafter) reads the notes too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
+The [Private AI Drafter](/tickets#the-private-ai-drafter) reads the notes with facts too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
+
+To make a note from a reply that your team wrote, use **Save to Public AI Instructions** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction). **Scan sent replies…** suggests notes from many replies at once: see [Scan sent replies](/tickets#scan-sent-replies).
 
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
 ## The support page
 
-Every portal with Ask has a support page at `/support/`, such as `https://acme.revdoku.net/support/`. It shows the AI Support Agent as a page of its own, without your docs around it. Use its address for a link in an email or on your website. **Settings** → **Widget** shows the address.
+Every portal with Ask has a support page at `/support/`, such as `https://acme.revdoku.net/support/`. It shows the Public AI Agent as a page of its own, without your docs around it. Use its address for a link in an email or on your website. **Settings** → **Widget** shows the address.
 
 A project without docs pages publishes only the support page, and the address of the portal opens it. The agent then answers from your notes. A docs page with the address `/support/` replaces the support page.
 
 ## Settings
 
-Open **Settings** → **Search & Ask**. It has three tabs.
+Open **Settings** → **Search & Ask**. It has two tabs.
 
 | Tab | Setting | Choices |
 | --- | --- | --- |
-| Workflow | AI Support Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
+| Workflow | Public AI Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
 | Workflow | Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
-| Workflow | Character of AI answers | The tone and the persona of the answers, in your words, such as "You are Sam. Warm and brief.". |
+| Workflow | Character, rules and notes › | Opens **Support** → **Public AI Instructions**, where you set the character and the rules of the answers. See below. |
 | Workflow | Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
 | Ask panel layout | Open Ask from | A bar at the bottom of the page, or a button at the right or the left. |
 | Ask panel layout | Title | The title of the Ask panel: Support, Questions or Ask. |
-| Starter questions | — | The questions that the panel shows first. See below. |
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 
-## Starter questions
+## Character, rules, starter questions and welcome line
 
-The Ask panel shows up to three questions to start with. Revdoku writes them from your docs and your notes. To choose them yourself, add `revdoku.json` to the docs folder:
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Three notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `soul` is the one place for rules: the agent follows it in every answer. Write each as a note in **Support** → **Public AI Agent**, with exactly this title. A project has one note of each.
 
-```json
-{
-  "ask": {
-    "welcome": "Hi! Ask anything about Acme.",
-    "questions": ["How do I get an API key?", "How do I invite my team?", "Where are my invoices?"]
-  }
-}
-```
+| Title of the note | What it sets | Detail |
+| --- | --- | --- |
+| `soul` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
+| `starters` | The questions that the Ask panel shows first | One question in each line, at most 8. The panel shows the first three. Without the note, Revdoku writes the questions from your docs and your notes. |
+| `welcome-line` | The first line of the Ask panel | The first line of the note, at most 200 characters. Without the note, the panel shows its own first line. |
+
+The note `starters` has **Generate questions**. It writes new questions from your docs and your notes into the text of the note. Read them, change them, and select **Save**.
+
+A rule in `soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Ask**, and do not rely on it for a legal or a safety promise.
+
+As every note, these three notes are on your portal after the next publish.
 
 ## Credits
 
