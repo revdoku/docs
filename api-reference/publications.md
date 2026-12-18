@@ -63,7 +63,6 @@ Publishes the project's files as its site, or republishes them. The build runs i
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Without handoff, a link_url means link. |
 | `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link to a website other than GitHub (github.com, github.io) needs a paid plan: 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
 | `confirm_source_code` | boolean | no | True publishes a repository folder that looks like source code. A first publish of such a folder (no live site yet) answers 409 PUBLICATION_SOURCE_CODE without it. Send it only after a person agrees that every file of the folder is public. Default false. |
-| `branch` | string | no | A revdoku/ branch of the docs edits (POST /v1/projects/{project_id}/files). Its edits go to the live branch with one commit, or through a pull request when the repository requires one. Takes no other field. Never retried by a client. |
 
 **Example**
 
@@ -83,8 +82,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
 | `publication.preview` | boolean | True for a 24-hour preview. |
 | `publication.branch` | string or null | The branch of the connected GitHub repository that a branch preview shows. Null for the site and for a preview of the project's files. |
 | `publication.status` | string: `queued`, `processing`, `ready`, `failed` | The state of work that runs in the background. queued: it has not started. processing: it runs. ready: it is done. failed: it stopped; error says why. Read the resource again until ready or failed. |
-| `publication.waiting_for` | string: `github_sync`, `github_review` or null | Why a queued publish waits. github_sync: the site publishes when the copy of the GitHub repository finishes (a first publish asked before the first copy, or a publish of a branch that was committed to the live branch). github_review: a publish of a branch waits for the review of its pull request (pull_request). |
-| `publication.pull_request` | object or null | The pull request of a publish of a branch that waits for its review. Null in every other answer. Fields: `number`, `url`. |
+| `publication.waiting_for` | string: `github_sync` or null | Why a queued publish waits. github_sync: the site publishes when the copy of the GitHub repository finishes (a first publish asked before the first copy). |
 | `publication.live` | boolean | True while the site serves visitors. |
 | `publication.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
 | `publication.error` | WorkError or null | Why the last build failed, why a publish that waited for the copy did not start, or why the last push to the GitHub repository was not published. Null unless status is failed. A site that was live keeps its earlier version (live stays true). |

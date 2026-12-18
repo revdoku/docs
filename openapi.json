@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "13.0.0",
+    "version": "14.0.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -51,7 +51,7 @@
     },
     {
       "name": "GitHub",
-      "description": "Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku also writes to the repository: a docs write (POST /v1/projects/{project_id}/files) is a commit on a `revdoku/` branch, and a publish of that branch puts it on the live branch, or opens a pull request when the branch is protected."
+      "description": "Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku only reads the repository: change the docs there. A docs write (POST /v1/projects/{project_id}/files) of a project with a connected repository answers 422 SYNCED_COPY_READ_ONLY."
     }
   ],
   "paths": {
@@ -2828,7 +2828,7 @@
           "Files"
         ],
         "summary": "Write docs files",
-        "description": "Writes, changes and deletes files of _docs/ in one commit on a revdoku/ branch of the connected GitHub repository. Without branch, a new branch starts from the live branch, and the answer names it. Then preview the branch (POST …/publication/preview with branch) and publish it (POST …/publication with branch). Needs write access to the project and a GitHub App installation with write access (github.can_edit). Docs hold no patient data: Revdoku sends the edit to GitHub, and Git history keeps it. Never retried by a client.",
+        "description": "Writes, changes and deletes files of _docs/ of a project without a connected GitHub repository, in one call: all of them are saved, or none. The next publish shows them. Needs write access and the permission to publish the project. With a connected repository Revdoku only reads it, and every write answers 422 SYNCED_COPY_READ_ONLY: error.details names the repository, the branch, the connected folder and the repo_path of each file, so the client changes the files there. Docs hold no patient data: they are public. Never retried by a client.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -2863,8 +2863,7 @@
                     "data": {
                       "type": "object",
                       "required": [
-                        "files",
-                        "branch"
+                        "files"
                       ],
                       "properties": {
                         "files": {
@@ -2872,12 +2871,6 @@
                           "items": {
                             "$ref": "#/components/schemas/DocsWriteResult"
                           }
-                        },
-                        "branch": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
                         }
                       }
                     }
@@ -2891,8 +2884,7 @@
                         "path": "_docs/guides/setup.mdx",
                         "sha": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
                       }
-                    ],
-                    "branch": "revdoku/guides-setup-4f2a"
+                    ]
                   }
                 }
               }
@@ -4322,7 +4314,7 @@
                       "last_synced_commit_sha": "4f1c2e9a7b3d5f6081a2c3d4e5f60718293a4b5c",
                       "last_synced_commit_message": "Add the quickstart page",
                       "auto_publish": true,
-                      "can_edit": true,
+                      "can_edit": false,
                       "skipped_files": [],
                       "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_3Fh8Qm2Lx9Tw&id=prj_5Gh3Lm9Qx2Tz&site=github&view=site",
                       "created_at": "2026-11-09T10:14:20.000000Z",
@@ -4344,7 +4336,7 @@
           "GitHub"
         ],
         "summary": "Connect a GitHub repository",
-        "description": "Makes the project's docs a copy of one branch of a repository, or of one folder of it. Scan it first (scanGithubRepository) and pass a docs folder as repo_path: a site serves every file of the folder. A repo_path that the branch does not have answers 422 GITHUB_SYNC_PATH_NOT_FOUND, and nothing is saved. The first sync copies the files, and each later push to the branch updates them. Revdoku writes to the repository through POST /v1/projects/{project_id}/files (a commit on a revdoku/ branch) and a publish of that branch. The copy is in the project folder _docs/. A project that has files there needs project_files: replace (the repository's files replace them); its tickets stay. GitHub is the source: change the files there, or with a docs write. Needs an account owner or administrator key with admin access to all projects. A connected GitHub account must read the repository: 403 GITHUB_APP_NOT_INSTALLED gives the links for the person in error.details. In a client account, a key of the agency owner with client-account access also connects a repository of a GitHub account of its agency: the client account then has that whole repository (every branch and folder), and no other repository of that GitHub account. Never retry it automatically after an unknown result: read the resource first.",
+        "description": "Makes the project's docs a copy of one branch of a repository, or of one folder of it. Scan it first (scanGithubRepository) and pass a docs folder as repo_path: a site serves every file of the folder. A repo_path that the branch does not have answers 422 GITHUB_SYNC_PATH_NOT_FOUND, and nothing is saved. The first sync copies the files, and each later push to the branch updates them. The copy is in the project folder _docs/. Revdoku only reads the repository: change the files there. While _docs/ of a project without a connected repository has a file, the connect answers 409 GITHUB_SYNC_PROJECT_NOT_EMPTY: add the files to the repository (error.details.paths names them), delete them from _docs/, then connect; the sync copies them back. A connect to another repository while one is connected replaces the earlier copy. Needs an account owner or administrator key with admin access to all projects. A connected GitHub account must read the repository: 403 GITHUB_APP_NOT_INSTALLED gives the links for the person in error.details. In a client account, a key of the agency owner with client-account access also connects a repository of a GitHub account of its agency: the client account then has that whole repository (every branch and folder), and no other repository of that GitHub account. Never retry it automatically after an unknown result: read the resource first.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -4845,8 +4837,6 @@
           "GITHUB_AUTO_PUBLISH_PARTIAL_SYNC",
           "GITHUB_AUTO_PUBLISH_TIMEOUT",
           "GITHUB_INSTALLATION_NOT_FOUND",
-          "GITHUB_MERGE_CONFLICT",
-          "GITHUB_REPOSITORY_TOO_LARGE",
           "GITHUB_SYNC_BRANCH_UNAVAILABLE",
           "GITHUB_SYNC_DISABLED",
           "GITHUB_SYNC_FAILED",
@@ -4861,7 +4851,6 @@
           "GITHUB_SYNC_REPO_UNAVAILABLE",
           "GITHUB_SYNC_UNAVAILABLE",
           "GITHUB_UNAVAILABLE",
-          "GITHUB_WRITE_NOT_ALLOWED",
           "INSUFFICIENT_CREDITS",
           "INTERNAL_ERROR",
           "INVALID_ARGUMENT",
@@ -7037,7 +7026,6 @@
           "preview",
           "status",
           "waiting_for",
-          "pull_request",
           "live",
           "support",
           "error",
@@ -7091,29 +7079,9 @@
             ],
             "enum": [
               "github_sync",
-              "github_review",
               null
             ],
-            "description": "Why a queued publish waits. github_sync: the site publishes when the copy of the GitHub repository finishes (a first publish asked before the first copy, or a publish of a branch that was committed to the live branch). github_review: a publish of a branch waits for the review of its pull request (pull_request)."
-          },
-          "pull_request": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "required": [
-              "number",
-              "url"
-            ],
-            "properties": {
-              "number": {
-                "type": "integer"
-              },
-              "url": {
-                "type": "string"
-              }
-            },
-            "description": "The pull request of a publish of a branch that waits for its review. Null in every other answer."
+            "description": "Why a queued publish waits. github_sync: the site publishes when the copy of the GitHub repository finishes (a first publish asked before the first copy)."
           },
           "live": {
             "type": "boolean",
@@ -7265,10 +7233,6 @@
           },
           "account_id": {
             "type": "string"
-          },
-          "branch": {
-            "type": "string",
-            "description": "A revdoku/ branch of the docs edits (POST /v1/projects/{project_id}/files). Its edits go to the live branch with one commit, or through a pull request when the repository requires one. Takes no other field. Never retried by a client."
           }
         }
       },
@@ -7390,7 +7354,7 @@
           },
           "can_edit": {
             "type": "boolean",
-            "description": "Revdoku may write the docs to the repository: the GitHub App installation has Contents write. Without it, a docs write answers 403 GITHUB_WRITE_NOT_ALLOWED."
+            "description": "Always false: Revdoku only reads the repository. A docs write answers 422 SYNCED_COPY_READ_ONLY; change the files in the repository."
           },
           "skipped_files": {
             "type": "array",
@@ -7716,13 +7680,6 @@
             "type": "integer",
             "minimum": 1,
             "description": "The connected GitHub account that reads the repository. Default: the connected account of repo_owner."
-          },
-          "project_files": {
-            "type": "string",
-            "enum": [
-              "replace"
-            ],
-            "description": "For a project that has files. replace: the repository's files replace them, and they stay in the project's versions. Without it, such a connect answers 409 GITHUB_SYNC_PROJECT_NOT_EMPTY. Send it after a person agrees."
           },
           "account_id": {
             "type": "string",
@@ -10816,15 +10773,6 @@
       "DocsWriteRequest": {
         "type": "object",
         "properties": {
-          "branch": {
-            "type": "string",
-            "description": "A revdoku/ branch that an earlier write answered. Omit it to start a new branch from the live branch."
-          },
-          "message": {
-            "type": "string",
-            "maxLength": 200,
-            "description": "The commit message. Omit it for \"Update <file>\"."
-          },
           "files": {
             "type": "array",
             "maxItems": 50,
@@ -10837,7 +10785,7 @@
               "properties": {
                 "path": {
                   "type": "string",
-                  "description": "A path in _docs/, inside the folder that the link copies."
+                  "description": "A path in _docs/."
                 },
                 "content": {
                   "type": "string",

@@ -61,7 +61,7 @@ curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/github" -H "Aut
 
 - These calls need a key of an account owner or administrator.
 - The first copy runs in the background. Read the link every few seconds, with a deadline, until `status` is `ready` or `failed`. A read that answers `null` means that the link is not visible yet.
-- A project that already has files answers `409 GITHUB_SYNC_PROJECT_NOT_EMPTY`: the repository's files would replace them. Ask a person, then connect again with `project_files` set to `replace`.
+- A project with files in Docs answers `409 GITHUB_SYNC_PROJECT_NOT_EMPTY`, also for an empty repository. Add the files to the repository and delete them from Docs first: the sync copies the repository's files to Docs.
 - Never repeat a connect after a timeout. Read the link first.
 
 ## 5. Publish the site

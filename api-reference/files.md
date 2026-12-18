@@ -148,7 +148,7 @@ Guide: [Files](/api#files)
 
 `POST /v1/projects/{project_id}/files`
 
-Writes, changes and deletes files of _docs/ in one commit on a revdoku/ branch of the connected GitHub repository. Without branch, a new branch starts from the live branch, and the answer names it. Then preview the branch (POST …/publication/preview with branch) and publish it (POST …/publication with branch). Needs write access to the project and a GitHub App installation with write access (github.can_edit). Docs hold no patient data: Revdoku sends the edit to GitHub, and Git history keeps it. Never retried by a client.
+Writes, changes and deletes files of _docs/ of a project without a connected GitHub repository, in one call: all of them are saved, or none. The next publish shows them. Needs write access and the permission to publish the project. With a connected repository Revdoku only reads it, and every write answers 422 SYNCED_COPY_READ_ONLY: error.details names the repository, the branch, the connected folder and the repo_path of each file, so the client changes the files there. Docs hold no patient data: they are public. Never retried by a client.
 
 **Parameters**
 
@@ -160,10 +160,8 @@ Writes, changes and deletes files of _docs/ in one commit on a revdoku/ branch o
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `branch` | string | no | A revdoku/ branch that an earlier write answered. Omit it to start a new branch from the live branch. |
-| `message` | string | no | The commit message. Omit it for "Update <file>". |
 | `files` | array of object | no | The files to write: each with content or content_base64. |
-| `files[].path` | string | yes | A path in _docs/, inside the folder that the link copies. |
+| `files[].path` | string | yes | A path in _docs/. |
 | `files[].content` | string | no | The text of the file (UTF-8). |
 | `files[].content_base64` | string | no | The bytes of the file, at most 256 KB (an image). |
 | `files[].expected_sha` | string | no | Optional: the Git blob SHA that the client read. A stale value answers 409 FILE_VERSION_CONFLICT. |
@@ -187,7 +185,6 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
 | `files` | array of DocsWriteResult |  |
 | `files[].path` | string |  |
 | `files[].sha` | string | The Git blob SHA of the new version. |
-| `branch` | string or null |  |
 
 <Accordion title="Example response">
 
@@ -200,8 +197,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
         "path": "_docs/guides/setup.mdx",
         "sha": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
       }
-    ],
-    "branch": "revdoku/guides-setup-4f2a"
+    ]
   }
 }
 ```
