@@ -306,7 +306,7 @@ An event has IDs only: read the ticket and the message with the ticket operation
 
 A project's files are its docs, in the folder `_docs/`:
 
-- With a connected GitHub repository, `_docs/` is a copy of the repository, or of its connected folder. `POST /v1/projects/{project_id}/files` commits a change to a `revdoku/` branch on GitHub. Publish that branch (`POST …/publication` with `branch`) to put it on the live site.
+- With a connected GitHub repository, `_docs/` is a copy of the repository, or of its connected folder. Revdoku only reads the repository: change the files there, and each push updates the copy. `POST /v1/projects/{project_id}/files` answers `422 SYNCED_COPY_READ_ONLY`, and `error.details` names the repository, the branch and the `repo_path` of each file.
 - Without a repository, Revdoku keeps the docs in `_docs/`. `POST /v1/projects/{project_id}/files` saves them at once.
 
 The [Files reference](/api-reference/files) lists the operations. To read a file, find it with `GET …/files/by_path?path=...`, request a download link with `GET …/files/{file_id}/download`, and fetch `data.download.url` without your API key within 15 minutes. `GET …/files/{file_id}/versions` lists the versions of a file.
@@ -326,7 +326,6 @@ A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a 
 
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`, because a site serves every file of its folder. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees.
 - One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
-- To put an edit of the docs live, publish its branch: `POST …/publication` with `branch`. The answer has `waiting_for` `github_sync`, or `github_review` with `pull_request` when GitHub protects your branch.
 - `DELETE …/publication` takes the site offline. The files stay.
 - Each publish of a new version uses credits.
 
@@ -366,7 +365,7 @@ In a client account, a key of the agency owner with access to client accounts al
 | Error | What to do |
 | --- | --- |
 | `403 GITHUB_APP_NOT_INSTALLED` | The GitHub account is not connected to this Revdoku account. Give the person who owns the key `details.authorization_url` when the App is already installed on the GitHub account: they then select **Connect** on the project's GitHub page. Else give them `details.install_url`. |
-| `409 GITHUB_SYNC_PROJECT_NOT_EMPTY` | The project has files. After a person agrees, connect again with `project_files: "replace"`. |
+| `409 GITHUB_SYNC_PROJECT_NOT_EMPTY` | The project has files in Docs (`error.details.paths`). Add them to the repository, inside the folder that you connect, and delete them from Docs (`POST …/files` with `deletes`). Then connect again: the sync copies the repository's files to Docs. |
 | `422 GITHUB_SYNC_REPO_UNAVAILABLE` | The App cannot read the repository. Its owner gives access on GitHub, at `details.settings_url`. |
 | `422 GITHUB_SYNC_PATH_NOT_FOUND` | The branch has no folder `repo_path`. |
 
