@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.765 — 2026-12-19
+
+### Added
+
+- Download a CSV of every Analytics table, also of every chat question in **Ask** and of the **Search** activity. See [Analytics](/analytics).
+- Your AI app and the API read every Analytics page of a project, also **Feedback** and **Errors**. See [Analytics](/analytics).
+- Name a new site from the API or your AI app when you publish it the first time. See [API](/api).
+
+### Improved
+
+- **Search** in Analytics marks the searches that found nothing with a **No results** button in each list.
+- A new account starts without a project: the setup names your first project.
+- The **Site Index** of your portal (`/all`) also lists its support page.
+- "Was this page helpful?" starts fresh each time a page opens.
+- The Ask widget on your website shows "Loading…" while it opens, and a short message when it cannot connect.
+
 ## 1.0.764 — 2026-12-19
 
 ### Improved
