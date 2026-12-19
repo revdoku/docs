@@ -24,12 +24,12 @@ Every day and every date in Analytics is in the time zone of your account. You s
 | Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
 | Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. **Widget opens** counts each time a visitor opens your Ask widget on another website, by page. |
-| Search | What AI agents and people search, and the searches that found nothing. |
+| Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. |
 | Ask | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
 | Errors | The addresses that people and bots asked for and that do not exist. |
 
-The buttons above a page turn each audience on or off. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
+The buttons above a page turn each audience on or off. **CSV** downloads a table, also every chat question of **Ask** and every event of the **Search** activity. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Find what your docs miss
 
@@ -47,4 +47,4 @@ You get an email for each new support request. You can also get a daily recap of
 
 ## From code
 
-`GET /v1/projects/{project_id}/analytics` returns the same numbers. With `section=gaps` it lists what the docs miss, with the source file of each page, so that an AI coding agent can fix it. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
+`GET /v1/projects/{project_id}/analytics` returns the same numbers, one `section` for each page. With `section=gaps` it lists what the docs miss, with the source file of each page, so that an AI coding agent can fix it. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
