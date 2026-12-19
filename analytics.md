@@ -9,7 +9,7 @@ Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claud
 
 The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer.
 
-**Support Tickets** lists the tickets that are open now first, whatever period you select. The pending and solved tickets of the selected period follow.
+**Support Tickets** lists the tickets that are open now first, whatever period you select. The pending tickets of the selected period follow. Solved tickets are not listed.
 
 ## How a change is counted
 
@@ -21,6 +21,7 @@ Every day and every date in Analytics is in the time zone of your account. You s
 
 | Page | What it shows |
 | --- | --- |
+| Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
 | Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. **Widget opens** counts each time a visitor opens your Ask widget on another website, by page. |
 | Search | What AI agents and people search, and the searches that found nothing. |

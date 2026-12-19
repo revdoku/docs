@@ -2,6 +2,23 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.763 — 2026-12-19
+
+### Added
+
+- **Analytics** opens on a new **Overview** page: the traffic and the Support Tickets, Chats and Searches lists of your project, for the period that you choose. See [Analytics pages](/analytics#analytics-pages).
+- Enter a support request yourself, such as one that came by phone: **New ticket** in **Support** → **Inbox**. See [Support tickets](/tickets).
+- For agencies: the **Projects** page shows your account and your client accounts together when you choose **Your account and clients** above the traffic.
+
+### Improved
+
+- The support page of your portal is now at `/contact-support/`. Your live portals move to the new address by themselves. See [The support page](/ask#the-support-page).
+- Docs pages open images in a popup, and **Copy page** offers every option, until you change them in **Settings** → **Appearance**.
+- The **Support Tickets** list of the Overview no longer shows solved tickets.
+- In the account switcher, a click on an account opens its projects. The arrow beside it shows them in the menu.
+- **Support** opens Inbox and lists your folders first, then the two AI instruction pages. Their editor is simpler and colors Markdown, and **Public AI Instructions** has links that set up the character, the starter questions and the welcome line.
+- A time shows as "17d ago". Point at it to see the date.
+
 ## 1.0.762 — 2026-12-19
 
 ### Added
