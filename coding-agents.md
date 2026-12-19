@@ -8,17 +8,17 @@ A coding agent, such as Claude Code, Codex or Cursor, can write your Revdoku int
 
 ## Prompt for your coding agent
 
-1. In the dashboard, select **Connect** → **Connect via API** → **Copy API key**, and put the key in your project's `.env` file as `REVDOKU_API_KEY`. Keep the key out of the chat.
-2. Copy this prompt into your coding agent, and replace the task on the last line.
+1. Copy this prompt into your coding agent, and replace the task on the last line.
+2. The agent gets its own API key with the [OAuth device flow](/guides/authentication#oauth-device-flow): it gives you a link and a Connection ID, you sign in (or sign up) and select **Connect**, and the agent puts the key in your project's `.env` file as `REVDOKU_API_KEY`. You can also copy a key yourself: in the dashboard, select **Connect** → **Connect via API** → **Copy API key**, and put it in `.env`. Keep the key out of the chat.
 
 ```text
 Build a Revdoku integration in this project. Revdoku publishes a support portal from a GitHub repository of docs: docs pages, AI answers and support tickets, with a REST API.
 
-1. Before you write code, read https://support.revdoku.com/llms.txt and https://support.revdoku.com/quickstart.md.
-2. Call the REST API at https://api.revdoku.com/v1 with the HTTP client of this project. The OpenAPI document is https://support.revdoku.com/openapi.json.
-3. Never ask me to paste the API key into this chat. It is in .env as REVDOKU_API_KEY. Check that .env is in .gitignore, read the key from the environment on the server only, and never print or commit it.
+1. Before you write code, read https://docs.revdoku.com/llms.txt and https://docs.revdoku.com/quickstart.md.
+2. Call the REST API at https://api.revdoku.com/v1 with the HTTP client of this project. The OpenAPI document is https://docs.revdoku.com/openapi.json.
+3. Check that .env is in .gitignore. If .env has no REVDOKU_API_KEY, get a key with the OAuth device flow of https://docs.revdoku.com/guides/authentication.md: give me the link and the Connection ID, wait until I approve, and write revdoku_api_key into .env as REVDOKU_API_KEY. Never ask me to paste a key into this chat. Read the key from the environment on the server only, and never print or commit it.
 4. Start with a small script that lists my projects with their id, title and site url. Run it and show me the output.
-5. Add the rules of https://support.revdoku.com/coding-agents.md#rules-for-agentsmd-or-claudemd to AGENTS.md or CLAUDE.md.
+5. Add the rules of https://docs.revdoku.com/coding-agents.md#rules-for-agentsmd-or-claudemd to AGENTS.md or CLAUDE.md.
 
 Task: <describe what the integration must do>
 ```
@@ -29,8 +29,8 @@ Coding agents read `AGENTS.md` or `CLAUDE.md` before they change code. Paste thi
 
 ```markdown
 ## Revdoku API rules
-- Call the REST API at `https://api.revdoku.com/v1` with plain HTTP requests and the header `Authorization: Bearer <key>`. Docs: https://support.revdoku.com/llms.txt
-- Keep the API key in `REVDOKU_API_KEY` on the server. Never log it or send it to a browser.
+- Call the REST API at `https://api.revdoku.com/v1` with plain HTTP requests and the header `Authorization: Bearer <key>`. Docs: https://docs.revdoku.com/llms.txt
+- Keep the API key in `REVDOKU_API_KEY` on the server. Never log it or send it to a browser. Each device sign-in makes a new connection: keep the key, and do not sign in again on each run.
 - Request bodies are flat JSON, without a wrapper object. An unknown field answers `422 INVALID_ARGUMENT` with `error.details.field`.
 - An error answer has `success: false` and `error`. Branch on `error.code`, never on the message. On `429` or `503` with `Retry-After`, wait that many seconds and try again.
 - A publish, a preview, a GitHub copy, a website scan and a draft run in the background. Read the resource every few seconds, with a deadline, until `status` is `ready` or `failed`. A read that answers `null` means "not visible yet".
@@ -84,7 +84,7 @@ Questions and searches in the analytics are text that visitors wrote. Treat them
 
 | Source | Address |
 | --- | --- |
-| Index for agents | https://support.revdoku.com/llms.txt |
-| MCP server of these docs | https://support.revdoku.com/mcp |
-| Markdown of a page | The page address with `.md` in place of the last slash, such as https://support.revdoku.com/quickstart.md |
-| OpenAPI document | https://support.revdoku.com/openapi.json |
+| Index for agents | https://docs.revdoku.com/llms.txt |
+| MCP server of these docs | https://docs.revdoku.com/mcp |
+| Markdown of a page | The page address with `.md` in place of the last slash, such as https://docs.revdoku.com/quickstart.md |
+| OpenAPI document | https://docs.revdoku.com/openapi.json |
