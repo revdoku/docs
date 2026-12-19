@@ -58,7 +58,7 @@ Your docs are at the root of the portal.
 | `/guides/setup/` | The page of the file `guides/setup.md`. |
 | `/guides/setup.md` | The Markdown of that page, for AI agents. |
 | `/llms.txt` and `/mcp` | Your docs for AI agents. See [Docs for AI agents](/ai-agents). |
-| `/support/` | The support page: the Public AI Agent as a page of its own. See [The support page](/ask#the-support-page). |
+| `/contact-support/` | The support page: the Public AI Agent as a page of its own. See [The support page](/ask#the-support-page). |
 
 Every page has **Search or ask** and, when your portal has a way to reach your team, a **Support** button in the header.
 

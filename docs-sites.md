@@ -109,7 +109,7 @@ Your docs are at the root of the portal.
 | `guides/setup.md` | `/guides/setup/` |
 | The Markdown of a page | The address of the page with `.md`, such as `/guides/setup.md` |
 
-Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and the other published files keep their addresses. A portal with Ask also has a support page at `/support/`: see [The support page](/ask#the-support-page).
+Without an index page, `/` opens the first page of the navigation. Images, the OpenAPI document and the other published files keep their addresses. A portal with Ask also has a support page at `/contact-support/`: see [The support page](/ask#the-support-page).
 
 ### Links in a page
 

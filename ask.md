@@ -50,11 +50,11 @@ An AI app or your code reads and writes notes too: see [Notes](/api#notes) in th
 
 ## The support page
 
-Every portal with Ask has a support page at `/support/`, such as `https://acme.revdoku.net/support/`. It shows the Public AI Agent as a page of its own, without your docs around it. Use its address for a link in an email or on your website. **Settings** → **Widget** shows the address.
+Every portal with Ask has a support page at `/contact-support/`, such as `https://acme.revdoku.net/contact-support/`. It shows the Public AI Agent as a page of its own, without your docs around it. Use its address for a link in an email or on your website. **Settings** → **Widget** shows the address.
 
-A project without docs pages publishes only the support page, and the address of the portal opens it. The agent then answers from your notes. A docs page with the address `/support/` replaces the support page.
+A project without docs pages publishes only the support page, and the address of the portal opens it. The agent then answers from your notes. A docs page with the address `/contact-support/` replaces the support page.
 
-To publish a portal without the support page, open **Settings** → **Contact form**, clear **Create dedicated support page with contact form at /support**, and republish. The Ask panel of your docs pages and the widget on your website stay. A project without docs pages always keeps its support page, because it is the home page of the portal.
+To publish a portal without the support page, open **Settings** → **Contact form**, clear **Create dedicated support page with contact form at /contact-support**, and republish. The Ask panel of your docs pages and the widget on your website stay. A project without docs pages always keeps its support page, because it is the home page of the portal.
 
 ## Settings
 
