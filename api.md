@@ -330,7 +330,7 @@ A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a 
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`.
 
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`, because a site serves every file of its folder. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees.
-- One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
+- One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/contact-support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
 - `DELETE …/publication` takes the site offline. The files stay.
 - Each publish of a new version uses credits.
 
