@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.764 — 2026-12-19
+
+### Improved
+
+- The dashboard opens your lists of projects and sites faster, especially for agencies with client accounts.
+
 ## 1.0.763 — 2026-12-19
 
 ### Added
