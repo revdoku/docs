@@ -63,6 +63,7 @@ Publishes the project's files as its site, or republishes them. The build runs i
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Without handoff, a link_url means link. |
 | `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link to a website other than GitHub (github.com, github.io) needs a paid plan: 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |
 | `confirm_source_code` | boolean | no | True publishes a repository folder that looks like source code. A first publish of such a folder (no live site yet) answers 409 PUBLICATION_SOURCE_CODE without it. Send it only after a person agrees that every file of the folder is public. Default false. |
+| `site_address` | string | no | The name of a new site: acme-docs gives acme-docs.revdoku.net, and the support email of the project follows it (support@acme-docs.revdoku.net). 3 to 63 lowercase letters, digits and single hyphens. A taken or reserved name answers 422 INVALID_ARGUMENT with details.field site_address. Without it, the site takes the name of the project's email address. A site that has an address keeps it: send its own address or nothing. Only the dashboard changes the address of a site. |
 
 **Example**
 

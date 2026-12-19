@@ -8,7 +8,7 @@ This quickstart takes you from an API key to a published portal and a reply to y
 
 ## 1. Get an API key
 
-1. Sign up at [app.revdoku.com](https://app.revdoku.com/users/sign_up). The setup after signup creates your first project.
+1. Sign up at [app.revdoku.com](https://app.revdoku.com/users/sign_up). The setup wizard after signup creates your first project.
 2. In the dashboard, select **Connect** → **Connect via API**, then **Copy API key**. The key can manage all projects of the account.
 3. Save the key in a `.env` file on your server, and add `.env` to `.gitignore`:
 
