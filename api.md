@@ -160,7 +160,7 @@ A project is one support portal. See [What is a project](/what-is-a-project) and
 
 ### Create a project
 
-The setup after signup creates the first project. Create another only when you need a second portal.
+Signup creates no project: the setup wizard of the dashboard creates the first one, or you create it here. The `email.username` of a project is also the name of its site and of its support email. Create another project only when you need a second portal.
 
 ```sh
 curl -X POST https://api.revdoku.com/v1/projects \
@@ -327,6 +327,7 @@ To publish the docs of a GitHub repository, connect it: see [GitHub repositories
 A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. A site is public, or its owner protects it with a password in the dashboard. The API calls the site a `publication`. See the [Publications reference](/api-reference/publications).
 
 1. Publish: `POST /v1/projects/{project_id}/publication`. Before the first copy of the repository is done, the answer has `waiting_for` `github_sync`, and the site publishes when the copy is done.
+   A first publish can name the site: `{"site_address": "acme-docs"}` publishes at `https://acme-docs.revdoku.net`. A taken name answers `422 INVALID_ARGUMENT`. A site keeps its address: only the dashboard changes it.
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`.
 
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`, because a site serves every file of its folder. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees.
