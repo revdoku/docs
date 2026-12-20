@@ -1,7 +1,7 @@
 ---
 title: Set up your support portal
 sidebarTitle: Set up your portal
-description: Sign up, give Revdoku your website, try the support widget and add it to your website, then connect the GitHub repository with your docs.
+description: Sign up, give Revdoku your website, try the support widget, then connect the GitHub repository with your docs.
 ---
 
 You need your company's website, the GitHub repository with your docs, or both. The setup takes about ten minutes. It sets up the support widget first and your docs second, and you can skip each part.
@@ -25,19 +25,14 @@ Enter the address of your website, such as `acme.com`, and select **Continue**. 
 Revdoku publishes your portal and shows the support widget in a small browser. Ask it a question about your product, then select **Continue**.
 
 </Step>
-<Step title="Add the widget to your website">
-
-Select **Copy as prompt for AI** and paste the prompt into your AI app, or select **Show code** and paste the code into the HTML of your website, before `</body>`. The widget works on the website that you entered and on its subdomains. The screen also shows the address of your portal and your support email address. To change the address, select the pen beside it.
-
-</Step>
 <Step title="Connect your docs">
 
-Select **Connect GitHub**, enter the repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them on your portal. No docs yet? Select **Later**.
+Enter the repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them on your portal. No docs yet? Select **No, skip it**.
 
 </Step>
 <Step title="Open the dashboard">
 
-The last screen shows the address of your portal and what is ready. Select **Go to the dashboard…**.
+The last screen shows the address of your portal. To change the address, select the pen beside it. Select **Go to the dashboard…**.
 
 </Step>
 
@@ -47,7 +42,7 @@ The last screen shows the address of your portal and what is ready. Select **Go 
 
 In place of a website, you can enter the address of a public GitHub repository, such as `github.com/acme/app`. The setup then makes the notes from its README, and your portal has a [support page](/ask#the-support-page). The code of the widget is in **Settings** → **Widget**, for when you have a website.
 
-Without a repository for your docs, select **I don't have GitHub**: your docs start with a welcome page that you edit in **Docs**. When you skip both parts, the setup creates nothing, and it opens again at your next sign-in.
+When you skip both parts, the setup asks for a name and creates an empty project. Add notes later in **Support** → **Public AI Instructions**, connect your docs in **Settings** → **GitHub**, and select **Publish** at the top of the project to publish your portal.
 
 </Note>
 
@@ -57,9 +52,9 @@ The last screen of the setup has **Connect Claude or ChatGPT**. Select **Copy se
 
 ## Add the widget to your website
 
-The widget puts Ask and the contact form on your own website, so customers get help without leaving it. The setup gives you its code and saves your website for it. To get the code again, or to add another website:
+The widget puts Ask and the contact form on your own website, so customers get help without leaving it. The setup saves your website for it. To get the code, or to add another website:
 
-1. Open **Settings** → **Widget**.
+1. Select **Install widget** at the top of the project, or open **Settings** → **Widget**. **Copy as prompt for AI** copies the code with the steps for your AI app.
 2. Under **Websites that show the widget**, enter your website, such as `acme.com`. Use `*.acme.com` to include its subdomains. Select **Save**.
 3. Under **Show on your website as**, choose a button or a bar.
 4. Copy the code and paste it into the HTML of your website, before `</body>`.
