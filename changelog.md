@@ -2,6 +2,21 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.766 — 2026-12-20
+
+### Added
+
+- Open the code of your Ask widget with **Install widget** at the top of a project. **Settings → Widget** also copies it as a prompt for your AI app.
+- Create a support ticket from the **Overview** with **New ticket**.
+
+### Improved
+
+- The setup of a new project is shorter: numbered steps, more room to try your support widget, and a last screen with your website address.
+- Correct a website address that the setup did not accept, without starting again.
+- The top of a project shows your site address and your support email as links.
+- The support page of your site shows **Privacy** beside the question box.
+- The **Connect** menu starts with **Connect your AI app**, and **Invite Human** is now **Add Account Member**.
+
 ## 1.0.765 — 2026-12-19
 
 ### Added
