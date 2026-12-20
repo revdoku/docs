@@ -2,6 +2,19 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.767 — 2026-12-20
+
+### Added
+
+- Get the code of your Ask widget after the setup of a project: a bar at the top of the dashboard and one email show it, with a link to **Widget settings**.
+- See your docs website address, your support email and the widget code in one place: select the **Project information** button beside the name of a project.
+- Create an empty project in the setup: skip the website and the GitHub repository, then name the project.
+
+### Improved
+
+- The top of a project shows only its name. The site address and the support email are in **Project information**.
+- **Settings → Widget** shows the code first. A **Links** group has the link that opens the widget and the address of your **Dedicated page with contact form**.
+
 ## 1.0.766 — 2026-12-20
 
 ### Added
