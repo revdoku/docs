@@ -52,9 +52,9 @@ The last screen of the setup has **Connect Claude or ChatGPT**. Select **Copy se
 
 ## Add the widget to your website
 
-The widget puts Ask and the contact form on your own website, so customers get help without leaving it. The setup saves your website for it. To get the code, or to add another website:
+The widget puts Ask and the contact form on your own website, so customers get help without leaving it. The setup saves your website for it. When your site is published, a bar at the top of the dashboard and one email give you the code, with a link to **Widget settings**. To get the code later, or to add another website:
 
-1. Select **Install widget** at the top of the project, or open **Settings** → **Widget**. **Copy as prompt for AI** copies the code with the steps for your AI app.
+1. Open **Settings** → **Widget**. The **Project information** button beside the name of the project also shows the code. **Copy as prompt for AI** copies the code with the steps for your AI app.
 2. Under **Websites that show the widget**, enter your website, such as `acme.com`. Use `*.acme.com` to include its subdomains. Select **Save**.
 3. Under **Show on your website as**, choose a button or a bar.
 4. Copy the code and paste it into the HTML of your website, before `</body>`.
