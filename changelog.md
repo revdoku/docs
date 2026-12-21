@@ -29,6 +29,7 @@ New features, improvements and fixes in Revdoku, newest first.
 - The top of a project shows your site address and your support email as links.
 - The support page of your site shows **Privacy** beside the question box.
 - The **Connect** menu starts with **Connect your AI app**, and **Invite Human** is now **Add Account Member**.
+- The greeting beside the widget button now always says "👋 Hey! Ask me anything!". To turn it off, remove `data-greeting` from the widget code.
 
 ## 1.0.765 — 2026-12-19
 
