@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.768 — 2026-12-21
+
+### Improved
+
+- After you buy a plan, a thank-you page confirms the purchase.
+
 ## 1.0.767 — 2026-12-20
 
 ### Added
