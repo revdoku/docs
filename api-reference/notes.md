@@ -1,7 +1,7 @@
 ---
 title: "Notes API reference"
 sidebarTitle: "Notes"
-description: "Facts that the Public AI Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. The same scan with the address of a public GitHub repository copies its README as the home page of the docs, when the project has no connected repository (see startWebsiteScan). A changed note is on the site after the next publish. Two titles have a meaning, for a note that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. {{site}} in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has."
+description: "The notes of a project: what its team gives its two AI agents. A note with replies_only true is a rule or a fact for the Private AI Drafter, such as the tone, the signature, a policy or when a person answers: the drafter reads every such note on every draft, at once, and visitors never get it. Any other note is a fact that the Public AI Agent of the site answers visitors from, such as prices, delivery times and return rules; the drafter finds it by search too. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. The same scan with the address of a public GitHub repository copies its README as the home page of the docs, when the project has no connected repository (see startWebsiteScan). A changed note that is not for replies only is on the site after the next publish. Two titles have a meaning, for a note without replies_only that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. {{site}} in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has."
 ---
 
 | Operation | Request |
@@ -18,7 +18,7 @@ description: "Facts that the Public AI Agent of a project's site answers visitor
 
 `GET /v1/projects/{project_id}/notes`
 
-The notes with their whole text, oldest first. A note is a fact that the Public AI Agent of the site answers visitors from. It is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.
+The notes with their whole text, oldest first. `replies_only` says who uses a note: true is for the drafts of replies to support tickets only, and false is a fact that the Public AI Agent of the site also answers visitors from. A note is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.
 
 Requires project read permission.
 
@@ -44,8 +44,9 @@ curl "https://api.revdoku.com/v1/projects/prj_example/notes" \
 | `notes` | array of Note |  |
 | `notes[].id` | string |  |
 | `notes[].title` | string |  |
-| `notes[].text` | string | Markdown. The facts. |
+| `notes[].text` | string | Markdown. |
 | `notes[].version` | integer | Send it as expected_version with a change or a delete. |
+| `notes[].replies_only` | boolean | True: only the drafts of replies to support tickets use the note. A note that visitors could get before stays on the live site until the next publish. False: the Public AI Agent of the site also answers visitors from it. |
 | `notes[].source_url` | string or null | The page of a website that a scan wrote the note from. Null for a note that a person or an API client wrote. |
 | `notes[].scanned_at` | string (date-time) or null | When the scan read that page. Null without a source page. |
 | `notes[].created_at` | string (date-time) |  |
@@ -71,6 +72,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/notes" \
         "title": "Shipping and returns",
         "text": "Orders ship in 2 days.\n\n## Returns\n\nReturn an order in 30 days for a refund.",
         "version": 0,
+        "replies_only": false,
         "source_url": "https://acme.com/shipping",
         "scanned_at": "2026-12-15T12:05:00.000000Z",
         "created_at": "2026-12-15T12:05:04.000000Z",
@@ -102,9 +104,9 @@ Guide: [Notes](/api#notes)
 
 `POST /v1/projects/{project_id}/notes`
 
-A project has at most 200 notes (422 NOTE_LIMIT_REACHED, details.max_notes). Write only public facts, never a person's data. The note is on the site after the next publish: the publication names `notes` in republish_reasons until then. Never retry it automatically after an unknown result: list the notes first.
+A note without `replies_only` reaches the visitors of the site in the answers of the Public AI Agent, after the next publish: the publication names `notes` in republish_reasons until then. Write only public facts there, never a person's data. A note with `replies_only` true is for the drafts of replies to support tickets only, and the Private AI Drafter reads it at once. Such a note has at most 4,000 characters, and a project has at most the plan's number of them and the plan's characters together. A project has at most 200 notes. Never retry it automatically after an unknown result: list the notes first.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
+Requires project write permission. A note without `replies_only` also needs the permission to publish.
 
 **Parameters**
 
@@ -117,7 +119,8 @@ Requires project write permission and the permission to publish: the words of a 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `title` | string | yes |  |
-| `text` | string | yes | Markdown. Write only public facts, never a person's data: the agent answers visitors from it. |
+| `text` | string | yes | Markdown. Without replies_only, write only public facts, never a person's data: the Public AI Agent answers visitors from it. |
+| `replies_only` | boolean | no | True keeps the note for the drafts of replies to support tickets: visitors never get it, and it has at most 4,000 characters. Without it the value is false: visitors can get the note. |
 
 **Example**
 
@@ -145,6 +148,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/notes" \
       "title": "Shipping and returns",
       "text": "Orders ship in 2 days.\n\n## Returns\n\nReturn an order in 30 days for a refund.",
       "version": 0,
+      "replies_only": false,
       "source_url": null,
       "scanned_at": null,
       "created_at": "2026-12-15T12:20:00.000000Z",
@@ -172,8 +176,9 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/notes" \
 
 | Status | Description |
 | --- | --- |
-| `403` | `PROJECT_PERMISSION_DENIED`: the key has no permission to publish the project. |
-| `422` | `NOTE_LIMIT_REACHED`: the project has its most notes. `details.max_notes` is the limit. |
+| `403` | `PROJECT_PERMISSION_DENIED`: the note is not for replies only, and the key has no permission to publish the project. |
+| `422` | `NOTE_LIMIT_REACHED`: the project has its most notes (`details.max_notes`), or its most notes for replies only: the plan's number (`details.max_replies_only_notes`) or the plan's characters together (`details.field` is `text`, with `details.max_chars`). `details.upgrade_url` is there when a plan has more. |
+| `422` | `INVALID_ARGUMENT`: a note for replies only has more than 4,000 characters. `details.field` is `text`, and `details.max_chars` is the limit. |
 
 Guide: [Notes](/api#notes)
 
@@ -181,9 +186,9 @@ Guide: [Notes](/api#notes)
 
 `PATCH /v1/projects/{project_id}/notes/{note_id}`
 
-Only the fields that you send change. Send expected_version, the version that you read: when someone changed the note since, the answer is 409 NOTE_VERSION_CONFLICT and nothing changes. The change is on the site after the next publish.
+Only the fields that you send change. `replies_only` true keeps the note for the drafts of replies to support tickets: the Public AI Agent stops answering from it after the next publish, so publish the site to hide it from visitors. `replies_only` false gives the note to the Public AI Agent too, after the next publish. Send expected_version, the version that you read: when someone changed the note since, the answer is 409 NOTE_VERSION_CONFLICT and nothing changes. A change of a note that is not for replies only is on the site after the next publish.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
+Requires project write permission. A change of a note that is not for replies only, before or after the change, also needs the permission to publish.
 
 **Parameters**
 
@@ -198,6 +203,7 @@ Requires project write permission and the permission to publish: the words of a 
 | --- | --- | --- | --- |
 | `title` | string | no |  |
 | `text` | string | no |  |
+| `replies_only` | boolean | no | True keeps the note for the drafts of replies to support tickets (4,000 characters at most). False gives it to the Public AI Agent of the site too, which needs the permission to publish. |
 | `expected_version` | integer | no | The version that you read. Another one answers 409 NOTE_VERSION_CONFLICT, and nothing changes. |
 
 **Example**
@@ -219,8 +225,9 @@ curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/notes/note_exampl
 
 | Status | Description |
 | --- | --- |
-| `403` | `PROJECT_PERMISSION_DENIED`: the key has no permission to publish the project. |
+| `403` | `PROJECT_PERMISSION_DENIED`: the note is not for replies only before or after the change, and the key has no permission to publish the project. |
 | `409` | `NOTE_VERSION_CONFLICT`: someone changed the note after you read it. Nothing changed. List the notes again. |
+| `422` | `NOTE_LIMIT_REACHED`: the project has its most notes for replies only, as in [Create a note](#create-a-note). |
 
 Guide: [Notes](/api#notes)
 
@@ -228,9 +235,9 @@ Guide: [Notes](/api#notes)
 
 `DELETE /v1/projects/{project_id}/notes/{note_id}`
 
-The delete is permanent: the text is gone. The agent stops answering from it after the next publish. expected_version works as in a change.
+The delete is permanent: the text is gone. The Public AI Agent stops answering from a note that is not for replies only after the next publish. expected_version works as in a change.
 
-Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent.
+Requires project write permission, and the permission to publish for a note that is not for replies only.
 
 **Parameters**
 
@@ -258,7 +265,7 @@ curl -X DELETE "https://api.revdoku.com/v1/projects/prj_example/notes/note_examp
 
 | Status | Description |
 | --- | --- |
-| `403` | `PROJECT_PERMISSION_DENIED`: the key has no permission to publish the project. |
+| `403` | `PROJECT_PERMISSION_DENIED`: the note is not for replies only, and the key has no permission to publish the project. |
 | `409` | `NOTE_VERSION_CONFLICT`: someone changed the note after you read it. Nothing was deleted. |
 
 Guide: [Notes](/api#notes)

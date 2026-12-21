@@ -42,7 +42,7 @@ The last screen shows the address of your portal. To change the address, select 
 
 In place of a website, you can enter the address of a public GitHub repository, such as `github.com/acme/app`. The setup then makes the notes from its README, and your portal has a [support page](/ask#the-support-page). The code of the widget is in **Settings** → **Widget**, for when you have a website.
 
-When you skip both parts, the setup asks for a name and creates an empty project. Add notes later in **Support** → **Public AI Instructions**, connect your docs in **Settings** → **GitHub**, and select **Publish** at the top of the project to publish your portal.
+When you skip both parts, the setup asks for a name and creates an empty project. Add notes later in **Support** → **Notes**, connect your docs in **Settings** → **GitHub**, and select **Publish** at the top of the project to publish your portal.
 
 </Note>
 

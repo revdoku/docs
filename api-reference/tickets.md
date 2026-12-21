@@ -61,7 +61,7 @@ curl -G "https://api.revdoku.com/v1/projects/prj_example/tickets" \
 | `tickets[].message_count` | integer |  |
 | `tickets[].unread_count` | integer | Received messages that nobody has read. |
 | `tickets[].internal_note` | string or null | The team's internal note on this ticket. It is never sent to the requester: do not quote it in a reply. |
-| `tickets[].sources` | array of TicketSource | What the Private AI Drafter used for its drafts on this ticket, the newest last: docs pages and support instructions. Fields: `kind`, `path`, `support_instruction_id`. |
+| `tickets[].sources` | array of TicketSource | What the Private AI Drafter used for its drafts on this ticket, the newest last: docs pages, and notes for replies only that a draft followed. Fields: `kind` (`page` or `note`), `path`, `note_id`. |
 | `tickets[].created_at` | string (date-time) |  |
 | `tickets[].updated_at` | string (date-time) | Last activity: the newest message or a status change. |
 | `tickets[].last_message_at` | string (date-time) or null |  |
@@ -265,7 +265,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_exampl
 | `draft.waiting_for` | string:  or null | Always null: a draft waits for nothing but its turn. |
 | `draft.text` | string or null | The reply as plain text, when status is ready. Send it, changed or not, with the reply operation. |
 | `draft.subject` | string or null | The subject that the reply would have. |
-| `draft.sources` | array of TicketSource | The docs pages and support instructions that the draft used, as a ticket's sources. Fields: `kind`, `path`, `support_instruction_id`. |
+| `draft.sources` | array of TicketSource | The docs pages and the notes for replies only that the draft used, as a ticket's sources. Fields: `kind` (`page` or `note`), `path`, `note_id`. |
 | `draft.error` | WorkError or null | Why no draft was written, for example NO_ANSWER_IN_DOCS or NO_REPLY_NEEDED. Null unless status is failed. |
 | `draft.created_at` | string (date-time) |  |
 | `draft.updated_at` | string (date-time) |  |

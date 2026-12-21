@@ -17,7 +17,7 @@ Each code block of a page also has **Ask about this code**. The **Support** butt
 
 ## What the AI reads
 
-The Public AI Agent reads the published pages of your docs and your [notes](#notes). It never reads support tickets, the internal note of a ticket or the instructions of the Private AI Drafter. When your pages and your notes do not answer a question, it says so and offers **Contact us**.
+The Public AI Agent reads the published pages of your docs and your [notes](#notes). It never reads support tickets, the internal note of a ticket or a note for private replies. When your pages and your notes do not answer a question, it says so and offers **Contact us**.
 
 To improve the answers, add the missing facts to your [docs](/docs-sites) or to your notes. **Analytics** → **Ask** shows every question, and which ones got no answer.
 
@@ -25,8 +25,8 @@ To improve the answers, add the missing facts to your [docs](/docs-sites) or to 
 
 A note is a fact sheet for the Public AI Agent: a title and a text, such as your prices, delivery times and return rules. Use notes for facts that are not in your docs. A note is not a page of your portal: no address shows it, and the search, `llms.txt` and the MCP server of your portal do not have it. Visitors get its facts only in the answers of the agent, so write only public facts in a note.
 
-1. Open **Support** → **Public AI Instructions**.
-2. To write a note, select **New note**, enter a title and the text, and select **Save**.
+1. Open **Support** → **Notes**.
+2. To write a note, select **New note**, enter a title and the text, and select **Save**. Leave **Use only for replies to support tickets** not checked: with that option, only the drafts of your team use the note, and the agent never gets it.
 3. To get notes from your website, enter the website on the page while it has no notes with facts, and select **Scan website**. With notes, select **Scan website…**. To read only some pages, enter the addresses of those pages in the field. Revdoku reads the public pages and writes one note for each page that helps a customer. Read each note and correct it.
 4. Open **Overview** and select **Republish**. The agent answers from the notes of the last publish. Until then, the page shows "The notes changed. Republish to use them on the live site.".
 
@@ -34,7 +34,7 @@ To change a note, open it. To remove it, open it and select **Delete…**.
 
 | Fact | Detail |
 | --- | --- |
-| Who changes notes | People who can publish the project. Other members read them. |
+| Who changes notes | People who can publish the project. Other members read them. A note for private replies needs only write access to the project. |
 | Scan again | After a scan, the page shows your website with **Scan again**. It looks for new pages, and it reads the pages of your notes again, up to 8 notes in one scan. A page never gets a second note. |
 | Suggested update | When a page states another fact than its note, the note gets the tag **Update suggested**. Open the note to see the lines that change. Select a line, or **Edit**, to change the suggested text. Then select **Accept update**, or **Keep current text**. A scan never changes a note by itself. |
 | Update from website | A note from a website page has **Update from website**. It reads that one page again and gives the note a suggested update when a fact changed. |
@@ -42,9 +42,11 @@ To change a note, open it. To remove it, open it and select **Delete…**.
 | Limits | A project has at most 200 notes. |
 | Credits | A new note of a scan and a suggested update use credits. See [Pricing](https://app.revdoku.com/pricing). |
 
-The [Private AI Drafter](/tickets#the-private-ai-drafter) reads the notes with facts too, when it drafts a reply to a ticket. Notes are not [instructions](/tickets#instructions-for-the-drafter): an instruction is a rule for the drafts of your team, and visitors never get it.
+The [Private AI Drafter](/tickets#the-private-ai-drafter) reads the notes with facts too, when it drafts a reply to a ticket. For a fact or a rule that is for the replies of your team only, such as a refund policy, check **Use only for replies to support tickets** on the note: visitors never get such a note. See [Notes for private replies](/tickets#notes-for-private-replies).
 
-To make a note from a reply that your team wrote, use **Save to Public AI Instructions** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-an-instruction). **Scan sent replies…** suggests notes from many replies at once: see [Scan sent replies](/tickets#scan-sent-replies).
+When you check that option on a note that your live portal has, the portal keeps the note until its next publish. The note shows **Republish to hide** until then.
+
+To make a note from a reply that your team wrote, use **Save as note…** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-a-note). **Scan sent replies…** suggests notes from many replies at once: see [Scan sent replies](/tickets#scan-sent-replies).
 
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
@@ -64,7 +66,7 @@ Open **Settings** → **Search & Ask**. It has two tabs.
 | --- | --- | --- |
 | Workflow | Public AI Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
 | Workflow | Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
-| Workflow | Character, rules and notes › | Opens **Support** → **Public AI Instructions**, where you set the character and the rules of the answers. See below. |
+| Workflow | Character, rules and notes › | Opens **Support** → **Notes**, where the note `support-agent-soul` sets the character and the rules of the answers. See below. |
 | Workflow | Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
 | Ask panel layout | Open Ask from | A bar at the bottom of the page, or a button at the right or the left. |
 | Ask panel layout | Title | The title of the Ask panel: Support, Questions or Ask. |
@@ -73,13 +75,13 @@ A change shows on your portal after the next publish. Select **Republish** at th
 
 ## Character, rules and starter questions
 
-The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Two notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `support-agent-soul` is the one place for rules: the agent follows it in every answer. A project has one note of each, and a new project starts with both.
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Two notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `support-agent-soul` is the one instruction: the agent follows it in every answer. A project has one note of each, and a new project starts with both.
 
-1. Open **Support** → **Public AI Instructions**.
-2. Under the first line, after **Set up:**, select **Character and rules** or **Starter questions**. The link opens that note. When the project does not have the note, the link has a plus sign and opens a new note with its title.
+1. Open **Support** → **Notes**.
+2. Open the note `support-agent-soul` or `support-chat-starters`. In the list, `support-agent-soul` has the badge **Instruction**. When the project does not have the note, select **New note** and give it exactly the title of the table below.
 3. Write the text, and select **Save**.
 
-You can also write such a note with **New note**, with exactly the title of the table below.
+The option **Use only for replies to support tickets** is off for these two notes, and you cannot check it.
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |

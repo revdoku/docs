@@ -81,8 +81,8 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 | --- | --- | --- |
 | Account | `revdoku_status`, `account_limits`, `client_account_create` | The connection and its accounts, the limits and the credits. |
 | Projects | `project_list`, `project_get`, `project_create`, `project_update` | List, create, rename and archive projects. |
-| Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download`, `project_support_instructions` | Read tickets, draft and send replies, solve tickets, download attachments, and manage the instructions of the Private AI Drafter. |
-| Notes | `project_notes`, `project_website_scan` | Read and change the notes that the Public AI Agent of the site answers from, and scan a website for notes. |
+| Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download` | Read tickets, draft and send replies, solve tickets and download attachments. |
+| Notes | `project_notes`, `project_website_scan` | Read and change the notes of the project, and scan a website for notes. A note with `replies_only` is for the drafts of replies to tickets only; any other note is a fact that the Public AI Agent of the site tells visitors. |
 | Events | `project_webhook`, `project_events_subscription` | The webhook and live events of a project. |
 | Docs | `project_file_list`, `project_file_read`, `project_file_write` | Read the docs, and change them when the project has no GitHub repository. With a repository, Revdoku only reads it: change the docs there. |
 | Site | `project_publication_get`, `project_publish` | Publish, preview, read analytics and change the site settings. |

@@ -2,6 +2,29 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.769 — 2026-12-21
+
+### Added
+
+- Keep a note for the replies of your team only: check **Use only for replies to support tickets** on a note. Your draft replies use it, and visitors never get it.
+- Write the first page of your docs with **Create page** in an empty **Docs** view.
+
+### Improved
+
+- **Support** has one page, **Notes**, in place of the two AI instruction pages. A note for private replies has a lock, and the note `support-agent-soul` has the badge **Instruction**.
+- When you make a note of your live portal private, the page tells you to republish, so that the portal stops using it.
+- A new project starts with two notes that you can change: `support-agent-soul` sets the character and the rules of the AI agent, and `support-chat-starters` sets the first questions of the chat. They were named `soul` and `starters`. The chat of every portal now starts with the same first line.
+- The menu of a reply has one entry, **Save as note…**, and **Scan sent replies** has one **Add** button.
+- The daily and the weekly recap emails are clearer: sections with headings, support tickets first, and the time since the last update of each open ticket.
+- The top of a project shows your support email under its name.
+- A preview of a docs page in the dashboard shows the images of the page.
+- The Starter plan covers more projects and websites. See [Pricing](https://app.revdoku.com/pricing).
+- For developers: notes for private replies are a part of the notes of the API and of MCP, and they replace the support instructions. See [Notes](/api#notes). Reconnect or restart your MCP client to get the new tools.
+
+### Fixed
+
+- A website scan sets the icon of your site again.
+
 ## 1.0.768 — 2026-12-21
 
 ### Improved
