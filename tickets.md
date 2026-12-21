@@ -81,7 +81,7 @@ A reply that your team wrote can be the start of a new instruction of the drafte
 | Entry | What it opens |
 | --- | --- |
 | **Save to Private AI Instructions** | A new instruction with the text of the reply. Only the drafter reads it. |
-| **Save to Public AI Instructions** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `soul`. |
+| **Save to Public AI Instructions** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `support-agent-soul`. |
 
 1. While you write a reply, select the button with three dots in the reply box. On a sent reply, open its ⋯ menu.
 2. Select an entry. The new item opens with the subject of the ticket as its name and the text of the reply.
