@@ -20,7 +20,7 @@ Create an API key in the dashboard: **Connect** → **Connect via API** → **Co
 | Scope | What a key can do |
 | --- | --- |
 | `project_read` | Read projects, their files, notes, tickets and messages. |
-| `project_write` | Also reply to tickets, change tickets and support instructions, and see the project's email address. |
+| `project_write` | Also reply to tickets, change tickets, write notes for private replies, and see the project's email address. |
 | `project_admin` | Also change projects, edit the docs and the notes, scan a website and publish sites. Creating a project needs this scope for all projects. |
 
 **Connect via API** creates a `project_admin` key for all projects. In a project, **This project** creates a key for that project only, which can read it and answer its tickets. `GET /v1/status` shows the scope and the projects of a key.
@@ -105,7 +105,7 @@ Where two writers can meet, a change takes the value that you read. When someone
 | --- | --- | --- |
 | `expected_metadata_version` | `PATCH /v1/projects/{project_id}` | `project.metadata_version` |
 | `expected_sha` | Each file and each delete of `POST …/files`: optional | The `sha` that your last write answered for the file (its Git blob SHA) |
-| `expected_version` | `PATCH` and `DELETE` of a support instruction or of a note | The `version` of the instruction or of the note that you read |
+| `expected_version` | `PATCH` and `DELETE` of a note | The `version` of the note that you read |
 | `expected_internal_note` | `PATCH …/tickets/{ticket_id}` with `internal_note` | The note that you read, or `null` |
 
 ## Errors
@@ -234,7 +234,7 @@ curl -X POST https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example
 
 ### Draft a reply
 
-The Private AI Drafter writes a reply from the project's docs, its notes and its support instructions. A draft sends nothing.
+The Private AI Drafter writes a reply from the project's docs and its notes. A draft sends nothing.
 
 1. Start the draft: `POST …/tickets/{ticket_id}/draft`.
 2. Read `GET …/tickets/{ticket_id}/draft` until `status` is `ready` or `failed`.
@@ -242,20 +242,25 @@ The Private AI Drafter writes a reply from the project's docs, its notes and its
 
 A `failed` draft says why in `error`, such as `NO_ANSWER_IN_DOCS` when your pages have no answer.
 
-### Support instructions
-
-A support instruction is a short rule or fact that the Private AI Drafter follows, such as the tone or a policy. `GET` and `POST /v1/projects/{project_id}/support_instructions` list and create them, and `PATCH` and `DELETE …/support_instructions/{support_instruction_id}` change and remove one. A change takes `expected_version`. See [Support tickets](/tickets#instructions-for-the-drafter) and the [Support instructions reference](/api-reference/support-instructions).
-
 ## Notes
 
-A note is a fact sheet for the Public AI Agent of the project's site: a title and Markdown text, such as prices, delivery times and return rules. A note is no page of the site and no file of the project. Its words reach visitors only in the answers of the agent. See [Notes](/ask#notes) and the [Notes reference](/api-reference/notes).
+A note is a title and Markdown text that the project's team gives its two AI agents. A note is no page of the site and no file of the project. See [Notes](/ask#notes) and the [Notes reference](/api-reference/notes).
 
-Two titles have a meaning, and a project has one note of each: `support-agent-soul` (the character and the rules of every answer, at most 2,000 characters) and `support-chat-starters` (the starter questions of the Ask panel, one in each line). A new project starts with both. To change one, list the notes and update the note with that title. A second note with such a title answers `422 INVALID_ARGUMENT`. The site settings have no `ask.character` field: the character is this note. See [Ask](/ask#character-rules-and-starter-questions).
+`replies_only` says who uses a note:
+
+| `replies_only` | Who uses the note | A change needs |
+| --- | --- | --- |
+| `false` (the default) | The Public AI Agent of the site tells visitors what it says, such as prices, delivery times and return rules. The Private AI Drafter finds it by search too. | The `project_admin` scope (a key that can publish the project). It is on the site after the next publish. |
+| `true` | Only the Private AI Drafter, in its drafts of replies to tickets: a refund policy, the tone, the signature. It reads every such note on every draft, at once. | The `project_write` scope. |
+
+A note for replies only has at most 4,000 characters, and a project has at most the plan's number of them and the plan's characters together (`422 NOTE_LIMIT_REACHED`). See [Notes for private replies](/tickets#notes-for-private-replies).
+
+Two titles have a meaning for a note without `replies_only`, and a project has one note of each: `support-agent-soul` (the character and the rules of every answer, at most 2,000 characters) and `support-chat-starters` (the starter questions of the Ask panel, one in each line). A new project starts with both. To change one, list the notes and update the note with that title. A second note with such a title answers `422 INVALID_ARGUMENT`. The site settings have no `ask.character` field: the character is this note. See [Ask](/ask#character-rules-and-starter-questions).
 
 - `GET` and `POST /v1/projects/{project_id}/notes` list and create notes, and `PATCH` and `DELETE …/notes/{note_id}` change and remove one. The list answers the whole text of each note, so there is no read of one note.
-- A change needs a key that can publish the project: the `project_admin` scope. A change takes `expected_version`.
-- A change never publishes. The agent answers from the notes of the last publish: while the site's `republish_reasons` has `notes`, publish again.
-- Write only public facts in a note, never a person's data.
+- A change of a note that visitors can get, before or after the change, needs a key that can publish the project: the `project_admin` scope. A change takes `expected_version`.
+- A change never publishes. The agent answers from the notes of the last publish: while the site's `republish_reasons` has `notes`, publish again. This also applies when you set `replies_only` to `true` on a note that the site has: visitors can get the note until the next publish.
+- Write only public facts in a note without `replies_only`, never a person's data.
 - Creating a note has no idempotency key. After a timeout, list the notes before you try again.
 
 ```sh

@@ -57,58 +57,59 @@ Your reply comes from your support address, with the project's name as the sende
 
 ## The Private AI Drafter
 
-The Private AI Drafter writes a draft from your docs, your [notes](/ask#notes) and your instructions. It never sends anything: a person reads each draft and sends it.
+The Private AI Drafter writes a draft from your docs and your [notes](/ask#notes). It never sends anything: a person reads each draft and sends it.
 
 - **Generate reply** in the reply box asks for a draft of the open ticket. When it can write none, it says why, such as "no answer found in the docs".
 - For a draft in each new ticket, turn on **Automatic** in **Settings** → **Tickets**.
 
-Each draft uses credits. The ticket shows which pages and instructions the draft used.
+Each draft uses credits. The ticket shows which pages and notes the draft used.
 
-### Instructions for the drafter
+### Notes for private replies
 
-An instruction is a short rule or fact of your team that the drafter follows: the tone, the signature, a policy, or when a person must answer.
+A note with the option **Use only for replies to support tickets** is for the replies of your team only: a refund policy, the tone, the signature, or when a person must answer. The drafter reads every such note on every draft, at once.
 
-1. Open **Support** → **Private AI Instructions**.
-2. Select **New instruction**, and enter a title and the text.
-3. Select **Save**.
+1. Open **Support** → **Notes**.
+2. Select **New note**, and enter a title and the text.
+3. Check **Use only for replies to support tickets**.
+4. Select **Save**.
 
-Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `support-agent-soul` of the [Public AI Agent](/ask#character-rules-and-starter-questions). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
+In the list, such a note has the tag **For private replies only** with a lock. Visitors and the Public AI Agent of your portal never get it. The number and the length of these notes have limits: see [Pricing](https://app.revdoku.com/pricing).
 
-### Save a reply as an instruction
+A note without the option is a fact that the Public AI Agent also tells visitors: see [Notes](/ask#notes). The drafter finds such a note by search, as it finds a docs page. To set the tone and the rules of the answers on your portal, use the note `support-agent-soul`: see [Character, rules and starter questions](/ask#character-rules-and-starter-questions).
 
-A reply that your team wrote can be the start of a new instruction of the drafter or of a new note of the Public AI Agent. The menu of a reply has two entries, which name the two pages of **Support**:
+When you check the option on a note that your live portal has, the portal keeps the note until its next publish. The note then shows **Republish to hide**. Publish the portal again to hide the note from visitors.
 
-| Entry | What it opens |
-| --- | --- |
-| **Save to Private AI Instructions** | A new instruction with the text of the reply. Only the drafter reads it. |
-| **Save to Public AI Instructions** | A new note with the text of the reply. A note is a fact: the agent finds it by search and tells visitors what it says. For a rule of the agent, use the note `support-agent-soul`. |
+### Save a reply as a note
+
+A reply that your team wrote can be the start of a new note.
 
 1. While you write a reply, select the button with three dots in the reply box. On a sent reply, open its ⋯ menu.
-2. Select an entry. The new item opens with the subject of the ticket as its name and the text of the reply.
-3. Remove names and other personal data, make the text a general rule or fact, and select **Save**.
+2. Select **Save as note…**. A new note opens with the subject of the ticket as its name and the text of the reply. The option **Use only for replies to support tickets** is checked, because a reply can name a customer.
+3. Remove names and other personal data, and make the text a general rule or fact. Uncheck the option only when visitors may get the text.
+4. Select **Save**.
+
+Nothing is saved before you select **Save**.
 
 ### Scan sent replies
 
 Revdoku can read the replies that your team sent and suggest what the two AI agents can learn from them: how your team answers, and the facts that your replies tell every customer.
 
-1. Open **Support** → **Private AI Instructions**.
+1. Open **Support** → **Notes**.
 2. Select **Scan sent replies…**, then **Scan replies**. The scan reads your newest sent replies, each with the message that it answers.
 3. Read each suggestion. You can change its title and its text.
-4. Add the suggestion to one of the two pages, or select **Next** to leave it out.
+4. Check or uncheck **Use only for replies to support tickets**, and select **Add**. Or select **Next** to leave the suggestion out.
 
-| Button | What it adds |
+The option starts checked for a rule of your team, such as the tone, the signature, an internal policy, a voucher or a discount. It starts not checked for a fact that every customer may know. You decide.
+
+| The option | What **Add** makes |
 | --- | --- |
-| **Add to Private AI Instructions** | An instruction. Only your draft replies use it. Use it for a rule of your team: the tone, the signature, an internal policy, a voucher or a discount. |
-| **Add to Public AI Instructions** | A note. The Public AI Agent tells visitors what it says, after the next publish, and the drafter reads it too. Use it for a fact that every customer may know. |
-
-A frame around one button says which page fits the suggestion: "Recommended: a rule for your replies" or "Recommended: a fact for customers". You decide.
+| Checked | A note for private replies. Only your draft replies use it, at once. |
+| Not checked | A note that the Public AI Agent also tells visitors, after the next publish. The drafter reads it too. |
 
 - Nothing is saved until you add a suggestion.
 - Read each suggestion before you add it. The scan leaves out details of one customer, such as names and order numbers, but it can make mistakes.
-- A scan needs a few sent replies. It suggests nothing that your instructions and notes say already.
+- A scan needs a few sent replies. It suggests nothing that your notes say already.
 - A scan that gives suggestions uses credits: see [Pricing](https://app.revdoku.com/pricing).
-
-Nothing is saved before you select **Save**.
 
 ## Support email
 

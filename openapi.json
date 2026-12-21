@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "15.0.0",
+    "version": "16.0.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -30,12 +30,8 @@
       "description": "Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets."
     },
     {
-      "name": "Support instructions",
-      "description": "The team's rules and facts for the Private AI Drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft."
-    },
-    {
       "name": "Notes",
-      "description": "Facts that the Public AI Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. The same scan with the address of a public GitHub repository copies its README as the home page of the docs, when the project has no connected repository (see startWebsiteScan). A changed note is on the site after the next publish. Two titles have a meaning, for a note that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. {{site}} in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has."
+      "description": "The notes of a project: what its team gives its two AI agents. A note with replies_only true is a rule or a fact for the Private AI Drafter, such as the tone, the signature, a policy or when a person answers: the drafter reads every such note on every draft, at once, and visitors never get it. Any other note is a fact that the Public AI Agent of the site answers visitors from, such as prices, delivery times and return rules; the drafter finds it by search too. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. The same scan with the address of a public GitHub repository copies its README as the home page of the docs, when the project has no connected repository (see startWebsiteScan). A changed note that is not for replies only is on the site after the next publish. Two titles have a meaning, for a note without replies_only that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. {{site}} in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has."
     },
     {
       "name": "Events",
@@ -1677,294 +1673,6 @@
         }
       }
     },
-    "/v1/projects/{project_id}/support_instructions": {
-      "get": {
-        "operationId": "listSupportInstructions",
-        "tags": [
-          "Support instructions"
-        ],
-        "summary": "List the support instructions",
-        "description": "Requires project read permission. The instructions with their whole text, oldest first. The Private AI Drafter reads every instruction on every draft and follows the ones that apply to the ticket. Ask, the site search and the site's MCP server never read them.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ProjectId"
-          },
-          {
-            "$ref": "#/components/parameters/AccountId"
-          },
-          {
-            "$ref": "#/components/parameters/Limit"
-          },
-          {
-            "$ref": "#/components/parameters/Cursor"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/SupportInstructionList"
-                    }
-                  }
-                },
-                "example": {
-                  "success": true,
-                  "data": {
-                    "support_instructions": [
-                      {
-                        "id": "ins_8Kd2pQx7",
-                        "title": "Refunds",
-                        "text": "Offer a refund within 30 days of a payment. After 30 days, a person decides.",
-                        "version": 0,
-                        "created_at": "2026-11-27T12:05:00.000000Z",
-                        "updated_at": "2026-11-27T12:05:00.000000Z",
-                        "created_by": {
-                          "id": "user_3Hq8LmV2",
-                          "name": "Dana Smith",
-                          "email": "dana@example.com"
-                        },
-                        "created_by_api_key": null,
-                        "updated_by": {
-                          "id": "user_3Hq8LmV2",
-                          "name": "Dana Smith",
-                          "email": "dana@example.com"
-                        },
-                        "updated_by_api_key": null
-                      }
-                    ],
-                    "pagination": {
-                      "limit": 50,
-                      "has_more": false,
-                      "next_cursor": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/Error"
-          }
-        }
-      },
-      "post": {
-        "operationId": "createSupportInstruction",
-        "tags": [
-          "Support instructions"
-        ],
-        "summary": "Create a support instruction",
-        "description": "Requires project write permission. A project has at most the plan's number of instructions (details.max_instructions), and their texts have at most the plan's characters together (details.max_chars). Both answer 422 SUPPORT_INSTRUCTION_LIMIT_REACHED. Never put a requester's personal data in one: the drafter reads it for every ticket. Never retry it automatically after an unknown result: list the instructions first.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ProjectId"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SupportInstructionCreateRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "data": {
-                      "type": "object",
-                      "required": [
-                        "support_instruction"
-                      ],
-                      "properties": {
-                        "support_instruction": {
-                          "$ref": "#/components/schemas/SupportInstruction"
-                        }
-                      }
-                    }
-                  }
-                },
-                "example": {
-                  "success": true,
-                  "data": {
-                    "support_instruction": {
-                      "id": "ins_8Kd2pQx7",
-                      "title": "Refunds",
-                      "text": "Offer a refund within 30 days of a payment. After 30 days, a person decides.",
-                      "version": 0,
-                      "created_at": "2026-11-27T12:05:00.000000Z",
-                      "updated_at": "2026-11-27T12:05:00.000000Z",
-                      "created_by": {
-                        "id": "user_3Hq8LmV2",
-                        "name": "Dana Smith",
-                        "email": "dana@example.com"
-                      },
-                      "created_by_api_key": null,
-                      "updated_by": {
-                        "id": "user_3Hq8LmV2",
-                        "name": "Dana Smith",
-                        "email": "dana@example.com"
-                      },
-                      "updated_by_api_key": null
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/Error"
-          }
-        }
-      }
-    },
-    "/v1/projects/{project_id}/support_instructions/{support_instruction_id}": {
-      "patch": {
-        "operationId": "updateSupportInstruction",
-        "tags": [
-          "Support instructions"
-        ],
-        "summary": "Change a support instruction",
-        "description": "Requires project write permission. Only the fields that you send change. Send expected_version, the version that you read: when someone changed the instruction since, the answer is 409 SUPPORT_INSTRUCTION_VERSION_CONFLICT and nothing changes.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ProjectId"
-          },
-          {
-            "$ref": "#/components/parameters/SupportInstructionId"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SupportInstructionUpdateRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "data": {
-                      "type": "object",
-                      "required": [
-                        "support_instruction"
-                      ],
-                      "properties": {
-                        "support_instruction": {
-                          "$ref": "#/components/schemas/SupportInstruction"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/Error"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "deleteSupportInstruction",
-        "tags": [
-          "Support instructions"
-        ],
-        "summary": "Delete a support instruction",
-        "description": "Requires project write permission. The delete is permanent: the text is gone. A ticket's sources can still name its id. expected_version works as in a change.",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/ProjectId"
-          },
-          {
-            "$ref": "#/components/parameters/SupportInstructionId"
-          },
-          {
-            "$ref": "#/components/parameters/AccountId"
-          },
-          {
-            "name": "expected_version",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "The version that you read. Another one answers 409 SUPPORT_INSTRUCTION_VERSION_CONFLICT."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Deleted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "success",
-                    "data"
-                  ],
-                  "properties": {
-                    "success": {
-                      "type": "boolean",
-                      "const": true
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/DeleteResult"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/Error"
-          }
-        }
-      }
-    },
     "/v1/projects/{project_id}/notes": {
       "get": {
         "operationId": "listNotes",
@@ -1972,7 +1680,7 @@
           "Notes"
         ],
         "summary": "List the notes",
-        "description": "Requires project read permission. The notes with their whole text, oldest first. A note is a fact that the Public AI Agent of the site answers visitors from. It is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.",
+        "description": "Requires project read permission. The notes with their whole text, oldest first. replies_only says who uses a note: true is for the drafts of replies to support tickets only, and false is a fact that the Public AI Agent of the site also answers visitors from. A note is no docs page: no address of the site serves it, and the search, llms.txt and the site's MCP server do not have it. A website scan writes notes, and people and API clients edit them.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -2026,6 +1734,7 @@
                         "title": "Shipping and returns",
                         "text": "Orders ship in 2 days.\n\n## Returns\n\nReturn an order in 30 days for a refund.",
                         "version": 0,
+                        "replies_only": false,
                         "source_url": "https://acme.com/shipping",
                         "scanned_at": "2026-12-15T12:05:00.000000Z",
                         "created_at": "2026-11-27T12:05:00.000000Z",
@@ -2065,7 +1774,7 @@
           "Notes"
         ],
         "summary": "Create a note",
-        "description": "Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent. A project has at most 200 notes (422 NOTE_LIMIT_REACHED, details.max_notes). Write only public facts, never a person's data. The note is on the site after the next publish: the publication names `notes` in republish_reasons until then. Never retry it automatically after an unknown result: list the notes first.",
+        "description": "Requires project write permission. A note without replies_only also needs the permission to publish (403 PROJECT_PERMISSION_DENIED): its words reach the visitors of the site in the answers of the Public AI Agent, after the next publish (the publication names `notes` in republish_reasons until then). Write only public facts there, never a person's data. A note with replies_only true is for the drafts of replies to support tickets only, and the Private AI Drafter reads it at once. Such a note has at most 4,000 characters, and a project has at most the plan's number of them and the plan's characters together (422 NOTE_LIMIT_REACHED with details.max_replies_only_notes, or with details.field text and details.max_chars; details.upgrade_url when a plan has more). A project has at most 200 notes (422 NOTE_LIMIT_REACHED, details.max_notes). Never retry it automatically after an unknown result: list the notes first.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -2118,6 +1827,7 @@
                       "title": "Shipping and returns",
                       "text": "Orders ship in 2 days.\n\n## Returns\n\nReturn an order in 30 days for a refund.",
                       "version": 0,
+                      "replies_only": false,
                       "source_url": null,
                       "scanned_at": null,
                       "created_at": "2026-12-15T12:05:00.000000Z",
@@ -2153,7 +1863,7 @@
           "Notes"
         ],
         "summary": "Change a note",
-        "description": "Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent. Only the fields that you send change. Send expected_version, the version that you read: when someone changed the note since, the answer is 409 NOTE_VERSION_CONFLICT and nothing changes. The change is on the site after the next publish.",
+        "description": "Requires project write permission. A change of a note that is not for replies only, before or after the change, also needs the permission to publish. Only the fields that you send change. replies_only true keeps the note for the drafts of replies to support tickets: the Public AI Agent stops answering from it after the next publish. replies_only false gives the note to the Public AI Agent too, after the next publish. Send expected_version, the version that you read: when someone changed the note since, the answer is 409 NOTE_VERSION_CONFLICT and nothing changes.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -2215,7 +1925,7 @@
           "Notes"
         ],
         "summary": "Delete a note",
-        "description": "Requires project write permission and the permission to publish: the words of a note reach the visitors of the site in the answers of the Public AI Agent. The delete is permanent: the text is gone. The agent stops answering from it after the next publish. expected_version works as in a change.",
+        "description": "Requires project write permission, and the permission to publish for a note that is not for replies only. The delete is permanent: the text is gone. The Public AI Agent stops answering from such a note after the next publish. expected_version works as in a change.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -4923,8 +4633,6 @@
           "SITE_SETTING_UPGRADE_REQUIRED",
           "STORAGE_ERROR",
           "STORAGE_QUOTA_EXCEEDED",
-          "SUPPORT_INSTRUCTION_LIMIT_REACHED",
-          "SUPPORT_INSTRUCTION_VERSION_CONFLICT",
           "SYNCED_COPY_READ_ONLY",
           "TICKET_ALREADY_ANSWERED",
           "TICKET_NOTE_CONFLICT",
@@ -7810,7 +7518,7 @@
           },
           "sources": {
             "type": "array",
-            "description": "What the Private AI Drafter used for its drafts on this ticket, the newest last: docs pages and support instructions.",
+            "description": "What the Private AI Drafter used for its drafts on this ticket, the newest last: docs pages and notes for replies only.",
             "items": {
               "$ref": "#/components/schemas/TicketSource"
             }
@@ -9872,7 +9580,7 @@
           },
           "sources": {
             "type": "array",
-            "description": "The docs pages and support instructions that the draft used, as a ticket's sources.",
+            "description": "The docs pages and the notes for replies only that the draft used, as a ticket's sources.",
             "items": {
               "$ref": "#/components/schemas/TicketSource"
             }
@@ -11167,157 +10875,6 @@
           }
         }
       },
-      "SupportInstruction": {
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "text",
-          "version",
-          "created_at",
-          "updated_at",
-          "created_by",
-          "created_by_api_key",
-          "updated_by",
-          "updated_by_api_key"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^ins_"
-          },
-          "title": {
-            "type": "string",
-            "maxLength": 120
-          },
-          "text": {
-            "type": "string",
-            "maxLength": 4000,
-            "description": "Markdown. The rule or the fact."
-          },
-          "version": {
-            "type": "integer",
-            "description": "Send it as expected_version with a change or a delete."
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "created_by": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FileActor"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The person who created it. Null when that person was deleted."
-          },
-          "created_by_api_key": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ApiKeyActor"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The API key or AI connection that created it for that person. Null for the dashboard."
-          },
-          "updated_by": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FileActor"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The person who changed it last."
-          },
-          "updated_by_api_key": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ApiKeyActor"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The API key or AI connection that changed it last. Null for the dashboard."
-          }
-        }
-      },
-      "SupportInstructionList": {
-        "type": "object",
-        "required": [
-          "support_instructions",
-          "pagination"
-        ],
-        "properties": {
-          "support_instructions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SupportInstruction"
-            }
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/Pagination"
-          }
-        }
-      },
-      "SupportInstructionCreateRequest": {
-        "type": "object",
-        "required": [
-          "title",
-          "text"
-        ],
-        "properties": {
-          "title": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 120
-          },
-          "text": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4000,
-            "description": "Markdown. Never put a requester's personal data in it: the drafter reads it for every ticket."
-          },
-          "account_id": {
-            "type": "string",
-            "description": "Select another granted account for this request."
-          }
-        }
-      },
-      "SupportInstructionUpdateRequest": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 120
-          },
-          "text": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4000
-          },
-          "expected_version": {
-            "type": "integer",
-            "description": "The version that you read. Another one answers 409 SUPPORT_INSTRUCTION_VERSION_CONFLICT, and nothing changes."
-          },
-          "account_id": {
-            "type": "string",
-            "description": "Select another granted account for this request."
-          }
-        }
-      },
       "Note": {
         "type": "object",
         "required": [
@@ -11325,6 +10882,7 @@
           "title",
           "text",
           "version",
+          "replies_only",
           "source_url",
           "scanned_at",
           "created_at",
@@ -11346,11 +10904,15 @@
           "text": {
             "type": "string",
             "maxLength": 20000,
-            "description": "Markdown. The facts."
+            "description": "Markdown."
           },
           "version": {
             "type": "integer",
             "description": "Send it as expected_version with a change or a delete."
+          },
+          "replies_only": {
+            "type": "boolean",
+            "description": "True: only the drafts of replies to support tickets use the note. A note that visitors could get before stays on the live site until the next publish. False: the Public AI Agent of the site also answers visitors from it."
           },
           "source_url": {
             "type": [
@@ -11455,7 +11017,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 20000,
-            "description": "Markdown. Write only public facts, never a person's data: the agent answers visitors from it."
+            "description": "Markdown. Without replies_only, write only public facts, never a person's data: the Public AI Agent answers visitors from it."
+          },
+          "replies_only": {
+            "type": "boolean",
+            "description": "True keeps the note for the drafts of replies to support tickets: visitors never get it, and it has at most 4,000 characters. Without it the value is false: visitors can get the note."
           },
           "account_id": {
             "type": "string",
@@ -11476,6 +11042,10 @@
             "minLength": 1,
             "maxLength": 20000
           },
+          "replies_only": {
+            "type": "boolean",
+            "description": "True keeps the note for the drafts of replies to support tickets (4,000 characters at most). False gives it to the Public AI Agent of the site too, which needs the permission to publish."
+          },
           "expected_version": {
             "type": "integer",
             "description": "The version that you read. Another one answers 409 NOTE_VERSION_CONFLICT, and nothing changes."
@@ -11492,14 +11062,14 @@
         "required": [
           "kind",
           "path",
-          "support_instruction_id"
+          "note_id"
         ],
         "properties": {
           "kind": {
             "type": "string",
             "enum": [
               "page",
-              "support_instruction"
+              "note"
             ]
           },
           "path": {
@@ -11509,12 +11079,12 @@
             ],
             "description": "kind page: a page address of the site. Else null."
           },
-          "support_instruction_id": {
+          "note_id": {
             "type": [
               "string",
               "null"
             ],
-            "description": "kind support_instruction: the instruction. Else null."
+            "description": "kind note: a note for replies only that the draft followed. Else null."
           }
         }
       },
@@ -11617,15 +11187,6 @@
         "schema": {
           "type": "string",
           "pattern": "^eml_"
-        }
-      },
-      "SupportInstructionId": {
-        "name": "support_instruction_id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "pattern": "^ins_"
         }
       },
       "NoteId": {

@@ -50,20 +50,9 @@ Support requests from the contact form, Ask and email. Read each ticket and its 
 | [Get a download link for the original email](/api-reference/tickets#get-a-download-link-for-the-original-email) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}/raw` |
 | [Get a download link for an attachment](/api-reference/tickets#get-a-download-link-for-an-attachment) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages/{message_id}/attachments/{attachment_id}` |
 
-## [Support instructions](/api-reference/support-instructions)
-
-The team's rules and facts for the Private AI Drafter: the tone, the signature, policies and when a person answers. The drafter reads every instruction on every draft.
-
-| Operation | Request |
-| --- | --- |
-| [List the support instructions](/api-reference/support-instructions#list-the-support-instructions) | `GET /v1/projects/{project_id}/support_instructions` |
-| [Create a support instruction](/api-reference/support-instructions#create-a-support-instruction) | `POST /v1/projects/{project_id}/support_instructions` |
-| [Change a support instruction](/api-reference/support-instructions#change-a-support-instruction) | `PATCH /v1/projects/{project_id}/support_instructions/{support_instruction_id}` |
-| [Delete a support instruction](/api-reference/support-instructions#delete-a-support-instruction) | `DELETE /v1/projects/{project_id}/support_instructions/{support_instruction_id}` |
-
 ## [Notes](/api-reference/notes)
 
-Facts that the Public AI Agent of a project's site answers visitors from, such as prices, delivery times and return rules. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note is on the site after the next publish. Two titles have a meaning, for a note that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. `{{site}}` in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has.
+The notes of a project: what its team gives its two AI agents. A note with `replies_only` true is a rule or a fact for the Private AI Drafter, such as the tone, the signature, a policy or when a person answers: the drafter reads every such note on every draft, at once, and visitors never get it. Any other note is a fact that the Public AI Agent of the site answers visitors from, such as prices, delivery times and return rules; the drafter finds it by search too. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note that is not for replies only is on the site after the next publish. Two titles have a meaning, for a note without `replies_only` that a person or an API client writes: the note `support-agent-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the Ask panel, one in each line (at most 8; without it the panel lists the first pages of the docs). A new project starts with both notes, from Revdoku's templates. `{{site}}` in their text is the name of the site. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has.
 
 | Operation | Request |
 | --- | --- |

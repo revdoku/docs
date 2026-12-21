@@ -30,7 +30,7 @@ The page menu beside the title of each page also has **Copy MCP server URL**.
 
 ## What AI agents can read
 
-The MCP server reads only the published pages of your portal. It never reads your [notes](/ask#notes) for the Public AI Agent, support tickets, the internal note of a ticket or the instructions of the Private AI Drafter. A page that you keep off the site is not there either: see [Keep a page off the site](/docs-sites#keep-a-page-off-the-site).
+The MCP server reads only the published pages of your portal. It never reads your [notes](/ask#notes), support tickets or the internal note of a ticket. A page that you keep off the site is not there either: see [Keep a page off the site](/docs-sites#keep-a-page-off-the-site).
 
 Too many requests from one network get `429` with `Retry-After`. **Analytics** shows which AI agents read your docs, and what they search.
 
