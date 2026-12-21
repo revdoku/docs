@@ -71,27 +71,26 @@ Open **Settings** → **Search & Ask**. It has two tabs.
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 
-## Character, rules, starter questions and welcome line
+## Character, rules and starter questions
 
-The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Three notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `soul` is the one place for rules: the agent follows it in every answer. A project has one note of each.
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Two notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `support-agent-soul` is the one place for rules: the agent follows it in every answer. A project has one note of each, and a new project starts with both.
 
 1. Open **Support** → **Public AI Instructions**.
-2. Under the first line, after **Set up:**, select **Character and rules**, **Starter questions** or **Welcome line**. The link opens that note. When the project does not have the note, the link has a plus sign and opens a new note with its title.
+2. Under the first line, after **Set up:**, select **Character and rules** or **Starter questions**. The link opens that note. When the project does not have the note, the link has a plus sign and opens a new note with its title.
 3. Write the text, and select **Save**.
 
 You can also write such a note with **New note**, with exactly the title of the table below.
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |
-| `soul` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
-| `starters` | The questions that the Ask panel shows first | One question in each line, at most 8. The panel shows the first three. Without the note, Revdoku writes the questions from your docs and your notes. |
-| `welcome-line` | The first line of the Ask panel | The first line of the note, at most 200 characters. Without the note, the panel shows its own first line. |
+| `support-agent-soul` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
+| `support-chat-starters` | The questions that the Ask panel shows first | One question in each line, at most 8. The panel shows the first three. `{{site}}` in a question is the name of your project. A new project starts with two general questions in this note. Change them, or delete the note: without it, the panel lists the first pages of your docs. |
 
-The note `starters` has **Generate questions**. It writes new questions from your docs and your notes into the text of the note. Read them, change them, and select **Save**.
+The note `support-chat-starters` has **Generate questions**. It writes new questions from your docs and your notes into the text of the note. Read them, change them, and select **Save**.
 
-A rule in `soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Ask**, and do not rely on it for a legal or a safety promise.
+A rule in `support-agent-soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Ask**, and do not rely on it for a legal or a safety promise.
 
-As every note, these three notes are on your portal after the next publish.
+As every note, these two notes are on your portal after the next publish.
 
 ## Credits
 
