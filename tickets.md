@@ -72,7 +72,7 @@ An instruction is a short rule or fact of your team that the drafter follows: th
 2. Select **New instruction**, and enter a title and the text.
 3. Select **Save**.
 
-Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `soul` of the [Public AI Agent](/ask#character-rules-starter-questions-and-welcome-line). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
+Only the Private AI Drafter reads the instructions. Visitors and the Public AI Agent of your portal never see them. Their number and their length have limits: see [Pricing](https://app.revdoku.com/pricing). To set the tone and the rules of the answers on your portal, use the note `support-agent-soul` of the [Public AI Agent](/ask#character-rules-and-starter-questions). For facts that the Public AI Agent gives to visitors, use [Notes](/ask#notes).
 
 ### Save a reply as an instruction
 
