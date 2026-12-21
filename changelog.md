@@ -2,6 +2,29 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.770 — 2026-12-22
+
+### Added
+
+- Docs pages show Mermaid diagrams. A `mermaid` code block is drawn as its diagram, and a click opens it larger.
+- Visitors can ask about a part of a page: text that they select shows an **Ask** button. Turn it off in **Settings** → **Appearance** → **Tweaks**.
+
+### Improved
+
+- A long code block shows its first lines, with a button for the rest.
+- Lines that each start with a bold label show as a list.
+- The page list of a portal links the support page. When you send visitors to a link or an email address, that page shows it at once.
+- A folder without a start page opens its first page.
+- The last step of the setup has a button for the code of your support widget.
+- Your portals are updated for you. You do not need to publish them again.
+
+### Fixed
+
+- Short code in a table no longer breaks into pieces.
+- A link to a repository file that your portal does not have shows as text, so visitors no longer reach a page that is not found.
+- **Site Index** no longer shows code or tables as the summary of a page.
+- **Esc** closes the Ask panel and the widget also after a click on an answer.
+
 ## 1.0.769 — 2026-12-21
 
 ### Added
