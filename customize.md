@@ -20,7 +20,7 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 | Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The colors: see [Colors](#colors). The icon of the site. |
 | Top announcement | One line at the top of every page, such as news or a sale. |
 | Copy options | The items of the **Copy page** button beside the title of each page, such as **View as Markdown** or **Open in ChatGPT**. |
-| Tweaks | Small additions to your pages, such as **Open images on click in a popup**. |
+| Tweaks | Small additions to your pages: **Open images on click in a popup** and **Show an Ask button on selected text**. |
 
 `layout`, `logo`, `favicon` and `colors` in `docs.json` work too. A setting that you save in the dashboard wins over `docs.json`.
 
