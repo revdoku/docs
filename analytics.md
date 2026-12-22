@@ -19,6 +19,8 @@ A change, such as ↓ 20%, compares completed days only. A period in progress le
 
 Every day and every date in Analytics is in the time zone of your account. You set it in Account Settings.
 
+A day is the smallest unit of Analytics. **Today** and **Yesterday** show the numbers of that day, and the chart shows the 7 days that end on it, with the day marked. The searches and the requests of AI agents in **Activity** show their day, not their time.
+
 ### The stricter bot check of December 2026
 
 Until December 2026, programs that used the name of a browser counted as humans. Since then your **Humans** number is lower and your **Bots** number is higher. The chart marks that day with **Stricter bot check**. A change between a period before that day and a period after it uses the earlier way of counting on both sides, so it still compares like with like. Lists show no change until both periods are after that day.

@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.775 — 2026-12-22
+
+### Improved
+
+- **Analytics** counts by day. **Today** and **Yesterday** show the week that ends on that day, with the day marked, and a search or a visit of an AI agent shows its day. The API answers the same days. See [Analytics](/analytics).
+
 ## 1.0.773 — 2026-12-22
 
 ### Improved
