@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "17.0.0",
+    "version": "17.1.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -392,7 +392,28 @@
               "type": "string",
               "maxLength": 500
             },
-            "description": "Case-insensitive text in the project ID, or in the title or address when the key can see the address."
+            "description": "Case-insensitive text in the project ID, or in the title or address when the key can see the address, or in the tags or the internal note when it can see them."
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30
+            },
+            "description": "Only the projects with this tag. A connection that may not read tags gets no project."
+          },
+          {
+            "name": "include_client_accounts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "True also lists the projects of the client accounts of the agency; account_id of each project names its account. Needs a connection of the agency owner that includes the client accounts, else the answer is 422 INVALID_ARGUMENT."
           },
           {
             "$ref": "#/components/parameters/Limit"
@@ -445,6 +466,12 @@
                         },
                         "status": "active",
                         "archived_at": null,
+                        "tags": [
+                          "demo"
+                        ],
+                        "internal_note": "For the demo on January 3",
+                        "site_updated_at": "2026-10-11T12:10:00.000000Z",
+                        "last_opened_at": null,
                         "storage_bytes": 51840,
                         "files_count": 3,
                         "project_version": "prjrv_example",
@@ -542,6 +569,10 @@
                       },
                       "status": "active",
                       "archived_at": null,
+                      "tags": [],
+                      "internal_note": null,
+                      "site_updated_at": null,
+                      "last_opened_at": null,
                       "storage_bytes": 0,
                       "files_count": 0,
                       "project_version": "prjrv_example",
@@ -652,6 +683,12 @@
                       },
                       "status": "active",
                       "archived_at": null,
+                      "tags": [
+                        "demo"
+                      ],
+                      "internal_note": "For the demo on January 3",
+                      "site_updated_at": "2026-10-11T12:10:00.000000Z",
+                      "last_opened_at": null,
                       "storage_bytes": 51840,
                       "files_count": 3,
                       "project_version": "prjrv_example",
@@ -675,8 +712,8 @@
         "tags": [
           "Projects"
         ],
-        "summary": "Update a project title, description or metadata",
-        "description": "metadata must be a JSON object. It replaces the stored object; {} clears it. Send expected_metadata_version from your last read; a stale value changes nothing and returns PROJECT_METADATA_CONFLICT. Titles are unique among active projects; a used title returns 409 PROJECT_TITLE_TAKEN.",
+        "summary": "Update a project title, description, tags, internal note or metadata",
+        "description": "metadata must be a JSON object. It replaces the stored object; {} clears it. Send expected_metadata_version from your last read; a stale value changes nothing and returns PROJECT_METADATA_CONFLICT. Titles are unique among active projects; a used title returns 409 PROJECT_TITLE_TAKEN. tags and internal_note are the team's own marks: a connection that may not set them gets 403 PROJECT_PERMISSION_DENIED, and nothing changes. Send expected_internal_note with a new internal_note, so a note that somebody wrote in the meantime is not lost.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -3678,6 +3715,220 @@
         }
       }
     },
+    "/v1/projects/{project_id}/tracking_links": {
+      "get": {
+        "operationId": "listTrackingLinks",
+        "tags": [
+          "Publications"
+        ],
+        "summary": "List the tracking links",
+        "description": "Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/AccountId"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/TrackingLinkList"
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "tracking_links": [
+                      {
+                        "id": "tlnk_7Hq2LmV9",
+                        "project_id": "prj_example",
+                        "name": "Demo for Maria",
+                        "code": "k3x9",
+                        "url": "https://acme-orders.revdoku.net/?ref=k3x9",
+                        "opens_count": 3,
+                        "last_opened_at": "2026-12-22T14:14:00.000000Z",
+                        "created_at": "2026-12-22T10:00:00.000000Z",
+                        "updated_at": "2026-12-22T10:00:00.000000Z"
+                      }
+                    ],
+                    "pagination": {
+                      "limit": 50,
+                      "has_more": false,
+                      "next_cursor": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTrackingLink",
+        "tags": [
+          "Publications"
+        ],
+        "summary": "Create a tracking link",
+        "description": "Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 TRACKING_LINK_LIMIT_REACHED). Only the dashboard deletes a link. Never retry it automatically after an unknown result: list the links first.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "tracking_link"
+                      ],
+                      "properties": {
+                        "tracking_link": {
+                          "$ref": "#/components/schemas/TrackingLink"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "tracking_link": {
+                      "id": "tlnk_7Hq2LmV9",
+                      "project_id": "prj_example",
+                      "name": "Demo for Maria",
+                      "code": "k3x9",
+                      "url": "https://acme-orders.revdoku.net/?ref=k3x9",
+                      "opens_count": 0,
+                      "last_opened_at": null,
+                      "created_at": "2026-12-22T10:00:00.000000Z",
+                      "updated_at": "2026-12-22T10:00:00.000000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/tracking_links/{tracking_link_id}": {
+      "patch": {
+        "operationId": "updateTrackingLink",
+        "tags": [
+          "Publications"
+        ],
+        "summary": "Rename a tracking link",
+        "description": "Requires the permission to publish the project. The code and the address stay.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ProjectId"
+          },
+          {
+            "$ref": "#/components/parameters/TrackingLinkId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "tracking_link"
+                      ],
+                      "properties": {
+                        "tracking_link": {
+                          "$ref": "#/components/schemas/TrackingLink"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/v1/account/github/installations": {
       "get": {
         "operationId": "listGithubInstallations",
@@ -4570,6 +4821,7 @@
           "GITHUB_UNAVAILABLE",
           "INSUFFICIENT_CREDITS",
           "INTERNAL_ERROR",
+          "INTERNAL_NOTE_CONFLICT",
           "INVALID_ARGUMENT",
           "INVALID_CHECKSUM",
           "INVALID_SHA256",
@@ -4637,6 +4889,7 @@
           "TICKET_ALREADY_ANSWERED",
           "TICKET_NOTE_CONFLICT",
           "TOOL_REPLACED",
+          "TRACKING_LINK_LIMIT_REACHED",
           "UNAUTHORIZED",
           "UNSUPPORTED_MIME",
           "UPLOAD_RATE_LIMIT_EXCEEDED",
@@ -5359,6 +5612,10 @@
           "description",
           "metadata",
           "archived_at",
+          "tags",
+          "internal_note",
+          "site_updated_at",
+          "last_opened_at",
           "storage_bytes",
           "files_count",
           "created_at",
@@ -5385,7 +5642,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note."
           },
           "metadata": {
             "type": "object",
@@ -5413,6 +5671,39 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects."
+          },
+          "internal_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags."
+          },
+          "site_updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When a person, an AI app or GitHub last put a new version of the site live. A rebuild by Revdoku does not count. Null before the first publish."
+          },
+          "last_opened_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "The newest open of a tracking link of the site. Null while nobody opened one."
           },
           "storage_bytes": {
             "type": "integer",
@@ -5535,7 +5826,28 @@
           },
           "description": {
             "type": "string",
-            "maxLength": 2000
+            "maxLength": 2000,
+            "description": "A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note."
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "maxItems": 5,
+            "description": "At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects."
+          },
+          "internal_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags."
           },
           "metadata": {
             "type": "object",
@@ -5566,7 +5878,36 @@
           },
           "description": {
             "type": "string",
-            "maxLength": 2000
+            "maxLength": 2000,
+            "description": "A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note."
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "maxLength": 30
+            },
+            "maxItems": 5,
+            "description": "At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects."
+          },
+          "internal_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags."
+          },
+          "expected_internal_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "Only with internal_note: the note that you read, or null when the project had no note. When the stored note is another one, the answer is 409 INTERNAL_NOTE_CONFLICT and nothing changes."
           },
           "metadata": {
             "type": "object",
@@ -8676,6 +9017,49 @@
                       "opens",
                       "pages"
                     ]
+                  },
+                  "tracking_links": {
+                    "type": "object",
+                    "description": "The opens of the site's tracking links, and the unlocks of a site with its password. They change no other number.",
+                    "properties": {
+                      "opens": {
+                        "$ref": "#/components/schemas/AnalyticsMetric",
+                        "description": "Opens of all links in the period."
+                      },
+                      "links": {
+                        "type": "array",
+                        "description": "The links, the most opens first.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "opens": {
+                              "$ref": "#/components/schemas/AnalyticsMetric",
+                              "description": "Opens of the link."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "opens"
+                          ]
+                        }
+                      },
+                      "unlocks": {
+                        "$ref": "#/components/schemas/AnalyticsMetric",
+                        "description": "How often a visitor typed the password of the site."
+                      }
+                    },
+                    "required": [
+                      "opens",
+                      "links",
+                      "unlocks"
+                    ]
                   }
                 },
                 "required": [
@@ -8688,7 +9072,8 @@
                   "operating_systems",
                   "outbound_links",
                   "downloads",
-                  "widget_opens"
+                  "widget_opens",
+                  "tracking_links"
                 ],
                 "description": "Null when audience names another audience."
               },
@@ -11101,6 +11486,105 @@
             "type": "string"
           }
         }
+      },
+      "TrackingLink": {
+        "type": "object",
+        "required": [
+          "id",
+          "project_id",
+          "name",
+          "code",
+          "url",
+          "opens_count",
+          "last_opened_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^tlnk_"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The team's name of the link, such as Demo for Maria. Visitors never see it."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^(?=.*[2-9])[a-hjkmnp-z2-9]{4}$",
+            "description": "The ref parameter of the address."
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "The address to send. You can add ?ref=<code> to any page of the site. Null before the first publish."
+          },
+          "opens_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "All opens so far. Robots, link previews and visitors who turned analytics off do not count."
+          },
+          "last_opened_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TrackingLinkList": {
+        "type": "object",
+        "required": [
+          "tracking_links",
+          "pagination"
+        ],
+        "properties": {
+          "tracking_links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackingLink"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        }
+      },
+      "TrackingLinkRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The team's name of the link, such as Demo for Maria. Visitors never see it."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Select another granted account for this request."
+          }
+        }
       }
     },
     "parameters": {
@@ -11195,6 +11679,15 @@
         "schema": {
           "type": "string",
           "pattern": "^note_"
+        }
+      },
+      "TrackingLinkId": {
+        "name": "tracking_link_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^tlnk_"
         }
       }
     },

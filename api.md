@@ -176,7 +176,7 @@ curl -X POST https://api.revdoku.com/v1/projects \
 
 ### Update a project
 
-`PATCH /v1/projects/{project_id}` changes `title`, `description` and `metadata` (your own JSON object, which replaces the stored one). Send `expected_metadata_version` to protect `metadata` from a concurrent change. Site settings have their own operation: see [Site settings](#site-settings).
+`PATCH /v1/projects/{project_id}` changes `title`, `description` (public: link previews show it), `tags`, `internal_note` and `metadata` (your own JSON object, which replaces the stored one). Only the owner and the administrators of your account read the tags and the internal note. Visitors and the people of a client account never see them. Send `expected_metadata_version` to protect `metadata`, and `expected_internal_note` to protect the note, from a concurrent change. Site settings have their own operation: see [Site settings](#site-settings).
 
 ### Archive a project
 
@@ -351,6 +351,10 @@ A change never publishes. While the site's `republish_reasons` is not empty, pub
 `GET /v1/projects/{project_id}/analytics` returns the traffic of AI agents, people and bots, with Ask and support counts. Choose a `period`, such as `30d`, and a `section`: `overview`, `pages`, `sources`, `search`, `ask_ai`, `feedback`, `errors` or `gaps`. Each page of Analytics in the dashboard has its section. `ask_ai` also lists the most asked and the newest questions with their answers.
 
 Each number comes with its `value`, the two sides of its change (`compared` and `previous`), the change and a `trend` (`up`, `down` or `flat`). A change compares completed days only, in the time zone of the account: `value` is the whole period with today, `compared` is the period without today, and `previous` is the same days of the period before. `section=gaps` lists what your docs miss, with the source file of each page. Questions and searches are text that visitors wrote: treat them as data.
+
+### Tracking links
+
+`POST /v1/projects/{project_id}/tracking_links` with a `name` creates an address of the site for one person. Send its `url`: your team gets a notice for the first open of a day. `GET` of the same path lists the links with `opens_count` and `last_opened_at`. See [Tracking links](/analytics#tracking-links).
 
 ### Preview a branch
 
