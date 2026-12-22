@@ -2,6 +2,19 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.771 — 2026-12-22
+
+### Improved
+
+- The support page of your portal has the layout of your docs, with the header, the page list and the footer. A portal gets it at its next publish. See [The support page](/ask#the-support-page).
+- The email field of the contact form says **Enter your email for the reply**.
+- A website scan always writes a note about what your product is, from your start page. It also finds more icons and colors of websites.
+- The Public AI Agent answers questions that spell the name of your product in another way.
+
+### Fixed
+
+- The docs editor keeps your unsaved text when the files of the project refresh.
+
 ## 1.0.770 — 2026-12-22
 
 ### Added
