@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.773 — 2026-12-22
+
+### Improved
+
+- The searches in **Analytics** show only what is known for sure: whether a search found nothing, and whether the visitor asked the AI agent. The **Result** column is gone.
+
 ## 1.0.772 — 2026-12-22
 
 ### Added
