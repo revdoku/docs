@@ -9,7 +9,7 @@ description: "A project is one support portal: its docs, its site and its suppor
 | [List projects](#list-projects) | `GET /v1/projects` |
 | [Create a project](#create-a-project) | `POST /v1/projects` |
 | [Read a project](#read-a-project) | `GET /v1/projects/{project_id}` |
-| [Update a project title, description or metadata](#update-a-project-title-description-or-metadata) | `PATCH /v1/projects/{project_id}` |
+| [Update a project title, description, tags, internal note or metadata](#update-a-project-title-description-tags-internal-note-or-metadata) | `PATCH /v1/projects/{project_id}` |
 | [Archive a project](#archive-a-project) | `POST /v1/projects/{project_id}/archive` |
 | [Unarchive a project](#unarchive-a-project) | `POST /v1/projects/{project_id}/unarchive` |
 
@@ -25,6 +25,8 @@ Lists active projects by default, newest first. Counts and pages cover only proj
 | --- | --- | --- | --- |
 | `status` | string: `active`, `archived`, `all` | no |  |
 | `q` | string | no | Case-insensitive text in the project ID, or in the title or address when the key can see the address. |
+| `tag` | string | no | Only the projects with this tag. A connection that may not read tags gets no project. |
+| `include_client_accounts` | boolean | no | True also lists the projects of the client accounts of the agency; account_id of each project names its account. Needs a connection of the agency owner that includes the client accounts, else the answer is 422 INVALID_ARGUMENT. |
 | `limit` | integer | no |  |
 | `cursor` | string | no | pagination.next_cursor from the previous page. |
 
@@ -43,7 +45,7 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].id` | string |  |
 | `projects[].account_id` | string |  |
 | `projects[].title` | string or null | Project title chosen by people. Defaults to the email username given at creation. Null when unset or when the caller cannot see email.address. |
-| `projects[].description` | string or null |  |
+| `projects[].description` | string or null | A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note. |
 | `projects[].metadata` | object | Your application data. PATCH replaces the whole object. |
 | `projects[].metadata_version` | string | Send as expected_metadata_version on PATCH. Changes only when description or metadata changes. |
 | `projects[].email` | ProjectEmail | The project's email address and whether it can receive and send now. Counts read the email index without reading content. Fields: `address`, `message_count`, `unread_count`, `last_received_at`, `receiving_enabled`, `receiving_blocked_reason`, `sending_enabled`, `sending_blocked_reason`. |
@@ -53,6 +55,10 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].files_count` | integer (int64) | Current files. |
 | `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. Send it as expected_project_version. |
 | `projects[].version_number` | integer |  |
+| `projects[].tags` | array of string or null | The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects. |
+| `projects[].internal_note` | string or null | The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags. |
+| `projects[].site_updated_at` | string (date-time) or null | When a person, an AI app or GitHub last put a new version of the site live. A rebuild by Revdoku does not count. Null before the first publish. |
+| `projects[].last_opened_at` | string (date-time) or null | The newest open of a tracking link of the site. Null while nobody opened one. |
 | `projects[].created_at` | string (date-time) or null |  |
 | `projects[].updated_at` | string (date-time) or null |  |
 | `projects[].dashboard_url` | string (uri) or null | Opens the project for signed-in members. It does not grant access. |
@@ -95,6 +101,10 @@ curl "https://api.revdoku.com/v1/projects" \
         "files_count": 3,
         "project_version": "prjrv_example",
         "version_number": 0,
+        "tags": ["demo"],
+        "internal_note": "For the demo on January 3",
+        "site_updated_at": "2026-10-11T12:10:00.000000Z",
+        "last_opened_at": null,
         "created_at": "2026-10-11T12:00:00.000000Z",
         "updated_at": "2026-10-11T12:05:00.000000Z",
         "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
@@ -121,7 +131,9 @@ Waits until the address can receive email. Every project gets the address suppor
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `title` | string | no | Optional title. Defaults to email.username as given, or to the generated name. A title that another active project uses returns 409 PROJECT_TITLE_TAKEN. |
-| `description` | string | no |  |
+| `description` | string | no | A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note. |
+| `tags` | array of string or null | no | At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects. |
+| `internal_note` | string or null | no | The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags. |
 | `metadata` | object | no | Your own JSON object. A key that starts with publication_, and revdoku_attribution, allow_search_indexing, access_email_allowlist and website_project, are site settings: they answer 422 INVALID_ARGUMENT. Change them with PATCH /v1/projects/{project_id}/site_settings. |
 | `email` | ProjectEmailOptions | no |  |
 | `email.username` | string | no | The project's name, the same name as its site; the address is support@<name>.revdoku.net. Dots and underscores become hyphens; it needs 3 to 63 lowercase letters, digits and single hyphens (fewer than 3 returns EMAIL_NAME_INVALID). Omit to use the title's name or two readable words; blank/null is invalid. Unavailable names return EMAIL_ALREADY_EXISTS. |
@@ -171,6 +183,10 @@ curl -X POST "https://api.revdoku.com/v1/projects" \
       "files_count": 0,
       "project_version": "prjrv_example",
       "version_number": 0,
+      "tags": [],
+      "internal_note": null,
+      "site_updated_at": null,
+      "last_opened_at": null,
       "created_at": "2026-10-11T12:00:00.000000Z",
       "updated_at": "2026-10-11T12:00:00.000000Z",
       "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
@@ -245,6 +261,10 @@ curl "https://api.revdoku.com/v1/projects/prj_example" \
       "files_count": 3,
       "project_version": "prjrv_example",
       "version_number": 0,
+      "tags": ["demo"],
+      "internal_note": "For the demo on January 3",
+      "site_updated_at": "2026-10-11T12:10:00.000000Z",
+      "last_opened_at": null,
       "created_at": "2026-10-11T12:00:00.000000Z",
       "updated_at": "2026-10-11T12:05:00.000000Z",
       "dashboard_url": "https://app.revdoku.com/projects/view?account_id=acct_example&id=prj_example"
@@ -257,11 +277,11 @@ curl "https://api.revdoku.com/v1/projects/prj_example" \
 
 Guide: [Projects](/api#projects)
 
-## Update a project title, description or metadata
+## Update a project title, description, tags, internal note or metadata
 
 `PATCH /v1/projects/{project_id}`
 
-metadata must be a JSON object. It replaces the stored object; {} clears it. Send expected_metadata_version from your last read; a stale value changes nothing and returns PROJECT_METADATA_CONFLICT. Titles are unique among active projects; a used title returns 409 PROJECT_TITLE_TAKEN.
+metadata must be a JSON object. It replaces the stored object; {} clears it. Send expected_metadata_version from your last read; a stale value changes nothing and returns PROJECT_METADATA_CONFLICT. Titles are unique among active projects; a used title returns 409 PROJECT_TITLE_TAKEN. tags and internal_note are the team's own marks: a connection that may not set them gets 403 PROJECT_PERMISSION_DENIED, and nothing changes. Send expected_internal_note with a new internal_note, so a note that somebody wrote in the meantime is not lost.
 
 **Parameters**
 
@@ -274,7 +294,10 @@ metadata must be a JSON object. It replaces the stored object; {} clears it. Sen
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `title` | string or null | no | New title. An empty string or null clears it. A title that another active project uses returns 409 PROJECT_TITLE_TAKEN. |
-| `description` | string | no |  |
+| `description` | string | no | A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note. |
+| `tags` | array of string or null | no | At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects. |
+| `internal_note` | string or null | no | The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags. |
+| `expected_internal_note` | string or null | no | Only with internal_note: the note that you read, or null when the project had no note. When the stored note is another one, the answer is 409 INTERNAL_NOTE_CONFLICT and nothing changes. |
 | `metadata` | object | no | Replaces the whole object. Your own JSON object. A key that starts with publication_, and revdoku_attribution, allow_search_indexing, access_email_allowlist and website_project, are site settings: they answer 422 INVALID_ARGUMENT. Change them with PATCH /v1/projects/{project_id}/site_settings. |
 | `expected_metadata_version` | string | no |  |
 
@@ -284,7 +307,7 @@ metadata must be a JSON object. It replaces the stored object; {} clears it. Sen
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Support"}'
+  -d '{"title": "Support", "tags": ["demo"]}'
 ```
 
 **Response** `200`

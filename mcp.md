@@ -85,7 +85,7 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 | Notes | `project_notes`, `project_website_scan` | Read and change the notes of the project, and scan a website for notes. A note with `replies_only` is for the drafts of replies to tickets only; any other note is a fact that the Public AI Agent of the site tells visitors. |
 | Events | `project_webhook`, `project_events_subscription` | The webhook and live events of a project. |
 | Docs | `project_file_list`, `project_file_read`, `project_file_write` | Read the docs, and change them when the project has no GitHub repository. With a repository, Revdoku only reads it: change the docs there. |
-| Site | `project_publication_get`, `project_publish` | Publish, preview, read analytics and change the site settings. |
+| Site | `project_publication_get`, `project_publish`, `project_tracking_links` | Publish, preview, read analytics, change the site settings, and make a tracking link for each person who gets a demo. |
 | GitHub | `project_github` | Connect a repository and sync it. |
 
 The tools take the parameter names of the REST API and return its resources, so the [API guide](/api) and the [API reference](/api-reference) describe their fields and errors. A tool that covers more than one operation chooses with `action`, such as `project_publish` with `action: "preview"`.
