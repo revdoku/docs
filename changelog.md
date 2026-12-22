@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.772 — 2026-12-22
+
+### Added
+
+- See the browsers, devices and operating systems of the people who read your portal, on the **Sources** page of **Analytics**. See [Analytics](/analytics).
+
+### Improved
+
+- **Humans** in **Analytics** counts only people who open a page in a browser. Programs that use the name of a browser are now under **Bots**, so your **Humans** number can be lower than before. The chart marks the day of the change, and comparisons with earlier periods stay fair.
+- A reader without a known name shows as **Unknown bot** or **Unknown agent**.
+- Opening your portal from the dashboard no longer counts as a visit.
+
+### Fixed
+
+- Visitors see a republished page within minutes.
+
 ## 1.0.771 — 2026-12-22
 
 ### Improved
