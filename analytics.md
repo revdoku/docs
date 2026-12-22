@@ -3,7 +3,9 @@ title: Analytics
 description: See who reads your portal, what they search and ask, and what your docs are missing.
 ---
 
-Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claude, that read your docs for a person), **Humans** (people in a browser) and **Bots** (crawlers that index or train).
+Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claude, that read your docs for a person), **Humans** (people who open a page in a browser) and **Bots** (crawlers that index or train, and other programs that load your web pages).
+
+A program that only borrows the name of a browser counts as a bot. A page that a browser loads ahead of time does not count. A reader without a known name shows as **Unknown bot**, or as **Unknown agent** when it reads your Markdown pages, `llms.txt` or the MCP server.
 
 ## Overview
 
@@ -17,13 +19,17 @@ A change, such as ↓ 20%, compares completed days only. A period in progress le
 
 Every day and every date in Analytics is in the time zone of your account. You set it in Account Settings.
 
+### The stricter bot check of December 2026
+
+Until December 2026, programs that used the name of a browser counted as humans. Since then your **Humans** number is lower and your **Bots** number is higher. The chart marks that day with **Stricter bot check**. A change between a period before that day and a period after it uses the earlier way of counting on both sides, so it still compares like with like. Lists show no change until both periods are after that day.
+
 ## Analytics pages
 
 | Page | What it shows |
 | --- | --- |
 | Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
-| Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers and devices. **Widget opens** counts each time a visitor opens your Ask widget on another website, by page. |
+| Sources | Who reads your portal: AI agents and bots by name, browsers, countries, referrers, devices and operating systems. Browsers, devices and operating systems are separate daily counts, and Revdoku stores none of them with a visitor. **Widget opens** counts each time a visitor opens your Ask widget on another website, by page. |
 | Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. |
 | Ask | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
