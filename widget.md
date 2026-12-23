@@ -8,10 +8,10 @@ The widget shows your portal's Ask panel on your own website. Visitors search yo
 ## Add the widget
 
 1. Open **Settings** → **Widget**.
-2. In step 1, **Your website**, enter each website, one per line. Select **Save**. The pencil changes the list later.
-3. In step 2, **Add this code to your website**, choose **Button at the right**, **Button at the left** or **Bar at the bottom**.
-4. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
-5. Select **Republish** at the top of the page. The widget works when the site is published.
+2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, or a bar at the bottom.
+3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
+
+The widget works at once on every website that has the code. Your portal must be published. A portal that is protected with a password shows no widget on other websites.
 
 The code looks like this:
 
@@ -19,17 +19,34 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-The **Links** group of the page has a link that opens the widget on **Contact us**. After the site is published, **Dedicated page with contact form** there shows the address of the support page of your portal, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
+The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, **Dedicated page with contact form** there shows the address of the support page of your portal, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
 
-## Websites
+## On your docs pages
 
-The widget opens only on the websites that you list, at most 10. The setup after signup saves the website that you entered there, with its subdomains, as the first entry.
+Your docs pages show the same floating button, beside the "Search or ask…" bar at the bottom. To turn the button off or to change its side, use the first line of **Settings** → **Widget**, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
+
+A portal that you published before December 24, 2026 gets the button with its next publish.
+
+**Title**, under **Options**, is the title of the panel on your docs pages and on your website: Support, Questions or Ask.
+
+## Limit the widget to your websites
+
+Without a limit, the widget works on every website that has the code. To allow only some websites:
+
+1. Open **Settings** → **Widget**.
+2. Under **Options**, at **Limit widget to domains**, select the pencil.
+3. Enter each domain, one per line, at most 10. Select **Save**.
+4. Select **Republish** at the top of the page.
+
+To allow every website again, clear the list, save and republish.
 
 | Entry | Matches |
 | --- | --- |
 | `acme.com` | That host only. |
 | `*.acme.com` | `acme.com` and all its subdomains. |
 | `localhost` | Your computer, for testing. |
+
+Your portal always shows its widget. With [your own domain](/guides/custom-domain), such as `docs.acme.com`, the websites of that domain do too: `acme.com` and all its subdomains.
 
 Shared hosts, such as `github.io` or `vercel.app`, cannot have a wildcard: list your own host, such as `acme.github.io`.
 
@@ -70,10 +87,10 @@ The widget sends no request until a visitor uses it. When the pointer reaches it
 On the Agency plan, a portal can have a demo page: a quiet page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
 
 1. Open **Settings** → **Widget**.
-2. Under **Links**, check **Create widget demo page at /widget-demo**.
+2. In the tab **Misc**, check **Create widget demo page at /widget-demo**.
 3. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
 
-The page works without a website in the list, and for a portal without docs pages. No page of your portal links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
+The page also works with a limit, and for a portal without docs pages. No page of your portal links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
 
 To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **General** → **Ref links** shows the demo address of each link.
 

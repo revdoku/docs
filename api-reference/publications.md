@@ -669,9 +669,9 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `ask.widget_answers` | boolean or null | no | The same switch for the floating widget on other websites. Null: on. False: the widget lists topics, and visitors write to a person. |
 | `ask.message` | boolean or null | no | Step 2: a visitor can reach a person (support). Null: on. |
 | `ask.offer` | string: `always`, `second`, `third`, `unhelpful` or null | no | When Contact us shows under an answer: always, from the second or third question, or only after an answer that did not help. Null: always. |
-| `ask.launcher` | string: `bar`, `button_right`, `button_left` or null | no | How a docs page opens Ask: the search bar at the bottom, or a button at the right or the left. Null: bar. |
+| `ask.launcher` | string: `bar`, `button_right`, `button_left` or null | no | The floating button of the widget on the docs pages, beside the search bar at the bottom: `button_right`, `button_left`, or `bar` for the search bar alone. Null: `button_right`. |
 | `ask.title` | string: `Support`, `Questions`, `Ask` or null | no | The title of the Ask panel. Needs a plan with advanced customization. Null: Support. |
-| `ask.widget_websites` | array of string or null | no | The websites that can show the Ask widget: a hostname, *.example.com or localhost. Null or an empty list: no widget. |
+| `ask.widget_websites` | array of string or null | no | Limits the Ask widget to these websites: a hostname, *.example.com or localhost. Null or an empty list: every website. The site itself and the domain of its custom domain always show it. |
 | `ask.widget_demo` | boolean or null | no | true: the next publish creates the unlisted page /widget-demo, which shows the floating widget. Needs the Agency plan. False or null: no page. Without it: 403 SITE_SETTING_UPGRADE_REQUIRED. |
 | `support` | object or null | no | How a visitor reaches a person, as site_settings.support. Null: the default, form with Step 2 on. |
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Another value turns Step 2 on. Null: form. |

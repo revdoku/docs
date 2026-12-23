@@ -312,9 +312,9 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `ask.widget_answers` | boolean or null | no | The AI answers in the widget. |
 | `ask.message` | boolean or null | no | Visitors can reach a person. |
 | `ask.offer` | string or null | no | When **Contact us** shows under an answer. One of `always`, `second`, `third`, `unhelpful`. |
-| `ask.launcher` | string or null | no | How a page opens Ask. One of `bar`, `button_right`, `button_left`. |
+| `ask.launcher` | string or null | no | The floating button on the docs pages, beside the search bar: `button_right` or `button_left`. `bar` is the search bar alone. |
 | `ask.title` | string or null | no | The title of the panel: `Support`, `Questions` or `Ask`. |
-| `ask.widget_websites` | list of strings or null | no | The websites that can show the widget. |
+| `ask.widget_websites` | list of strings or null | no | Only these websites show the widget. Null or an empty list: every website. |
 | `ask.widget_demo` | boolean or null | no | The page `/widget-demo` with the widget. Agency plan. |
 | `navigation` | object or null | no | The links of the header and the footer. A link is `{label, href}`. Paid plans. |
 | `navigation.links` | list of objects or null | no | Header links. |

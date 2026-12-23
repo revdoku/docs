@@ -65,7 +65,7 @@ When you skip both parts, the setup asks for a name and creates an empty project
 2. Paste the code into the HTML of your website, before `</body>`.
 3. Open your website and ask the widget a question.
 
-The widget works on the website that you entered in the setup, with its subdomains. To add another website, enter it in **Settings** → **Widget**, select **Save**, then select **Republish** at the top of the page. On the same page, **Copy as prompt for AI** copies the code with the steps for your AI app. See [Website widget](/widget) for the options.
+The widget works on every website that has the code. In **Settings** → **Widget**, you can limit it to some websites, and **Copy as prompt for AI** copies the code with the steps for your AI app. See [Website widget](/widget) for the options.
 
 ## Connect Claude or ChatGPT
 
