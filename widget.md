@@ -75,7 +75,7 @@ On the Agency plan, a portal can have a demo page: a quiet page with only the fl
 
 The page works without a website in the list, and for a portal without docs pages. No page of your portal links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
 
-To know when a client opens the page, use a [tracking link](/analytics#tracking-links): **Settings** → **Tracking links** shows the demo address of each link.
+To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **General** → **Ref links** shows the demo address of each link.
 
 ## Widget opens
 

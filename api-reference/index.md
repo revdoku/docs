@@ -101,9 +101,9 @@ The site of a project: publish it, make a 24-hour preview, read its status and a
 | [Preview the site](/api-reference/publications#preview-the-site) | `POST /v1/projects/{project_id}/publication/preview` |
 | [List the previews](/api-reference/publications#list-the-previews) | `GET /v1/projects/{project_id}/publication/previews` |
 | [Get the site's analytics](/api-reference/publications#get-the-sites-analytics) | `GET /v1/projects/{project_id}/analytics` |
-| [List the tracking links](/api-reference/publications#list-the-tracking-links) | `GET /v1/projects/{project_id}/tracking_links` |
-| [Create a tracking link](/api-reference/publications#create-a-tracking-link) | `POST /v1/projects/{project_id}/tracking_links` |
-| [Rename a tracking link](/api-reference/publications#rename-a-tracking-link) | `PATCH /v1/projects/{project_id}/tracking_links/{tracking_link_id}` |
+| [List the ref links](/api-reference/publications#list-the-ref-links) | `GET /v1/projects/{project_id}/ref_links` |
+| [Create a ref link](/api-reference/publications#create-a-ref-link) | `POST /v1/projects/{project_id}/ref_links` |
+| [Rename a ref link](/api-reference/publications#rename-a-ref-link) | `PATCH /v1/projects/{project_id}/ref_links/{ref_link_id}` |
 | [Get the site settings](/api-reference/publications#get-the-site-settings) | `GET /v1/projects/{project_id}/site_settings` |
 | [Change the site settings](/api-reference/publications#change-the-site-settings) | `PATCH /v1/projects/{project_id}/site_settings` |
 

@@ -60,7 +60,7 @@ A portal has one primary color for its links and buttons. You can set it in two 
 | Protect with password | One shared password for your visitors. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password). |
 | Unpublish site… | Takes the portal offline. Your files, settings and domain stay. |
 
-**Settings** → **Tracking links** makes an address of your portal for one person, and tells you when it is opened. See [Tracking links](/analytics#tracking-links).
+**Settings** → **General** → **Ref links** makes an address of your portal for one person, and tells you when it is opened. See [Ref links](/analytics#ref-links).
 
 **Settings** → **Misc**:
 
