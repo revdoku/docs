@@ -8,7 +8,7 @@ The docs of a project are Markdown and MDX pages. Revdoku reads plain Markdown a
 
 | Source | Where you change a page | When the portal changes |
 | --- | --- | --- |
-| A GitHub repository | On GitHub, or from your AI app through Revdoku | After each push to the connected branch |
+| A GitHub repository | On GitHub | After each push to the connected branch |
 | Revdoku | In **Docs** in the dashboard, or from your AI app | When you select **Republish** |
 
 ## Connect a GitHub repository
@@ -35,13 +35,15 @@ Without a repository, Revdoku keeps your docs and you edit them in **Docs**.
 
 The menu of a page has **Move…** and **Delete…**. A page shows whether it is on the live site, with **View on site**. The file `docs.json` holds the navigation: edit it the same way.
 
-With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub, or from your AI app through Revdoku (see [MCP](/mcp)).
+With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub. Revdoku only reads the repository.
 
 A website scan writes no docs page. It reads the public pages of your website and writes notes: facts that the Public AI Agent answers from, which are not pages of your portal. **Scan website…** is in **Support** → **Notes**. See [Notes](/ask#notes).
 
 ## Review the live site and suggest changes
 
-Select **Edit** beside **Republish** and choose **Live site** or a preview. The site opens with a yellow toolbar: click any text to change it, or select text to add a comment. **Copy as prompt** copies all your changes as one prompt. Paste it into an AI app that is connected to Revdoku, and the app changes the source pages. You can send the same link to other people, so that they review the site too.
+Select **Edit** beside **Republish** to open the live site in edit mode. The arrow beside **Edit** lists the live site and your previews. The site opens with a yellow toolbar: click any text to change it, or select text to add a comment. **Copy as prompt** copies your changes of the open page as one prompt, and **Copy as prompt (all)** copies those of every page. Paste it into an AI app that is connected to Revdoku, and the app changes the source pages. You can send the same link to other people, so that they review the site too.
+
+An AI app that is connected to Revdoku can give you the link: ask it to open your site in edit mode. Edit in the browser, paste the copied prompt back, and the app changes the source pages. See [Edit in the browser, apply with an agent](/coding-agents#edit-in-the-browser-apply-with-an-agent).
 
 ## What Revdoku publishes
 
