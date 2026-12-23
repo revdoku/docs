@@ -52,7 +52,7 @@ An AI app or your code reads and writes notes too: see [Notes](/api#notes) in th
 
 ## Turn the AI off
 
-You can turn the Public AI Agent off for your portal, for the widget on your website, or for both. In **Settings** → **Search & Ask**, step 1 has a switch for each: **On the docs website** and **In the floating widget**. Republish to use the change.
+You can turn the Public AI Agent off for your portal, for the widget on your website, or for both. In **Settings** → **Search & Ask**, step 1 has a switch for each: **On the docs website** and **In the widget on your website**. Republish to use the change.
 
 With the AI off, the panel shows up to five topics: pages of your docs, then the titles of your notes. A page topic opens its page. A note topic opens **Contact us**, because visitors never see the text of a note. A visitor who types sees the matching pages, and the last row sends the text to your team. A portal without docs and notes opens **Contact us** at once.
 
@@ -66,16 +66,16 @@ To publish a portal without the support page, open **Settings** → **Contact fo
 
 ## Settings
 
-Open **Settings** → **Search & Ask**. It has two tabs.
+Open **Settings** → **Search & Ask** to choose what happens when a visitor asks.
 
-| Tab | Setting | Choices |
-| --- | --- | --- |
-| Workflow | Public AI Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
-| Workflow | Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
-| Workflow | Character, rules and notes › | Opens **Support** → **Notes**, where the note `support-agent-soul` sets the character and the rules of the answers. See below. |
-| Workflow | Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
-| Ask panel layout | Open Ask from | A bar at the bottom of the page, or a button at the right or the left. |
-| Ask panel layout | Title | The title of the Ask panel: Support, Questions or Ask. |
+| Setting | Choices |
+| --- | --- |
+| Public AI Agent | On or off. Off: Ask shows the matching pages and **Contact us**, without AI answers. |
+| Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
+| Character, rules and notes › | Opens **Support** → **Notes**, where the note `support-agent-soul` sets the character and the rules of the answers. See below. |
+| Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
+
+How Ask looks is in **Settings** → **Widget**: the floating button on your docs pages, and the title of the panel. See [Website widget](/widget#on-your-docs-pages).
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 

@@ -2,6 +2,17 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.787 — 2026-12-24
+
+### Added
+
+- Your docs pages show the floating widget beside the "Search or ask…" bar. A portal that is live already gets it with its next publish. Turn it off in **Settings** → **Widget**. See [On your docs pages](/widget#on-your-docs-pages).
+
+### Improved
+
+- Add the widget to any website: paste the code, and it works. You no longer list your websites first. You can still limit the widget to some domains. See [Limit the widget to your websites](/widget#limit-the-widget-to-your-websites).
+- Find everything about how Ask looks in **Settings** → **Widget**, in three tabs: the code with its options, links, and more. **Search & Ask** is one short page about what happens when a visitor asks.
+
 ## 1.0.785 — 2026-12-23
 
 ### Added
