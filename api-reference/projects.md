@@ -58,7 +58,7 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].tags` | array of string or null | The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects. |
 | `projects[].internal_note` | string or null | The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags. |
 | `projects[].site_updated_at` | string (date-time) or null | When a person, an AI app or GitHub last put a new version of the site live. A rebuild by Revdoku does not count. Null before the first publish. |
-| `projects[].last_opened_at` | string (date-time) or null | The newest open of a tracking link of the site. Null while nobody opened one. |
+| `projects[].last_opened_at` | string (date-time) or null | The newest open of a ref link of the site. Null while nobody opened one. |
 | `projects[].created_at` | string (date-time) or null |  |
 | `projects[].updated_at` | string (date-time) or null |  |
 | `projects[].dashboard_url` | string (uri) or null | Opens the project for signed-in members. It does not grant access. |

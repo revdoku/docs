@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "17.4.0",
+    "version": "19.0.0",
     "description": "A project is one support portal: its docs, a site with Ask, and support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://support.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -3715,14 +3715,14 @@
         }
       }
     },
-    "/v1/projects/{project_id}/tracking_links": {
+    "/v1/projects/{project_id}/ref_links": {
       "get": {
-        "operationId": "listTrackingLinks",
+        "operationId": "listRefLinks",
         "tags": [
           "Publications"
         ],
-        "summary": "List the tracking links",
-        "description": "Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources). Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
+        "summary": "List the ref links",
+        "description": "Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources). Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -3754,16 +3754,16 @@
                       "const": true
                     },
                     "data": {
-                      "$ref": "#/components/schemas/TrackingLinkList"
+                      "$ref": "#/components/schemas/RefLinkList"
                     }
                   }
                 },
                 "example": {
                   "success": true,
                   "data": {
-                    "tracking_links": [
+                    "ref_links": [
                       {
-                        "id": "tlnk_7Hq2LmV9",
+                        "id": "rlnk_7Hq2LmV9",
                         "project_id": "prj_example",
                         "name": "Demo for Maria",
                         "code": "k3x9",
@@ -3790,12 +3790,12 @@
         }
       },
       "post": {
-        "operationId": "createTrackingLink",
+        "operationId": "createRefLink",
         "tags": [
           "Publications"
         ],
-        "summary": "Create a tracking link",
-        "description": "Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 TRACKING_LINK_LIMIT_REACHED). Only the dashboard deletes a link. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
+        "summary": "Create a ref link",
+        "description": "Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -3806,7 +3806,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TrackingLinkRequest"
+                "$ref": "#/components/schemas/RefLinkRequest"
               }
             }
           }
@@ -3830,11 +3830,11 @@
                     "data": {
                       "type": "object",
                       "required": [
-                        "tracking_link"
+                        "ref_link"
                       ],
                       "properties": {
-                        "tracking_link": {
-                          "$ref": "#/components/schemas/TrackingLink"
+                        "ref_link": {
+                          "$ref": "#/components/schemas/RefLink"
                         }
                       }
                     }
@@ -3843,8 +3843,8 @@
                 "example": {
                   "success": true,
                   "data": {
-                    "tracking_link": {
-                      "id": "tlnk_7Hq2LmV9",
+                    "ref_link": {
+                      "id": "rlnk_7Hq2LmV9",
                       "project_id": "prj_example",
                       "name": "Demo for Maria",
                       "code": "k3x9",
@@ -3865,20 +3865,20 @@
         }
       }
     },
-    "/v1/projects/{project_id}/tracking_links/{tracking_link_id}": {
+    "/v1/projects/{project_id}/ref_links/{ref_link_id}": {
       "patch": {
-        "operationId": "updateTrackingLink",
+        "operationId": "updateRefLink",
         "tags": [
           "Publications"
         ],
-        "summary": "Rename a tracking link",
-        "description": "Requires the permission to publish the project. The code and the address stay. Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
+        "summary": "Rename a ref link",
+        "description": "Requires the permission to publish the project. The code and the address stay. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
           },
           {
-            "$ref": "#/components/parameters/TrackingLinkId"
+            "$ref": "#/components/parameters/RefLinkId"
           }
         ],
         "requestBody": {
@@ -3886,7 +3886,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TrackingLinkRequest"
+                "$ref": "#/components/schemas/RefLinkRequest"
               }
             }
           }
@@ -3910,11 +3910,11 @@
                     "data": {
                       "type": "object",
                       "required": [
-                        "tracking_link"
+                        "ref_link"
                       ],
                       "properties": {
-                        "tracking_link": {
-                          "$ref": "#/components/schemas/TrackingLink"
+                        "ref_link": {
+                          "$ref": "#/components/schemas/RefLink"
                         }
                       }
                     }
@@ -4889,8 +4889,8 @@
           "TICKET_ALREADY_ANSWERED",
           "TICKET_NOTE_CONFLICT",
           "TOOL_REPLACED",
-          "TRACKING_LINKS_UPGRADE_REQUIRED",
-          "TRACKING_LINK_LIMIT_REACHED",
+          "REF_LINKS_UPGRADE_REQUIRED",
+          "REF_LINK_LIMIT_REACHED",
           "UNAUTHORIZED",
           "UNSUPPORTED_MIME",
           "UPLOAD_RATE_LIMIT_EXCEEDED",
@@ -5704,7 +5704,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "The newest open of a tracking link of the site. Null while nobody opened one."
+            "description": "The newest open of a ref link of the site. Null while nobody opened one."
           },
           "storage_bytes": {
             "type": "integer",
@@ -8890,17 +8890,32 @@
                   },
                   "referrers": {
                     "type": "array",
-                    "description": "Where people come from: the top websites and the top AI apps.",
+                    "description": "Where people come from: websites, AI apps, ref links and unlocks with the password of the site, in one list by views. A visit from outside counts once: a visit with a ref link counts under the link, not under the website where the person clicked it.",
                     "items": {
                       "type": "object",
                       "properties": {
                         "referrer": {
                           "type": "string",
-                          "description": "The host of a website, the name of an AI app such as ChatGPT, or Direct / unknown. Google AI (UK) is a click in an AI answer of Google: Google marks these clicks for users in the United Kingdom only."
+                          "description": "The host of a website, the name of an AI app such as ChatGPT, ref:<code>:<name> for a ref link, access:password for a person who typed the password of the site, or Direct / unknown. Google AI (UK) is a click in an AI answer of Google: Google marks these clicks for users in the United Kingdom only."
                         },
-                        "ai": {
-                          "type": "boolean",
-                          "description": "True when the person clicked a link in an AI app or in an AI answer of Google."
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "direct",
+                            "website",
+                            "ai_app",
+                            "ref_link",
+                            "password"
+                          ],
+                          "description": "What the referrer is. direct: the browser named no website."
+                        },
+                        "ref_link_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "pattern": "^rlnk_",
+                          "description": "The ref link. Null for another kind, and for a link that was deleted: its earlier opens stay in the list."
                         },
                         "views": {
                           "$ref": "#/components/schemas/AnalyticsMetric",
@@ -8909,7 +8924,8 @@
                       },
                       "required": [
                         "referrer",
-                        "ai",
+                        "kind",
+                        "ref_link_id",
                         "views"
                       ]
                     }
@@ -9024,49 +9040,6 @@
                       "opens",
                       "pages"
                     ]
-                  },
-                  "tracking_links": {
-                    "type": "object",
-                    "description": "The opens of the site's tracking links, and the unlocks of a site with its password. They change no other number.",
-                    "properties": {
-                      "opens": {
-                        "$ref": "#/components/schemas/AnalyticsMetric",
-                        "description": "Opens of all links in the period."
-                      },
-                      "links": {
-                        "type": "array",
-                        "description": "The links, the most opens first.",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "id": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "opens": {
-                              "$ref": "#/components/schemas/AnalyticsMetric",
-                              "description": "Opens of the link."
-                            }
-                          },
-                          "required": [
-                            "id",
-                            "name",
-                            "opens"
-                          ]
-                        }
-                      },
-                      "unlocks": {
-                        "$ref": "#/components/schemas/AnalyticsMetric",
-                        "description": "How often a visitor typed the password of the site."
-                      }
-                    },
-                    "required": [
-                      "opens",
-                      "links",
-                      "unlocks"
-                    ]
                   }
                 },
                 "required": [
@@ -9079,8 +9052,7 @@
                   "operating_systems",
                   "outbound_links",
                   "downloads",
-                  "widget_opens",
-                  "tracking_links"
+                  "widget_opens"
                 ],
                 "description": "Null when audience names another audience."
               },
@@ -10049,6 +10021,7 @@
           "primary_color",
           "primary_color_dark",
           "announcement",
+          "show_announcement",
           "redirects",
           "headers",
           "analytics"
@@ -10361,7 +10334,14 @@
             ],
             "minLength": 1,
             "maxLength": 300,
-            "description": "One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none."
+            "description": "One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it."
+          },
+          "show_announcement": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "False: the next publish builds the pages without the announcement, and its text stays saved. Null: the site shows it."
           },
           "redirects": {
             "type": [
@@ -10764,7 +10744,14 @@
             ],
             "minLength": 1,
             "maxLength": 300,
-            "description": "One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none."
+            "description": "One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it."
+          },
+          "show_announcement": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "False: the next publish builds the pages without the announcement, and its text stays saved. Null: the site shows it."
           },
           "redirects": {
             "type": [
@@ -11521,7 +11508,7 @@
           }
         }
       },
-      "TrackingLink": {
+      "RefLink": {
         "type": "object",
         "required": [
           "id",
@@ -11538,7 +11525,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^tlnk_"
+            "pattern": "^rlnk_"
           },
           "project_id": {
             "type": "string"
@@ -11583,17 +11570,17 @@
           }
         }
       },
-      "TrackingLinkList": {
+      "RefLinkList": {
         "type": "object",
         "required": [
-          "tracking_links",
+          "ref_links",
           "pagination"
         ],
         "properties": {
-          "tracking_links": {
+          "ref_links": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/TrackingLink"
+              "$ref": "#/components/schemas/RefLink"
             }
           },
           "pagination": {
@@ -11601,7 +11588,7 @@
           }
         }
       },
-      "TrackingLinkRequest": {
+      "RefLinkRequest": {
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -11715,13 +11702,13 @@
           "pattern": "^note_"
         }
       },
-      "TrackingLinkId": {
-        "name": "tracking_link_id",
+      "RefLinkId": {
+        "name": "ref_link_id",
         "in": "path",
         "required": true,
         "schema": {
           "type": "string",
-          "pattern": "^tlnk_"
+          "pattern": "^rlnk_"
         }
       }
     },
