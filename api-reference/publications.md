@@ -468,8 +468,8 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 | `tracking_links[].id` | string |  |
 | `tracking_links[].project_id` | string |  |
 | `tracking_links[].name` | string | The team's name of the link, such as Demo for Maria. Visitors never see it. |
-| `tracking_links[].code` | string | The ref parameter of the address. |
-| `tracking_links[].url` | string (uri) or null | The address to send. You can add ?ref=<code> to any page of the site. Null before the first publish. |
+| `tracking_links[].code` | string | The r parameter of the address. |
+| `tracking_links[].url` | string (uri) or null | The address to send. You can add ?r=<code> to any page of the site. Null while the site is not live. |
 | `tracking_links[].opens_count` | integer | All opens so far. Robots, link previews and visitors who turned analytics off do not count. |
 | `tracking_links[].last_opened_at` | string (date-time) or null |  |
 | `tracking_links[].created_at` | string (date-time) |  |
@@ -488,7 +488,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
         "project_id": "prj_example",
         "name": "Demo for Maria",
         "code": "k3x9",
-        "url": "https://acme-orders.revdoku.net/?ref=k3x9",
+        "url": "https://acme-orders.revdoku.net/?r=k3x9",
         "opens_count": 3,
         "last_opened_at": "2026-12-22T14:14:00.000000Z",
         "created_at": "2026-12-22T10:00:00.000000Z",
@@ -552,7 +552,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
       "project_id": "prj_example",
       "name": "Demo for Maria",
       "code": "k3x9",
-      "url": "https://acme-orders.revdoku.net/?ref=k3x9",
+      "url": "https://acme-orders.revdoku.net/?r=k3x9",
       "opens_count": 0,
       "last_opened_at": null,
       "created_at": "2026-12-22T10:00:00.000000Z",

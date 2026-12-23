@@ -41,13 +41,13 @@ The buttons above a page turn each audience on or off. **CSV** downloads a table
 
 ## Tracking links
 
-A tracking link is an address of your portal for one person or one place, such as `https://acme.revdoku.net/?ref=k3x9`. Use it to see that somebody opened a demo that you sent.
+A tracking link is an address of your portal for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent.
 
 1. In **Settings** → **Tracking links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
-2. Copy the address and send it. You can add the same `?ref=` code to any page of the portal.
+2. Copy the address and send it. You can add the same `?r=` code to any page of the portal.
 3. You get a notice for the first open of each day. **Settings** → **Tracking links** shows all opens and the last one, and **Analytics** → **Sources** shows the opens by day.
 
-A tracking link gives no access: a [portal with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a portal you also get a notice when a visitor types the password. Bots, link previews and visitors with Do Not Track or Global Privacy Control do not count as opens. The Privacy page of your portal tells visitors about tracking links.
+A tracking link gives no access: a [portal with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a portal you also get a notice when a visitor types the password. Bots, link previews and visitors with Do Not Track or Global Privacy Control do not count as opens. With a link, Revdoku keeps the number of opens for each day and the time of the last open. It keeps no IP address, country or browser. A link that you name after a person shows when that person opened it, so treat it as personal data. The Privacy page of your portal tells visitors about tracking links.
 
 ## Find what your docs miss
 
