@@ -92,7 +92,7 @@ AI apps connect to `<portal>/mcp`. See [Docs for AI agents](/ai-agents).
 
 ## 7. Read a support ticket
 
-Open your portal, select **Support** in the header and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the messages of the newest one.
+Open your portal, select **Contact Us** in the header and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the messages of the newest one.
 
 ```sh
 curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/tickets?status=open&limit=5" \

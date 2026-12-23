@@ -31,10 +31,10 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 | On this site | What it is |
 | --- | --- |
 | **Search or ask** in the header | The search of every page, and the [Public AI Agent](/ask), which answers from these pages. |
-| **Support** in the header | The contact form. Each request becomes a [support ticket](/tickets), and our team answers it by email. |
+| **Contact Us** in the header | The contact form. Each request becomes a [support ticket](/tickets), and our team answers it by email. |
 | **Copy page** beside each title | The page as Markdown, and links that open it in ChatGPT or Claude. |
 | The links for AI agents at the bottom of each page | An MCP server, `llms.txt` and a Markdown copy of each page. See [Docs for AI agents](/ai-agents). |
-| The address `support.revdoku.com` | Our [own domain](/guides/custom-domain). Without it, the site has a `revdoku.net` address. |
+| The address `docs.revdoku.com` | Our [own domain](/guides/custom-domain). Without it, the site has a `revdoku.net` address. |
 
 ## What we learn from it
 
@@ -42,7 +42,7 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 
 ## Publish your own docs
 
-You need a GitHub repository with your docs, or your company's website. The setup takes about ten minutes. [Set up your portal](/get-started) has the steps.
+You need a GitHub repository with your docs, or your company's website. The setup takes about ten minutes. [Getting started](/get-started) has the steps.
 
 <Card title="Publish your docs like this" href="https://app.revdoku.com/users/sign_up?utm_source=support.revdoku.com&utm_medium=docs&utm_campaign=how-this-site-works">
   Start a 30-day free trial: sign up, enter your website and connect your GitHub repository. You need no card.

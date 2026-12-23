@@ -60,7 +60,7 @@ Your docs are at the root of the portal.
 | `/llms.txt` and `/mcp` | Your docs for AI agents. See [Docs for AI agents](/ai-agents). |
 | `/contact-support/` | The support page: the Public AI Agent as a page of its own. See [The support page](/ask#the-support-page). |
 
-Every page has **Search or ask** and, when your portal has a way to reach your team, a **Support** button in the header.
+Every page has **Search or ask** and, when your portal has a way to reach your team, a **Contact Us** button in the header.
 
 ## Projects in the API
 
