@@ -1,49 +1,52 @@
 ---
 title: Revdoku documentation
 sidebarTitle: Introduction
-description: Revdoku publishes your documentation as a website loved by AI agents and humans, with AI search and answers, built-in analytics and a simple customer support desk.
+description: Publish your docs as a website and a widget, with search, AI chat and private support tickets.
 ---
 
-Update the content from GitHub, Claude or ChatGPT. Visitors and AI agents search your docs and get AI answers, analytics show what they read and ask, and the requests that need a person go to your support desk. In these docs the website of a project is called your portal.
+Revdoku publishes your docs as a website and as a widget on your own website. Both have search, AI chat and private support tickets. It is made for small teams and one-person companies. In these docs, the website of a project is called your portal.
 
 <CardGroup cols={3}>
-  <Card title="Set up your portal" href="/get-started">
+  <Card title="Getting started" href="/get-started">
     Sign up, set up the support widget and publish your docs in about ten minutes.
   </Card>
-  <Card title="What is a project" href="/what-is-a-project">
-    The parts of a portal and how a visitor gets help.
+  <Card title="Connect Claude or ChatGPT" href="/mcp">
+    Manage your docs, tickets and analytics from your favorite AI app, with the Revdoku MCP server.
   </Card>
   <Card title="API quickstart" href="/quickstart">
     Publish your portal and answer tickets from code, with the REST API.
   </Card>
 </CardGroup>
 
-## Website and widget
+## Documentation website
 
 | Feature | What it does |
 | --- | --- |
-| [Docs from GitHub](/docs-sites) | Connect the GitHub repository with your docs, and every push publishes the site. Plain Markdown, Mintlify, MkDocs and Docusaurus work, and other formats publish their Markdown pages. |
-| [Updates from Claude or ChatGPT](/mcp) | Connect Claude or ChatGPT and ask it to update your docs. Preview the changes, or publish them. |
-| [AI search and answers](/ask) | Visitors search your docs or ask questions, and the Public AI Agent answers from your pages and your notes. This works on the site and in the [widget](/widget) on your own website. |
+| [Simple or complex docs](/docs-sites#what-revdoku-publishes) | Plain Markdown, Mintlify, MkDocs and Docusaurus work. Other formats publish their Markdown pages. |
+| [GitHub integration](/docs-sites#connect-a-github-repository) | Connect the repository with your docs, and every push updates the website. |
+| [Search and Ask](/ask) | Humans and AI agents search your docs, get answers and rate them. This is included. |
 | [Docs for AI agents](/ai-agents) | An MCP server, `llms.txt` and the Markdown of each page, so that AI apps read your docs too. |
-| [Analytics](/analytics) | The searches, the AI chats and the pages that AI agents and humans read. |
+| [Analytics](/analytics) | Who uses your docs and your widget: visits, searches and AI chats. |
 
-## Support desk
+## Support widget and tickets
 
 | Feature | What it does |
 | --- | --- |
-| [Support requests](/tickets) | Visitors send a request from the site or the widget. You get a notification for each new request and each update. |
-| [AI reply drafts](/tickets#the-private-ai-drafter) | **Generate reply** writes a draft from your docs in seconds. You edit it and send it. |
-| [Private replies](/tickets#answer-a-ticket) | Your reply goes by email, only to the visitor who asked. |
-| [Support email address](/tickets) | An email to `support@<name>.revdoku.net` becomes a request. |
+| [Widget for your website](/widget) | A small button on your app or your main website. Visitors search your docs, get answers or contact you. |
+| [Answers from your docs and your website](/ask#notes) | The AI answers from your docs, and from notes that Revdoku writes from your website. |
+| [Private support tickets](/tickets) | When the AI cannot answer, the visitor creates a ticket. You get a notification for each new request. |
+| [AI reply drafts](/tickets#the-private-ai-drafter) | **Generate reply** writes a draft from your docs in seconds. You edit it and send it by email. |
+| [Email inbox](/tickets#support-email) | An email to `support@<name>.revdoku.net` becomes a ticket too. |
 
 ## Choose how to work
 
 | Use | For | Start here |
 | --- | --- | --- |
 | Dashboard | Setting up the portal, editing docs and answering tickets | [Open the dashboard](https://app.revdoku.com/projects) |
-| AI app | Managing portals, docs and tickets from ChatGPT, Claude or Codex | [MCP](/mcp) |
-| REST API | Automation in any language | [API quickstart](/quickstart) |
+| AI app | Managing portals, docs and tickets from Claude, ChatGPT or Codex | [Connect an AI app](/mcp) and the [MCP tools](/mcp-tools) |
+| REST API | Automation in any language | [API quickstart](/quickstart) and the [API reference](/api-reference) |
+
+To learn how the parts fit together, read [What is a project](/what-is-a-project).
 
 ## Get help
 

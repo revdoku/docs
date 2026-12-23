@@ -45,7 +45,7 @@ A portal has one primary color for its links and buttons. You can set it in two 
 
 - With **Use custom links instead of docs.json** off, the links come from `navbar` and `footer` in your `docs.json`.
 - Turn the switch on to edit them in the dashboard. The **Header** tab has the links and one button, such as **Sign up**. The **Footer** tab has up to 4 columns of links. Drag a row to change the order.
-- Revdoku adds the **Support** button to the header itself.
+- Revdoku adds the **Contact Us** button to the header itself.
 
 ## General settings
 
@@ -65,7 +65,7 @@ A portal has one primary color for its links and buttons. You can set it in two 
 | --- | --- |
 | Hide this site from search engines | Asks search engines not to list your portal. The dashboard asks you first. |
 | Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It is off while the site is hidden from search engines. |
-| Show Revdoku badge | The small "published with Revdoku" link. |
+| Show Revdoku badge | The small "powered by Revdoku" link. |
 
 ## From code
 

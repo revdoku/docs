@@ -1,12 +1,17 @@
 ---
-title: MCP server
+title: Connect an AI app with MCP
 sidebarTitle: Connect an AI app
-description: Connect ChatGPT, Claude, Codex or another AI app to Revdoku at mcp.revdoku.com, to publish portals, edit docs and answer tickets.
+description: Connect Claude, ChatGPT, Codex or another AI app to mcp.revdoku.com, and manage your docs, tickets and analytics from it.
 ---
 
-The Revdoku MCP server lets an AI app work with your account: publish your portal, edit your docs, write notes for the Public AI Agent, read your analytics and answer support tickets. Its address is `https://mcp.revdoku.com`. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
+MCP is a standard that gives an AI app tools. With the Revdoku MCP server, you manage everything from your favorite AI app: publish your portal, edit your docs, write notes for the Public AI Agent, read your analytics and answer support tickets. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
 
-This server manages your account. To give AI apps your public docs, use the MCP server of your portal instead: see [Docs for AI agents](/ai-agents).
+Revdoku has two kinds of MCP server:
+
+| Server | Address | Sign-in | Use it to |
+| --- | --- | --- | --- |
+| Revdoku MCP | `https://mcp.revdoku.com` | Yes | Manage your account. This page and [MCP tools](/mcp-tools) are about it. |
+| The MCP server of your portal | `<portal>/mcp`, such as `https://acme.revdoku.net/mcp` | No | Give your public docs to AI apps. It only reads. See [Docs for AI agents](/ai-agents). |
 
 ## Connect your AI app
 
@@ -88,7 +93,7 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 | Site | `project_publication_get`, `project_publish`, `project_ref_links` | Publish, preview, read analytics, change the site settings, and make a ref link for each person who gets a demo. |
 | GitHub | `project_github` | Connect a repository and sync it. |
 
-The tools take the parameter names of the REST API and return its resources, so the [API guide](/api) and the [API reference](/api-reference) describe their fields and errors. A tool that covers more than one operation chooses with `action`, such as `project_publish` with `action: "preview"`.
+[MCP tools](/mcp-tools) lists every tool with its actions and arguments. The tools take the parameter names of the REST API and return its resources, so the [API guide](/api) and the [API reference](/api-reference) describe their fields and errors. A tool that covers more than one operation chooses with `action`, such as `project_publish` with `action: "preview"`.
 
 ## Good to know
 

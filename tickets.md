@@ -9,7 +9,7 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 
 | Channel | How it works |
 | --- | --- |
-| Contact form | **Contact us** in Ask, the **Support** button in the header of your portal, and the [website widget](/widget). The visitor enters an email address and a message. |
+| Contact form | **Contact us** in Ask, the **Contact Us** button in the header of your portal, and the [website widget](/widget). The visitor enters an email address and a message. |
 | Email | An email to your support address, such as `support@acme.revdoku.net`. |
 | Forwarded email | A member of your team forwards a customer's email to the support address. The ticket is from the customer. |
 | Created by your team | A member of your team enters a request that came another way, such as a phone call. See [Create a ticket](#create-a-ticket). |
@@ -18,7 +18,7 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Contact form
 
-**Settings** → **Contact form** chooses what a visitor sees after **Support** or **Contact us**. The page shows a preview of each choice.
+**Settings** → **Contact form** chooses what a visitor sees after **Contact us**. The page shows a preview of each choice.
 
 | When a visitor asks for a person, show | What the visitor sees |
 | --- | --- |
@@ -26,7 +26,7 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 | Contact form and email | The form, and your support address on every page. |
 | Email address only | Your support address. |
 | Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
-| Nothing | No **Contact us** and no **Support** button. |
+| Nothing | No **Contact us**, and no button in the header. |
 
 A change shows on your portal after the next publish. Select **Republish** at the top of the page.
 
