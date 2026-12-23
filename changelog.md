@@ -2,6 +2,20 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.783 — 2026-12-23
+
+### Added
+
+- See the people who come to your portal from an AI app, such as ChatGPT, Claude or an AI answer of Google. The **Referrers** of **Sources** in **Analytics** mark them with **AI**.
+- Get one notice and one email in a month when only a small part of your credits is left.
+
+### Improved
+
+- The tags and the internal note of a project are beside its name. Select one of them to change it there. Point at the note to read all of it.
+- **Subscription** shows how many AI answers your credits are. See [Pricing](https://app.revdoku.com/pricing).
+- Each message from the contact form opens its own ticket.
+- The first sign-in with Google or GitHub to an account that you have already asks for a code from your email.
+
 ## 1.0.781 — 2026-12-23
 
 ### Improved
