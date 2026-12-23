@@ -16,7 +16,7 @@
   },
   "navigation": {
     "groups": [
-      { "group": "Get started", "pages": ["index", "what-is-a-project", "get-started", "how-this-site-works"] },
+      { "group": "Get started", "pages": ["index", "get-started", "what-is-a-project", "how-this-site-works"] },
       {
         "group": "Your portal",
         "pages": [
@@ -49,7 +49,7 @@
           "api-reference/github"
         ]
       },
-      { "group": "MCP", "pages": ["mcp"] },
+      { "group": "MCP", "pages": ["mcp", "mcp-tools"] },
       { "group": "Resources", "pages": ["support", "changelog"] }
     ]
   },

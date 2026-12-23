@@ -1,6 +1,6 @@
 # Revdoku documentation
 
-This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [support.revdoku.com](https://support.revdoku.com/):
+This repository is the one source of the [Revdoku](https://revdoku.com) documentation at [docs.revdoku.com](https://docs.revdoku.com/):
 the guides, the API reference and the MCP guide. No other repository has a copy to edit.
 Revdoku publishes this repository as a docs site. Each push to `main` publishes the site again.
 A preview of another branch is made on request (the menu beside **Republish** in the dashboard) and lasts 24 hours.
@@ -12,7 +12,8 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `docs.json` | Navigation, header, footer, page menu and redirects, in the Mintlify `docs.json` format. | Here |
 | `index.mdx`, `what-is-a-project.md`, `get-started.md`, `how-this-site-works.md` | Get started. `how-this-site-works.md` says how this site is made; the header links it. | Here |
 | `docs-sites.md`, `ask.md`, `tickets.md`, `widget.md`, `customize.md`, `guides/custom-domain.md`, `analytics.md`, `ai-agents.md`, `guides/ask-security-check.md` | Guides for the owner of a portal. | Here |
-| `quickstart.md`, `api.md`, `guides/authentication.md`, `guides/email-events.md`, `coding-agents.md`, `mcp.md`, `support.md` | Guides for developers, MCP and support. | Here |
+| `quickstart.md`, `api.md`, `guides/authentication.md`, `guides/email-events.md`, `coding-agents.md`, `support.md` | Guides for developers and support. | Here |
+| `mcp.md`, `mcp-tools.md` | The MCP section: how to connect an AI app, and every tool with its actions and arguments. | Here |
 | `changelog.md` | The public changelog. It starts with an H1 and has no front matter, because the release check reads that format. It is high level only: what a person can do now, never how Revdoku works. Add the entry of a release after the release is live. | Here |
 | `openapi.json` | The OpenAPI document of the Revdoku API. The API playground and the reference read it. | Here |
 | `api-reference/` | One page for each resource of the API, and `index.md` with every operation. | Here |
@@ -20,7 +21,7 @@ A preview of another branch is made on request (the menu beside **Republish** in
 ## Every file is edited here
 
 This repository is separate from the Revdoku application. Nothing copies files into it or generates them: edit every page here, also `openapi.json` and `api-reference/`.
-When the API changes, update `openapi.json`, the page of each changed resource in `api-reference/` and the guides that show it, in one pull request.
+When the API changes, update `openapi.json`, the page of each changed resource in `api-reference/`, the tool in `mcp-tools.md` and the guides that show it, in one pull request.
 
 ## Edit a page
 

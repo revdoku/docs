@@ -13,7 +13,7 @@ Every page of your portal has **Search or ask**. A visitor types a question, see
 3. The answer shows its sources and asks "Was this helpful?".
 4. When the answer does not help, the visitor selects **Contact us**, enters an email address and sends the message. A No vote opens the same form. The message becomes a [support ticket](/tickets).
 
-Each code block of a page also has **Ask about this code**. The **Support** button in the header of every page opens **Contact us** at once.
+Each code block of a page also has **Ask about this code**. The **Contact Us** button in the header of every page opens the contact form at once.
 
 ## What the AI reads
 
