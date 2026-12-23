@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.781 — 2026-12-23
+
+### Improved
+
+- Only the owner and the administrators of an account can change its settings, such as the name and the time zone. Other members still see them.
+- Improve account security.
+
 ## 1.0.777 — 2026-12-22
 
 ### Added
