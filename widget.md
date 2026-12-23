@@ -1,9 +1,9 @@
 ---
 title: Website widget
-description: Add Ask and the contact form to your own website with one line of code.
+description: Add the chat and the contact form to your own website with one line of code.
 ---
 
-The widget shows your portal's Ask panel on your own website. Visitors search your docs, ask the Public AI Agent and contact your team without leaving your website.
+The widget shows the chat of your docs website on your own website. Visitors search your docs, chat with the Public AI Agent and contact your team without leaving your own website.
 
 ## Add the widget
 
@@ -11,7 +11,7 @@ The widget shows your portal's Ask panel on your own website. Visitors search yo
 2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, or a bar at the bottom.
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
-The widget works at once on every website that has the code. Your portal must be published. A portal that is protected with a password shows no widget on other websites.
+The widget works at once on every website that has the code. Your docs website must be published. A docs website that is protected with a password shows no widget on other websites.
 
 The code looks like this:
 
@@ -19,15 +19,15 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, **Dedicated page with contact form** there shows the address of the support page of your portal, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/ask#the-support-page).
+The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, **Dedicated page with contact form** there shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
 
 ## On your docs pages
 
-Your docs pages show the same floating button, beside the "Search or ask…" bar at the bottom. To turn the button off or to change its side, use the first line of **Settings** → **Widget**, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
+Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn the button off or to change its side, use the first line of **Settings** → **Widget**, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
 
-A portal that you published before December 24, 2026 gets the button with its next publish.
+A docs website that you published before December 24, 2026 gets the button with its next publish.
 
-**Title**, under **Options**, is the title of the panel on your docs pages and on your website: Support, Questions or Ask.
+**Title**, under **Options**, is the title of the panel on your docs pages and on your own website: Support, Questions or Ask.
 
 ## Limit the widget to your websites
 
@@ -46,7 +46,7 @@ To allow every website again, clear the list, save and republish.
 | `*.acme.com` | `acme.com` and all its subdomains. |
 | `localhost` | Your computer, for testing. |
 
-Your portal always shows its widget. With [your own domain](/guides/custom-domain), such as `docs.acme.com`, the websites of that domain do too: `acme.com` and all its subdomains.
+Your docs website always shows its widget. With [your own domain](/guides/custom-domain), such as `docs.acme.com`, the websites of that domain do too: `acme.com` and all its subdomains.
 
 Shared hosts, such as `github.io` or `vercel.app`, cannot have a wildcard: list your own host, such as `acme.github.io`.
 
@@ -54,20 +54,20 @@ Shared hosts, such as `github.io` or `vercel.app`, cannot have a wildcard: list 
 
 | Attribute | Value |
 | --- | --- |
-| `data-site` | The address of your portal. Required. |
-| `data-color` | The color of the button, such as `#2563eb`. The code that the dashboard gives you has your portal's color. |
+| `data-site` | The address of your docs website. Required. |
+| `data-color` | The color of the button, such as `#2563eb`. The code that the dashboard gives you has the color of your docs website. |
 | `data-position="left"` | The button at the bottom left, in place of the bottom right. |
-| `data-launcher="bar"` | A "Search or ask…" bar at the bottom of the page, in place of a button. |
+| `data-launcher="bar"` | A "Search or chat…" bar at the bottom of the page, in place of a button. |
 
 ## Open the widget from your own button
 
-The widget adds `window.RevdokuAsk` to your page:
+The widget adds `window.RevdokuChat` to your page:
 
 ```js
-document.querySelector('#help').addEventListener('click', () => window.RevdokuAsk.open());
+document.querySelector('#help').addEventListener('click', () => window.RevdokuChat.open());
 ```
 
-`RevdokuAsk.open()`, `close()` and `toggle()` control the panel. `RevdokuAsk.open({ contact: true })` opens it on **Contact us**. The window events `revdoku-widget-open` and `revdoku-widget-closed` tell you when it opens and closes.
+`RevdokuChat.open()`, `close()` and `toggle()` control the panel. `RevdokuChat.open({ contact: true })` opens it on **Contact us**. The window events `revdoku-widget-open` and `revdoku-widget-closed` tell you when it opens and closes.
 
 Without a script, add an attribute to a link or a button of your page:
 
@@ -80,17 +80,17 @@ Without a script, add an attribute to a link or a button of your page:
 <a href="mailto:support@acme.com" data-revdoku-widget="contact">Contact support</a>
 ```
 
-The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your portal, so the panel opens faster. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).
+The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your docs website, so the panel opens faster. Questions and messages from the widget work as on your docs website: see [Chat](/chat) and [Support tickets](/tickets).
 
 ## Show the widget to a client
 
-On the Agency plan, a portal can have a demo page: a quiet page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
+On the Agency plan, a docs website can have a demo page: a quiet page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
 
 1. Open **Settings** → **Widget**.
 2. In the tab **Misc**, check **Create widget demo page at /widget-demo**.
 3. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
 
-The page also works with a limit, and for a portal without docs pages. No page of your portal links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
+The page also works with a limit, and for a website without docs pages. No page of your docs website links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
 
 To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **General** → **Ref links** shows the demo address of each link.
 

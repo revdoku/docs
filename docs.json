@@ -18,17 +18,17 @@
     "groups": [
       { "group": "Get started", "pages": ["index", "get-started", "what-is-a-project", "how-this-site-works"] },
       {
-        "group": "Your portal",
+        "group": "Your website",
         "pages": [
           "docs-sites",
-          "ask",
+          "chat",
           "tickets",
           "widget",
           "customize",
           "guides/custom-domain",
           "analytics",
           "ai-agents",
-          "guides/ask-security-check"
+          "guides/chat-security-check"
         ]
       },
       {
@@ -76,6 +76,8 @@
     ]
   },
   "redirects": [
+    { "source": "/ask", "destination": "/chat" },
+    { "source": "/guides/ask-security-check", "destination": "/guides/chat-security-check" },
     { "source": "/docs", "destination": "/" },
     { "source": "/docs/quickstart", "destination": "/quickstart" },
     { "source": "/docs/coding-agents", "destination": "/coding-agents" },

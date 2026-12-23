@@ -1,7 +1,7 @@
 ---
 title: "Projects API reference"
 sidebarTitle: "Projects"
-description: "A project is one support portal: its docs, its site and its support tickets. List, create, rename, archive and delete projects."
+description: "A project is one website: its docs, its chat and its support tickets. List, create, rename, archive and delete projects."
 ---
 
 | Operation | Request |

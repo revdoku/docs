@@ -3,7 +3,7 @@ title: How this site works
 description: The pages of this site are Markdown files in a public GitHub repository. Each push publishes the site again.
 ---
 
-This site is a Revdoku portal. We publish our own docs with the product that these docs describe. You can publish your docs the same way.
+This site is made with Revdoku. We publish our own docs with the product that these docs describe. You can publish your docs the same way.
 
 ## The source is a GitHub repository
 
@@ -30,7 +30,7 @@ We wrote only the pages. Revdoku adds the rest at each publish.
 
 | On this site | What it is |
 | --- | --- |
-| **Search or ask** in the header | The search of every page, and the [Public AI Agent](/ask), which answers from these pages. |
+| **Search or chat** in the header | The search of every page, and the [Public AI Agent](/chat), which answers from these pages. |
 | **Contact Us** in the header | The contact form. Each request becomes a [support ticket](/tickets), and our team answers it by email. |
 | **Copy page** beside each title | The page as Markdown, and links that open it in ChatGPT or Claude. |
 | The links for AI agents at the bottom of each page | An MCP server, `llms.txt` and a Markdown copy of each page. See [Docs for AI agents](/ai-agents). |

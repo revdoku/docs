@@ -1,6 +1,6 @@
 ---
 title: Analytics
-description: See who reads your portal, what they search and ask, and what your docs are missing.
+description: See who reads your website, what they search and ask, and what your docs are missing.
 ---
 
 Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claude, that read your docs for a person), **Humans** (people who open a page in a browser) and **Bots** (crawlers that index or train, and other programs that load your web pages).
@@ -31,31 +31,31 @@ Until December 23, 2026, programs that used the name of a browser counted as hum
 | --- | --- |
 | Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
-| Sources | Where people come from, and who reads your portal. **Referrers** is one list of websites, AI apps, [ref links](#ref-links) and unlocks with your password. The other tabs are **AI agents and bots**, **Countries**, **Devices** and **Links**. Browsers, devices and operating systems are separate daily counts, and Revdoku stores none of them with a visitor. **Links** has the links and the downloads that people select, and **Widget opens**: each time a visitor opens your Ask widget on another website, by page. |
+| Sources | Where people come from, and who reads your website. **Referrers** is one list of websites, AI apps, [ref links](#ref-links) and unlocks with your password. The other tabs are **AI agents and bots**, **Countries**, **Devices** and **Links**. Browsers, devices and operating systems are separate daily counts, and Revdoku stores none of them with a visitor. **Links** has the links and the downloads that people select, and **Widget opens**: each time a visitor opens your chat widget on another website, by page. |
 | Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. |
-| Ask | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
+| Chat | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
 | Errors | The addresses that people and bots asked for and that do not exist. |
 
-The buttons above a page turn each audience on or off. **CSV** downloads a table, also every chat question of **Ask** and every event of the **Search** activity. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
+The buttons above a page turn each audience on or off. **CSV** downloads a table, also every question of **Chat** and every event of the **Search** activity. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Ref links
 
-A ref link is an address of your portal for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent. Ref links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
+A ref link is an address of your website for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent. Ref links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
 
 1. In **Settings** → **General** → **Ref links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
-2. Copy the address and send it. You can add the same `?r=` code to any page of the portal.
+2. Copy the address and send it. You can add the same `?r=` code to any page of the website.
 3. You get a notice for the first open of each day. **Settings** → **General** → **Ref links** shows all opens and the last one. **Analytics** → **Sources** → **Referrers** shows the opens in a period as `ref:k3x9:Demo for Maria`, beside the websites and AI apps. Select **Ref links** above the list to see only them.
 
-A ref link gives no access: a [portal with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a portal you also get a notice when a visitor types the password, and **Referrers** counts it as `access:password`. An open counts in every browser, also with Do Not Track or Global Privacy Control. Bots, link previews and visitors who select **Disable analytics** on the Privacy page of your portal do not count. With a link, Revdoku keeps the number of opens for each day and the time of the last open. It keeps no IP address, country or browser. A link that you name after a person shows when that person opened it, so treat it as personal data. The Privacy page of your portal tells visitors about ref links.
+A ref link gives no access: a [website with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a website you also get a notice when a visitor types the password, and **Referrers** counts it as `access:password`. An open counts in every browser, also with Do Not Track or Global Privacy Control. Bots, link previews and visitors who select **Disable analytics** on the Privacy page of your website do not count. With a link, Revdoku keeps the number of opens for each day and the time of the last open. It keeps no IP address, country or browser. A link that you name after a person shows when that person opened it, so treat it as personal data. The Privacy page of your website tells visitors about ref links.
 
-When you delete a link, its address still opens the portal, but new opens do not count under the link. The earlier opens stay in **Referrers** with the mark **Deleted**. The name of the link stays there too, for as long as Revdoku keeps the analytics of your portal. To remove a name sooner, rename the link before you delete it.
+When you delete a link, its address still opens the website, but new opens do not count under the link. The earlier opens stay in **Referrers** with the mark **Deleted**. The name of the link stays there too, for as long as Revdoku keeps the analytics of your website. To remove a name sooner, rename the link before you delete it.
 
 ## Find what your docs miss
 
 Three lists tell you what to write next:
 
-- questions that the Public AI Agent could not answer (**Ask**),
+- questions that the Public AI Agent could not answer (**Chat**),
 - searches without results (**Search**),
 - pages that readers marked as not helpful (**Feedback**).
 
