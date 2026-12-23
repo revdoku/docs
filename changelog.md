@@ -57,11 +57,11 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Added
 
-- Send a demo with a **tracking link**: a short address of your portal for one person. You get a notice when it is opened, and **Analytics** counts the opens. See [Tracking links](/analytics#tracking-links).
+- Send a demo with a **tracking link**: a short address of your portal for one person. You get a notice when it is opened, and **Analytics** counts the opens. See [Tracking links](/analytics#ref-links).
 - Give a project tags and an internal note, and find projects by tag in the project list. Only the owner and the administrators of your account see them.
 - Write a public description of your portal in **Settings** → **General**. Link previews show it.
 - AI agents can search your portal with a simple web address and get the answer as Markdown. Every page tells them about it. See [Docs for AI agents](/ai-agents).
-- Work with tracking links, tags and the internal note from the API and from AI apps. See the [API guide](/api#tracking-links).
+- Work with tracking links, tags and the internal note from the API and from AI apps. See the [API guide](/api#ref-links).
 
 ### Improved
 

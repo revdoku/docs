@@ -83,7 +83,7 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 ## Updates and previews
 
 - Each push to the connected branch updates the files and publishes the portal again. To publish by hand, turn off **Auto-publish GitHub updates** in **Settings** → **GitHub**.
-- To preview another branch, open the menu beside **Republish** and choose the branch. The preview has its own address and lasts 24 hours. A push to another branch builds nothing by itself. Without a repository, the same menu previews your saved pages.
+- To preview another branch, open the menu beside **Republish** and choose the branch. The preview has its own address and lasts 24 hours. A bar at the top of each page says that it is a preview and when it expires. A push to another branch builds nothing by itself. Without a repository, the same menu previews your saved pages.
 - Each publish uses credits. See [Pricing](https://app.revdoku.com/pricing).
 - Disconnect the repository in **Settings** → **GitHub**. The project keeps its files, and the portal stays live.
 
@@ -92,7 +92,7 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 A site can ask its visitors for one shared password, for example while your team reviews the docs before a launch.
 
 1. Open **Settings** → **General** and select **Protect with password**.
-2. Type the password and select **Save**. Select **Copy** to share it.
+2. Type a password of 4 characters or more and select **Save**. The icons beside it show the password and copy it.
 3. Republish the site. The publish moves the files of the site to private storage.
 
 - The password page shows at once, on the site and on its previews. Visitors and AI agents need the password for every page, `llms.txt`, the Markdown of the pages, the MCP server, the search and Ask.

@@ -13,7 +13,7 @@ The number of custom domains is a limit of your account: see [Pricing](https://a
 - Choose the address. A subdomain, such as `docs.acme.com`, is the usual choice: your main website stays where it is.
 - Find out who can change the DNS records of the domain. It is the company where you manage the domain or its name servers, such as Cloudflare or GoDaddy.
 
-## Step 1: Choose the address
+## Step 1: Set custom domain
 
 1. Open your project and select **Settings** → **Domain**.
 2. Enter the address, such as `docs.acme.com`, and select **Continue**.
