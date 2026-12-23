@@ -631,7 +631,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | `site_settings.hide_from_search_engines` | boolean or null | true asks search engines not to index the site. Null: indexed. A locked site (an account rule) answers 422 SEARCH_INDEXING_LOCKED. |
 | `site_settings.notify_search_engines` | boolean or null | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `site_settings.show_badge` | boolean or null | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
-| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `message`, `offer`, `launcher`, `title`, `widget_websites`, `widget_answers`, `widget_demo`. |
+| `site_settings.ask` | object | Ask on the docs site. Fields: `answers`, `widget_answers`, `message`, `offer`, `launcher`, `title`, `widget_websites`, `widget_demo`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
 | `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`. |
 | `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; an account without a plan reads null. |
@@ -664,14 +664,14 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `notify_search_engines` | boolean or null | no | Send the new, changed and removed pages of the main site to the search engines that use IndexNow (Bing and others) after each publish. Previews are never sent. Null: on for a plan with search engine pings, else off. true needs such a plan (403 SITE_SETTING_UPGRADE_REQUIRED). |
 | `show_badge` | boolean or null | no | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `ask` | object or null | no | Ask on the docs site. |
-| `ask.answers` | boolean or null | no | Step 1: the Public AI Agent answers questions from the docs. Null: on. |
+| `ask.answers` | boolean or null | no | Step 1: the Public AI Agent answers questions on the docs website. Null: on. False: visitors search the docs or write to a person. |
+| `ask.widget_answers` | boolean or null | no | The same switch for the floating widget on other websites. Null: on. False: the widget lists topics, and visitors write to a person. |
 | `ask.message` | boolean or null | no | Step 2: a visitor can reach a person (support). Null: on. |
 | `ask.offer` | string: `always`, `second`, `third`, `unhelpful` or null | no | When Contact us shows under an answer: always, from the second or third question, or only after an answer that did not help. Null: always. |
 | `ask.launcher` | string: `bar`, `button_right`, `button_left` or null | no | How a docs page opens Ask: the search bar at the bottom, or a button at the right or the left. Null: bar. |
 | `ask.title` | string: `Support`, `Questions`, `Ask` or null | no | The title of the Ask panel. Needs a plan with advanced customization. Null: Support. |
 | `ask.widget_websites` | array of string or null | no | The websites that can show the Ask widget: a hostname, *.example.com or localhost. Null or an empty list: no widget. |
-| `ask.widget_answers` | boolean or null | no | The Public AI Agent answers in the floating widget. `ask.answers` is for the docs website. Null: on. |
-| `ask.widget_demo` | boolean or null | no | true: the next publish creates the unlisted page /widget-demo, which shows the floating widget. Needs the Agency plan (403 SITE_SETTING_UPGRADE_REQUIRED). False or null: no page. |
+| `ask.widget_demo` | boolean or null | no | true: the next publish creates the unlisted page /widget-demo, which shows the floating widget. Needs the Agency plan. False or null: no page. Without it: 403 SITE_SETTING_UPGRADE_REQUIRED. |
 | `support` | object or null | no | How a visitor reaches a person, as site_settings.support. Null: the default, form with Step 2 on. |
 | `support.handoff` | string: `form`, `form_email`, `email`, `link`, `none` or null | no | form, form_email, email, link, or none (turns Step 2 of Ask off). Another value turns Step 2 on. Null: form. |
 | `support.link_url` | string or null | no | With handoff link: an https page where the project takes questions, such as its GitHub Discussions. A link to a website other than GitHub (github.com, github.io) needs a paid plan: 403 SITE_SETTING_UPGRADE_REQUIRED. Revdoku accepts only known pages: 422 INVALID_ARGUMENT with the reason. |

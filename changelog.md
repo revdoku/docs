@@ -2,6 +2,18 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.784 — 2026-12-23
+
+### Added
+
+- Turn the AI chat off for your portal, for the widget on your website, or for both. Visitors then pick a topic, search or write to your team. See [Turn the AI off](/ask#turn-the-ai-off).
+- Show the floating widget to a client on a demo page of your portal, before anybody adds the code to a website. See [Show the widget to a client](/widget#show-the-widget-to-a-client).
+
+### Improved
+
+- The greeting of the widget now says "👋 Hey! How can we help?".
+- The address of a **tracking link** is shorter.
+
 ## 1.0.783 — 2026-12-23
 
 ### Added
