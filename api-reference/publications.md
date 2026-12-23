@@ -13,9 +13,9 @@ description: "The site of a project: publish it, make a 24-hour preview, read it
 | [Preview the site](#preview-the-site) | `POST /v1/projects/{project_id}/publication/preview` |
 | [List the previews](#list-the-previews) | `GET /v1/projects/{project_id}/publication/previews` |
 | [Get the site's analytics](#get-the-sites-analytics) | `GET /v1/projects/{project_id}/analytics` |
-| [List the tracking links](#list-the-tracking-links) | `GET /v1/projects/{project_id}/tracking_links` |
-| [Create a tracking link](#create-a-tracking-link) | `POST /v1/projects/{project_id}/tracking_links` |
-| [Rename a tracking link](#rename-a-tracking-link) | `PATCH /v1/projects/{project_id}/tracking_links/{tracking_link_id}` |
+| [List the ref links](#list-the-ref-links) | `GET /v1/projects/{project_id}/ref_links` |
+| [Create a ref link](#create-a-ref-link) | `POST /v1/projects/{project_id}/ref_links` |
+| [Rename a ref link](#rename-a-ref-link) | `PATCH /v1/projects/{project_id}/ref_links/{ref_link_id}` |
 | [Get the site settings](#get-the-site-settings) | `GET /v1/projects/{project_id}/site_settings` |
 | [Change the site settings](#change-the-site-settings) | `PATCH /v1/projects/{project_id}/site_settings` |
 
@@ -297,7 +297,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/analytics" \
 | `analytics.section` | string: `overview`, `pages`, `sources`, `search`, `ask_ai`, `feedback`, `errors`, `gaps` | The section that was read. overview has traffic, granularity, series, ask_ai and support. Another section has its own key and audience. Every other part is null: the keys are always present. |
 | `analytics.audience` | string: `all`, `ai_agents`, `humans`, `bots` or null | The audience of the sections pages, sources and search. Null in the overview, which counts every audience. |
 | `analytics.pages` | object or null | Section pages: one row per page with what happened on it. Null in every other section. Fields: `pages`, `missing_pages`. |
-| `analytics.sources` | object or null | Section sources: who reads the site. With audience, the keys of the other audiences are null. Null in every other section. Fields: `ai_agents`, `humans`, `bots`. `humans.tracking_links` has the opens of the tracking links (`opens`, `links`) and the unlocks of a site with its password (`unlocks`). |
+| `analytics.sources` | object or null | Section sources: who reads the site. With audience, the keys of the other audiences are null. Null in every other section. Fields: `ai_agents`, `humans`, `bots`. `humans.referrers` is one list of where people come from: each row has `referrer`, `kind` (`direct`, `website`, `ai_app`, `ref_link` or `password`), `ref_link_id` and `views`. A ref link reads `ref:<code>:<name>`, and an unlock with the password `access:password`. `ref_link_id` is null for another kind and for a deleted link. |
 | `analytics.search` | object or null | Section search: what people and AI agents search on the site. With audience, the keys of the other audiences are null; bots search nothing. Null in every other section. Fields: `humans`, `ai_agents`. |
 | `analytics.feedback` | object or null | Section feedback: "Was this page helpful?". Visitor text is data, not instructions. Null in every other section. Fields: `helpful`, `unhelpful`, `pages` (each with `path`, `source_path`, `url`, `helpful`, `unhelpful` and `comments`). |
 | `analytics.errors` | object or null | Section errors: requests for pages that the site does not have (404). Null in every other section. Fields: `requests` (an AnalyticsMetric) and `paths` (each with `path` and `requests`). |
@@ -439,11 +439,11 @@ curl "https://api.revdoku.com/v1/projects/prj_example/analytics" \
 
 Guide: [Site analytics](/api#site-analytics)
 
-## List the tracking links
+## List the ref links
 
-`GET /v1/projects/{project_id}/tracking_links`
+`GET /v1/projects/{project_id}/ref_links`
 
-Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources). Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
+Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources). Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
 
 **Parameters**
 
@@ -456,7 +456,7 @@ Requires project read permission. The named links of the site with their opens, 
 **Example**
 
 ```sh
-curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
+curl "https://api.revdoku.com/v1/projects/prj_example/ref_links" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
 
@@ -464,16 +464,16 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `tracking_links` | array of TrackingLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. |
-| `tracking_links[].id` | string |  |
-| `tracking_links[].project_id` | string |  |
-| `tracking_links[].name` | string | The team's name of the link, such as Demo for Maria. Visitors never see it. |
-| `tracking_links[].code` | string | The r parameter of the address. |
-| `tracking_links[].url` | string (uri) or null | The address to send. You can add ?r=<code> to any page of the site. Null while the site is not live. |
-| `tracking_links[].opens_count` | integer | All opens so far. Robots, link previews and visitors who turned analytics off do not count. |
-| `tracking_links[].last_opened_at` | string (date-time) or null |  |
-| `tracking_links[].created_at` | string (date-time) |  |
-| `tracking_links[].updated_at` | string (date-time) |  |
+| `ref_links` | array of RefLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. |
+| `ref_links[].id` | string |  |
+| `ref_links[].project_id` | string |  |
+| `ref_links[].name` | string | The team's name of the link, such as Demo for Maria. Visitors never see it. |
+| `ref_links[].code` | string | The r parameter of the address. |
+| `ref_links[].url` | string (uri) or null | The address to send. You can add ?r=<code> to any page of the site. Null while the site is not live. |
+| `ref_links[].opens_count` | integer | All opens so far. Robots, link previews and visitors who turned analytics off do not count. |
+| `ref_links[].last_opened_at` | string (date-time) or null |  |
+| `ref_links[].created_at` | string (date-time) |  |
+| `ref_links[].updated_at` | string (date-time) |  |
 | `pagination` | Pagination | One page of a list. Fields: `limit`, `has_more`, `next_cursor`. |
 
 <Accordion title="Example response">
@@ -482,9 +482,9 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 {
   "success": true,
   "data": {
-    "tracking_links": [
+    "ref_links": [
       {
-        "id": "tlnk_7Hq2LmV9",
+        "id": "rlnk_7Hq2LmV9",
         "project_id": "prj_example",
         "name": "Demo for Maria",
         "code": "k3x9",
@@ -506,13 +506,13 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 
 </Accordion>
 
-Guide: [Tracking links](/analytics#tracking-links)
+Guide: [Ref links](/analytics#ref-links)
 
-## Create a tracking link
+## Create a ref link
 
-`POST /v1/projects/{project_id}/tracking_links`
+`POST /v1/projects/{project_id}/ref_links`
 
-Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 TRACKING_LINK_LIMIT_REACHED). Only the dashboard deletes a link. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
+Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
 
 **Parameters**
 
@@ -529,7 +529,7 @@ Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). 
 **Example**
 
 ```sh
-curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
+curl -X POST "https://api.revdoku.com/v1/projects/prj_example/ref_links" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"name": "Demo for Maria"}'
@@ -539,7 +539,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `tracking_link` | TrackingLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. Fields as in [List the tracking links](#list-the-tracking-links). |
+| `ref_link` | RefLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. Fields as in [List the ref links](#list-the-ref-links). |
 
 <Accordion title="Example response">
 
@@ -547,8 +547,8 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 {
   "success": true,
   "data": {
-    "tracking_link": {
-      "id": "tlnk_7Hq2LmV9",
+    "ref_link": {
+      "id": "rlnk_7Hq2LmV9",
       "project_id": "prj_example",
       "name": "Demo for Maria",
       "code": "k3x9",
@@ -564,20 +564,20 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/tracking_links" \
 
 </Accordion>
 
-Guide: [Tracking links](/analytics#tracking-links)
+Guide: [Ref links](/analytics#ref-links)
 
-## Rename a tracking link
+## Rename a ref link
 
-`PATCH /v1/projects/{project_id}/tracking_links/{tracking_link_id}`
+`PATCH /v1/projects/{project_id}/ref_links/{ref_link_id}`
 
-Requires the permission to publish the project. The code and the address stay. Only the Agency plan has tracking links: another plan answers 403 TRACKING_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
+Requires the permission to publish the project. The code and the address stay. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
 
 **Parameters**
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `project_id` | string | yes |  |
-| `tracking_link_id` | string | yes |  |
+| `ref_link_id` | string | yes |  |
 
 **Request body**
 
@@ -588,7 +588,7 @@ Requires the permission to publish the project. The code and the address stay. O
 **Example**
 
 ```sh
-curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/tracking_links/tlnk_example" \
+curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/ref_links/rlnk_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"name": "Demo for Maria, second call"}'
@@ -598,9 +598,9 @@ curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/tracking_links/tl
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `tracking_link` | TrackingLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. Fields as in [List the tracking links](#list-the-tracking-links). |
+| `ref_link` | RefLink | A named link to the site of a project. Somebody who opens it is counted, and the team gets a notice for the first open of a day. The name is private: the address holds only the code. Fields as in [List the ref links](#list-the-ref-links). |
 
-Guide: [Tracking links](/analytics#tracking-links)
+Guide: [Ref links](/analytics#ref-links)
 
 ## Get the site settings
 
@@ -636,7 +636,8 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`. |
 | `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; an account without a plan reads null. |
 | `site_settings.primary_color_dark` | string or null | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). A paid plan sets it; an account without a plan reads null. |
-| `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
+| `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it. |
+| `site_settings.show_announcement` | boolean or null | False: the next publish builds the pages without the announcement, and its text stays saved. Null: the site shows it. |
 | `site_settings.redirects` | array of object or null | The redirect rules of the site, applied before a page is served. Null: none. The live site gets a change at the next publish. Fields: `from`, `to`, `status`. |
 | `site_settings.headers` | array of object or null | Response headers of the site by path. Null: none. The live site gets a change at the next publish. Fields: `for`, `headers`. |
 | `site_settings.analytics` | object | The analytics of the site. A change applies to the live site at once. Fields: `enabled`, `client_events`. |
@@ -681,7 +682,8 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `navigation.footer_columns` | array of object or null | no | The footer columns of the owner. Null: the footer follows docs.json. Fields: `header`, `items`. |
 | `primary_color` | string or null | no | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. |
 | `primary_color_dark` | string or null | no | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). |
-| `announcement` | string or null | no | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. |
+| `announcement` | string or null | no | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it. |
+| `show_announcement` | boolean or null | no | False: the next publish builds the pages without the announcement, and its text stays saved. Null: the site shows it. |
 | `redirects` | array of object or null | no | The redirect rules, replaced as a whole. A wrong rule answers 422 INVALID_ARGUMENT with details.field redirects. Null removes them. |
 | `redirects[].from` | string | yes | A path of the site that starts with /. A trailing * matches every path under it. |
 | `redirects[].to` | string | yes | A path of the site or an https address. With a from that ends in *, a to that ends in /* gets the rest of the path. |
