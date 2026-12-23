@@ -50,6 +50,12 @@ To make a note from a reply that your team wrote, use **Save as note…** in the
 
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
+## Turn the AI off
+
+You can turn the Public AI Agent off for your portal, for the widget on your website, or for both. In **Settings** → **Search & Ask**, step 1 has a switch for each: **On the docs website** and **In the floating widget**. Republish to use the change.
+
+With the AI off, the panel shows up to five topics: pages of your docs, then the titles of your notes. A page topic opens its page. A note topic opens **Contact us**, because visitors never see the text of a note. A visitor who types sees the matching pages, and the last row sends the text to your team. A portal without docs and notes opens **Contact us** at once. No question uses credits.
+
 ## The support page
 
 Every portal with Ask has a support page at `/contact-support/`, such as `https://acme.revdoku.net/contact-support/`. It shows the Public AI Agent and the way to contact you, in the layout of your docs. The page list of your portal links it. Use its address for a link in an email or on your website. **Settings** → **Widget** shows the address.
