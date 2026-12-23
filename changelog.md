@@ -2,6 +2,24 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.785 — 2026-12-23
+
+### Added
+
+- Comment on a whole block or on an area of a page when you edit your portal in the browser.
+- Turn the top announcement off and on without deleting its text. It is in **Settings** → **General** now.
+- See at the top of every page of a preview that it is a preview, and when it expires.
+
+### Improved
+
+- See where people come from in one list. **Referrers** in **Analytics** → **Sources** now has websites, AI apps, ref links and unlocks with your password, with a filter for each. The other lists of **Sources** are tabs.
+- Read the full name of each country in **Analytics**.
+- Find your tracking links under their new name, **ref links**, in **Settings** → **General**. The API and the MCP tool use the new name too. See [Ref links](/analytics#ref-links).
+- Change a project faster: **Settings** → **General** is one short list, and a pencil opens each setting.
+- Set up the widget in two steps: your website, then the code.
+- See the state of each project, such as live or archived, in the list of projects.
+- Delete a project only as an administrator of the account.
+
 ## 1.0.784 — 2026-12-23
 
 ### Added
