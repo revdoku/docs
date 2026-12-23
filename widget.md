@@ -8,9 +8,9 @@ The widget shows your portal's Ask panel on your own website. Visitors search yo
 ## Add the widget
 
 1. Open **Settings** → **Widget**.
-2. Under **Websites that show the widget**, enter each website, one per line. Select **Save**.
-3. Under **Show on your website as**, choose **Button at the right**, **Button at the left** or **Bar at the bottom**.
-4. Copy the code under **Add this code to your website**, and paste it into the HTML of every page that shows the widget, before `</body>`.
+2. In step 1, **Your website**, enter each website, one per line. Select **Save**. The pencil changes the list later.
+3. In step 2, **Add this code to your website**, choose **Button at the right**, **Button at the left** or **Bar at the bottom**.
+4. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 5. Select **Republish** at the top of the page. The widget works when the site is published.
 
 The code looks like this:

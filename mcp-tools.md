@@ -323,25 +323,26 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `primary_color` | string or null | no | The main color, such as `#2563eb`. It wins over the color in `docs.json`. Paid plans. |
 | `primary_color_dark` | string or null | no | The main color in the dark theme, such as `#a78bfa`. `null`: Revdoku chooses it. Paid plans. |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. Paid plans. |
+| `show_announcement` | boolean or null | no | `false` hides the announcement and keeps its text. |
 | `redirects` | list of objects or null | no | `{from, to, status}` rules, replaced as a whole. |
 | `headers` | list of objects or null | no | `{for, headers}` rules, replaced as a whole. |
 | `analytics` | object or null | no | The analytics of the site. |
 | `analytics.enabled` | boolean or null | no | Count the visits. |
 | `analytics.client_events` | boolean or null | no | Count clicks and downloads. |
 
-### project_tracking_links
+### project_ref_links
 
-Tracking links are for the Agency plan: an address of the site for one person, such as a client who gets a demo. See [Tracking links](/analytics#tracking-links).
+Ref links are for the Agency plan: an address of the site for one person, such as a client who gets a demo. See [Ref links](/analytics#ref-links).
 
 | `action` | What it does | API |
 | --- | --- | --- |
-| `list` | Lists the links with their opens. | [List the tracking links](/api-reference/publications#list-the-tracking-links) |
-| `create` | Makes a link with a name. | [Create a tracking link](/api-reference/publications#create-a-tracking-link) |
-| `rename` | Changes the name of a link. | [Rename a tracking link](/api-reference/publications#rename-a-tracking-link) |
+| `list` | Lists the links with their opens. | [List the ref links](/api-reference/publications#list-the-ref-links) |
+| `create` | Makes a link with a name. | [Create a ref link](/api-reference/publications#create-a-ref-link) |
+| `rename` | Changes the name of a link. | [Rename a ref link](/api-reference/publications#rename-a-ref-link) |
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
-| `tracking_link_id` | string | no | With `rename`: the link id (`tlnk_…`). |
+| `ref_link_id` | string | no | With `rename`: the link id (`rlnk_…`). |
 | `name` | string | no | With `create`, `rename`: the name, such as Demo for Maria. |
 
 ## GitHub

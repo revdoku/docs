@@ -13,12 +13,13 @@ To change the `revdoku.net` address, select the pencil beside **Website address*
 
 ## Appearance
 
-**Settings** → **Appearance** has four tabs.
+**Settings** → **Appearance** has five tabs.
 
 | Tab | What you set |
 | --- | --- |
-| Website | The layout: **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). The colors: see [Colors](#colors). The icon of the site. |
-| Top announcement | One line at the top of every page, such as news or a sale. |
+| Layout | **Sidebar** (pages on the left, contents on the right), **Notebook** (one tab per section) or **Minimal** (one column, pages in a menu). |
+| Colors | The primary color, and its color in the dark theme. See [Colors](#colors). |
+| Icon | The icon of the site: upload one, or name `favicon` in `docs.json`. |
 | Copy options | The items of the **Copy page** button beside the title of each page, such as **View as Markdown** or **Open in ChatGPT**. |
 | Tweaks | Small additions to your pages: **Open images on click in a popup** and **Show an Ask button on selected text**. |
 
@@ -49,12 +50,14 @@ A portal has one primary color for its links and buttons. You can set it in two 
 
 ## General settings
 
-**Settings** → **General**:
+**Settings** → **General**. The pencil beside a setting opens it.
 
 | Setting | What it does |
 | --- | --- |
 | Name | The name of your portal. It is also the sender name of your replies. |
 | Description | One public sentence about your portal. Link previews show it for a page without its own description. |
+| Top announcement | One line of Markdown at the top of every page, such as news or a sale. The checkbox shows or hides it and keeps the text. While it is off, the next publish leaves it out of every page. |
+| Protect with password | One shared password for your visitors. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password). |
 | Unpublish site… | Takes the portal offline. Your files, settings and domain stay. |
 
 **Settings** → **Tracking links** makes an address of your portal for one person, and tells you when it is opened. See [Tracking links](/analytics#tracking-links).

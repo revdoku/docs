@@ -182,7 +182,7 @@ curl -X POST https://api.revdoku.com/v1/projects \
 
 The API archives a project and brings it back: `POST /v1/projects/{project_id}/archive` and `POST …/unarchive`. An archived project keeps its files and tickets, and its support address stops receiving email.
 
-Only a person deletes a project for good, in the dashboard: archive it, then delete it from **Archived**.
+Only an administrator of the account deletes a project for good, in the dashboard: archive it, then delete it from **Archived**.
 
 ## Tickets
 
