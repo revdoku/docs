@@ -65,6 +65,18 @@ Without a script, add an attribute to a link or a button of your page:
 
 The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your portal, so the panel opens faster. Questions and messages from the widget work as on your portal: see [Ask](/ask) and [Support tickets](/tickets).
 
+## Show the widget to a client
+
+On the Agency plan, a portal can have a demo page: a quiet page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
+
+1. Open **Settings** → **Widget**.
+2. Under **Links**, check **Create widget demo page at /widget-demo**.
+3. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
+
+The page works without a website in the list, and for a portal without docs pages. No page of your portal links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
+
+To know when a client opens the page, use a [tracking link](/analytics#tracking-links): **Settings** → **Tracking links** shows the demo address of each link.
+
 ## Widget opens
 
 **Analytics** → **Sources** has the table **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who expands the panel, not a page that only shows the button. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it as `sources.humans.widget_opens` of the [analytics API](/api-reference/publications).
