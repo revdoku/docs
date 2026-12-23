@@ -9,7 +9,7 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 
 | Channel | How it works |
 | --- | --- |
-| Contact form | **Contact us** in Ask, the **Contact Us** button in the header of your portal, and the [website widget](/widget). The visitor enters an email address and a message. |
+| Contact form | **Contact us** in the chat, the **Contact Us** button in the header of your docs website, and the [website widget](/widget). The visitor enters an email address and a message. |
 | Email | An email to your support address, such as `support@acme.revdoku.net`. |
 | Forwarded email | A member of your team forwards a customer's email to the support address. The ticket is from the customer. |
 | Created by your team | A member of your team enters a request that came another way, such as a phone call. See [Create a ticket](#create-a-ticket). |
@@ -28,7 +28,7 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 | Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
 | Nothing | No **Contact us**, and no button in the header. |
 
-A change shows on your portal after the next publish. Select **Republish** at the top of the page.
+A change shows on your website after the next publish. Select **Republish** at the top of the page.
 
 ## Create a ticket
 
@@ -57,7 +57,7 @@ Your reply comes from your support address, with the project's name as the sende
 
 ## The Private AI Drafter
 
-The Private AI Drafter writes a draft from your docs and your [notes](/ask#notes). It never sends anything: a person reads each draft and sends it.
+The Private AI Drafter writes a draft from your docs and your [notes](/chat#notes). It never sends anything: a person reads each draft and sends it.
 
 - **Generate reply** in the reply box asks for a draft of the open ticket. When it can write none, it says why, such as "no answer found in the docs".
 - For a draft in each new ticket, turn on **Automatic** in **Settings** → **Tickets**.
@@ -73,11 +73,11 @@ A note with the option **Use only for replies to support tickets** is for the re
 3. Check **Use only for replies to support tickets**.
 4. Select **Save**.
 
-In the list, such a note has the tag **For private replies only** with a lock. Visitors and the Public AI Agent of your portal never get it. The number and the length of these notes have limits: see [Pricing](https://app.revdoku.com/pricing).
+In the list, such a note has the tag **For private replies only** with a lock. Visitors and the Public AI Agent of your website never get it. The number and the length of these notes have limits: see [Pricing](https://app.revdoku.com/pricing).
 
-A note without the option is a fact that the Public AI Agent also tells visitors: see [Notes](/ask#notes). The drafter finds such a note by search, as it finds a docs page. To set the tone and the rules of the answers on your portal, use the note `support-agent-soul`: see [Character, rules and starter questions](/ask#character-rules-and-starter-questions).
+A note without the option is a fact that the Public AI Agent also tells visitors: see [Notes](/chat#notes). The drafter finds such a note by search, as it finds a docs page. To set the tone and the rules of the answers on your website, use the note `support-agent-soul`: see [Character, rules and starter questions](/chat#character-rules-and-starter-questions).
 
-When you check the option on a note that your live portal has, the portal keeps the note until its next publish. The note then shows **Republish to hide**. Publish the portal again to hide the note from visitors.
+When you check the option on a note that your live website has, the website keeps the note until its next publish. The note then shows **Republish to hide**. Publish the website again to hide the note from visitors.
 
 ### Save a reply as a note
 
@@ -113,7 +113,7 @@ The option starts checked for a rule of your team, such as the tone, the signatu
 
 ## Support email
 
-**Settings** → **Support email** shows the support address of the project, such as `support@acme.revdoku.net`, and whether it receives email. The address follows the name of your portal: when you change the `revdoku.net` address of the portal, the support address moves with it, and the earlier address keeps receiving.
+**Settings** → **Support email** shows the support address of the project, such as `support@acme.revdoku.net`, and whether it receives email. The address follows the name of your website: when you change the `revdoku.net` address of the website, the support address moves with it, and the earlier address keeps receiving.
 
 - **Pause receiving…** stops new email for the project. Your tickets stay.
 - **Forwarding** lets your team forward customer emails to the support address.

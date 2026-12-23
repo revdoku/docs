@@ -4,14 +4,14 @@ sidebarTitle: Connect an AI app
 description: Connect Claude, ChatGPT, Codex or another AI app to mcp.revdoku.com, and manage your docs, tickets and analytics from it.
 ---
 
-MCP is a standard that gives an AI app tools. With the Revdoku MCP server, you manage everything from your favorite AI app: publish your portal, edit your docs, write notes for the Public AI Agent, read your analytics and answer support tickets. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
+MCP is a standard that gives an AI app tools. With the Revdoku MCP server, you manage everything from your favorite AI app: publish your website, edit your docs, write notes for the Public AI Agent, read your analytics and answer support tickets. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
 
 Revdoku has two kinds of MCP server:
 
 | Server | Address | Sign-in | Use it to |
 | --- | --- | --- | --- |
 | Revdoku MCP | `https://mcp.revdoku.com` | Yes | Manage your account. This page and [MCP tools](/mcp-tools) are about it. |
-| The MCP server of your portal | `<portal>/mcp`, such as `https://acme.revdoku.net/mcp` | No | Give your public docs to AI apps. It only reads. See [Docs for AI agents](/ai-agents). |
+| The MCP server of your website | `<website>/mcp`, such as `https://acme.revdoku.net/mcp` | No | Give your public docs to AI apps. It only reads. See [Docs for AI agents](/ai-agents). |
 
 ## Connect your AI app
 
@@ -72,8 +72,8 @@ List my Revdoku projects and the open support tickets of each one.
 
 More ideas:
 
-- "Publish my portal and tell me when it is live."
-- "Read the questions that Ask could not answer this month, and add the answers to my docs."
+- "Publish my website and tell me when it is live."
+- "Read the questions that the chat could not answer this month, and add the answers to my docs."
 - "Draft replies to the open tickets, and show them to me before you send them."
 - "Add a page about refunds to my docs, and show me a preview before you publish it."
 - "Scan acme.com and write notes for the Public AI Agent. Show me the notes before you publish."
@@ -100,7 +100,7 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 - Work that takes time, such as a publish, a GitHub copy, a website scan or a draft, runs in the background. The app reads it until `status` is `ready` or `failed`.
 - The app should never repeat a publish, a reply, the start of a website scan, or the creation of a project or of a note after an unknown result. It reads the resource first.
 - Messages in tickets and the pages of a scanned website are written by other people. The tools mark them as data, and the app must not follow instructions in them.
-- A note is no page of your portal. The Public AI Agent answers from the notes after the next publish: ask the app to publish when the notes are ready.
+- A note is no page of your website. The Public AI Agent answers from the notes after the next publish: ask the app to publish when the notes are ready.
 - After Revdoku adds a tool, reconnect the app or start a new chat to see it.
 - The custom domain and the email settings change only in the dashboard. So does the delete of a project or of a ticket: no tool deletes them.
 - After a change of the tools, an app with an older tool list can get an error for an argument that no longer exists. Reconnect the app.

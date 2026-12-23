@@ -2,6 +2,14 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.788 — 2026-12-24
+
+### Improved
+
+- Find the AI answers under one clear name, **Chat**. Your website shows "Search or chat…" and a **Chat** button, and the dashboard has **Search & Chat** in **Settings** and **Chat** in **Analytics**. "Ask" is now only one of the titles that you can choose for the panel. A website that is live already gets all the new words with its next publish. See [Chat and the Public AI Agent](/chat).
+- Read "website" for what Revdoku publishes, in the dashboard and in these docs. It was called a portal before.
+- Use the new names in the API and in MCP: they say chat too, and the earlier names no longer work. See the [API guide](/api).
+
 ## 1.0.787 — 2026-12-24
 
 ### Added
@@ -35,7 +43,7 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Added
 
-- Turn the AI chat off for your portal, for the widget on your website, or for both. Visitors then pick a topic, search or write to your team. See [Turn the AI off](/ask#turn-the-ai-off).
+- Turn the AI chat off for your portal, for the widget on your website, or for both. Visitors then pick a topic, search or write to your team. See [Turn the AI off](/chat#turn-the-ai-off).
 - Show the floating widget to a client on a demo page of your portal, before anybody adds the code to a website. See [Show the widget to a client](/widget#show-the-widget-to-a-client).
 
 ### Improved
@@ -110,7 +118,7 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Improved
 
-- The support page of your portal has the layout of your docs, with the header, the page list and the footer. A portal gets it at its next publish. See [The support page](/ask#the-support-page).
+- The support page of your portal has the layout of your docs, with the header, the page list and the footer. A portal gets it at its next publish. See [The support page](/chat#the-support-page).
 - The email field of the contact form says **Enter your email for the reply**.
 - A website scan always writes a note about what your product is, from your start page. It also finds more icons and colors of websites.
 - The Public AI Agent answers questions that spell the name of your product in another way.
@@ -232,7 +240,7 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Improved
 
-- The support page of your portal is now at `/contact-support/`. Your live portals move to the new address by themselves. See [The support page](/ask#the-support-page).
+- The support page of your portal is now at `/contact-support/`. Your live portals move to the new address by themselves. See [The support page](/chat#the-support-page).
 - Docs pages open images in a popup, and **Copy page** offers every option, until you change them in **Settings** → **Appearance**.
 - The **Support Tickets** list of the Overview no longer shows solved tickets.
 - In the account switcher, a click on an account opens its projects. The arrow beside it shows them in the menu.
@@ -243,7 +251,7 @@ New features, improvements and fixes in Revdoku, newest first.
 
 ### Added
 
-- Turn off the support page of your portal at `/support/` in **Settings** → **Contact form**, then republish. See [The support page](/ask#the-support-page).
+- Turn off the support page of your portal at `/support/` in **Settings** → **Contact form**, then republish. See [The support page](/chat#the-support-page).
 
 ### Fixed
 
@@ -288,7 +296,7 @@ Revdoku published every live portal again for this release, so your portal has t
 
 - **Scan sent replies…** reads the replies that your team sent and suggests instructions and notes for your AI agents. You add the ones that you want. See [Scan sent replies](/tickets#scan-sent-replies).
 - Save a reply for your AI agents: the menu of a reply has **Save to Private AI Instructions** and **Save to Public AI Instructions**.
-- Set the character and the rules of the AI answers on your portal with the note `soul`, the starter questions with the note `starters`, and the first line of the panel with the note `welcome-line`. See [Ask](/ask#character-rules-and-starter-questions).
+- Set the character and the rules of the AI answers on your portal with the note `soul`, the starter questions with the note `starters`, and the first line of the panel with the note `welcome-line`. See [Ask](/chat#character-rules-and-starter-questions).
 - **Generate questions** writes starter questions from your docs and your notes.
 
 ### Improved
@@ -531,7 +539,7 @@ Your portal gets the changes of its pages at its next publish.
 - A portal with only one page publishes as a docs site.
 - Emails are simpler: a new support request, a published site, and the daily and weekly recaps show less and start with what needs you.
 - In Support, **Generate reply** is a button with its name, the draft is the text of the reply box, and a ticket says why when it has no draft or no reply box.
-- The captcha of Ask for your own domain is **Captcha for your domain** in **Settings** → **Domain**. See [Captcha on your own domain](/guides/ask-security-check).
+- The captcha of Ask for your own domain is **Captcha for your domain** in **Settings** → **Domain**. See [Captcha on your own domain](/guides/chat-security-check).
 - The link attribute that opens the Ask panel on your website has a new name. See [Widget](/widget).
 - All your projects show in one simple list.
 - **Docs** previews Markdown, text, images and HTML. Other files download.
@@ -615,7 +623,7 @@ Your portal gets the changes of its pages at its next publish.
 
 ### Added
 
-- Developers: an AI app or a script can build and run a portal without the dashboard. It connects a GitHub repository with the docs folder that Revdoku finds, changes the site settings, publishes the site, and answers tickets with a draft from the AI reply drafter. See [Build a portal with an AI app](/coding-agents#build-a-portal-with-an-ai-app).
+- Developers: an AI app or a script can build and run a portal without the dashboard. It connects a GitHub repository with the docs folder that Revdoku finds, changes the site settings, publishes the site, and answers tickets with a draft from the AI reply drafter. See [Build a portal with an AI app](/coding-agents#build-a-docs-website-with-an-ai-app).
 
 ### Improved
 
@@ -930,7 +938,7 @@ Your portal gets the changes of its pages at its next publish.
 - Set up Ask on its own page: turn the AI Support Agent and the Human Support Agent on or off, and choose when visitors can leave a message. The page shows the chats, questions and answers of the last 30 days.
 - Filter the chats of a site: All, Answered, Unanswered, Not helpful and Open.
 - See the country of a visitor who asked a question without leaving a message.
-- Add the security check for Ask on a custom domain with the new guide: [Security check for Ask](/guides/ask-security-check).
+- Add the security check for Ask on a custom domain with the new guide: [Security check for Ask](/guides/chat-security-check).
 
 ### Improved
 
@@ -1298,7 +1306,7 @@ Your portal gets the changes of its pages at its next publish.
 - See who reads your docs in the bucket's **Analytics**: AI agents and their requests, bots, countries, what visitors and agents searched, and the questions that visitors asked.
 - Let visitors leave a message when the docs do not answer their question. It opens a support ticket, and your reply goes to their email.
 - Set the name, address, access and docs layout of a site in one **Publish** dialog.
-- Add your own security check for the questions of visitors on a custom domain in Website settings. See [Security check for Ask](/guides/ask-security-check).
+- Add your own security check for the questions of visitors on a custom domain in Website settings. See [Security check for Ask](/guides/chat-security-check).
 
 ### Improved
 

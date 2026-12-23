@@ -1,10 +1,10 @@
 ---
 title: API quickstart
 sidebarTitle: API quickstart
-description: Connect your docs, publish your portal and answer a support ticket with the REST API.
+description: Connect your docs, publish your website and answer a support ticket with the REST API.
 ---
 
-This quickstart takes you from an API key to a published portal and a reply to your first support ticket. Each step is an HTTP request, shown with cURL. The same requests work from any language that sends HTTP.
+This quickstart takes you from an API key to a published website and a reply to your first support ticket. Each step is an HTTP request, shown with cURL. The same requests work from any language that sends HTTP.
 
 ## 1. Get an API key
 
@@ -28,7 +28,7 @@ Every request sends the key in the `Authorization` header.
 
 ## 3. Choose a project
 
-A project is one support portal. List your projects and keep the `id` of yours.
+A project is one website with its docs, its chat and its support tickets. List your projects and keep the `id` of yours.
 
 ```sh
 curl -s https://api.revdoku.com/v1/projects \
@@ -75,24 +75,24 @@ curl -s -X POST "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/publica
 curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/publication" -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
 
-- `url` is the address of your portal, such as `https://acme.revdoku.net/`. From now on, each push to the connected branch publishes the site again.
+- `url` is the address of your website, such as `https://acme.revdoku.net/`. From now on, each push to the connected branch publishes the site again.
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees that every file of the folder is public.
 - A folder without a Markdown page has no docs pages: Revdoku publishes docs, not HTML pages. [Sites](/api#sites) says what a project without docs pages publishes.
 - Each publish uses credits. Never repeat a publish after a timeout: read the site first.
 
 ## 6. Check what AI agents read
 
-Every public portal serves AI agents without a key. This step searches your portal as an AI agent does. Use the `url` from step 5.
+Every public docs website serves AI agents without a key. This step searches your website as an AI agent does. Use the `url` from step 5.
 
 ```sh
 curl -s "https://acme.revdoku.net/_revdoku/search?q=quickstart&limit=3"
 ```
 
-AI apps connect to `<portal>/mcp`. See [Docs for AI agents](/ai-agents).
+AI apps connect to `<website>/mcp`. See [Docs for AI agents](/ai-agents).
 
 ## 7. Read a support ticket
 
-Open your portal, select **Contact Us** in the header and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the messages of the newest one.
+Open your website, select **Contact Us** in the header and send a message with your own email address. It becomes a ticket in a few seconds. Then list the open tickets and read the messages of the newest one.
 
 ```sh
 curl -s "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/tickets?status=open&limit=5" \

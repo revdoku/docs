@@ -1,7 +1,7 @@
 ---
 title: "Tickets API reference"
 sidebarTitle: "Tickets"
-description: "Support requests from the contact form, Ask and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets."
+description: "Support requests from the contact form, the chat and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets."
 ---
 
 | Operation | Request |

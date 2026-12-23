@@ -9,15 +9,15 @@ Revdoku publishes your docs in two places: as a website, and as a widget on your
 | You get | What it does |
 | --- | --- |
 | [Documentation website](/docs-sites) | Your docs from simple Markdown files, Mintlify, MkDocs or Docusaurus. Connect your GitHub repository, and every push updates the website. |
-| [Search and Ask](/ask) | People and AI agents search your docs and get answers. This is included, with no setup. |
-| [Support widget](/widget) | A small button on your app or your main website. It opens a panel that knows your docs and your website. There, a visitor asks, searches or writes to you. |
+| [Search and chat](/chat) | People and AI agents search your docs and get answers. This is included, with no setup. |
+| [Support widget](/widget) | A small button on your app or your main website. It opens a panel that knows your docs and your company's website. There, a visitor chats, searches or writes to you. |
 | [Private support tickets](/tickets) | When the AI cannot answer, the visitor creates a ticket. AI drafts the reply, and you edit it and send it. |
 | [Analytics](/analytics) | Who reads your docs (humans, AI agents and bots), what they search and what they ask. |
 | [Revdoku MCP](/mcp) | Manage all of this from Claude or ChatGPT. |
 
-You need a GitHub repository with your docs, your company's website, or both. You start with a 30-day trial and need no card. In these docs, the website that Revdoku publishes is called your portal.
+You need a GitHub repository with your docs, your company's website, or both. You start with a 30-day trial and need no card.
 
-## Create your portal
+## Create your docs website
 
 The setup makes the support widget first and the docs second. You can skip each part and do it later.
 
@@ -28,14 +28,14 @@ The setup makes the support widget first and the docs second. You can skip each 
 Open the [sign-up page](https://app.revdoku.com/users/sign_up) and sign up.
 
 </Step>
-<Step title="Enter your website">
+<Step title="Enter your company's website">
 
-Enter the address of your website, such as `acme.com`, and select **Continue**. Revdoku reads a few of its public pages and writes [notes](/ask#notes) from them, so the AI can answer questions about your product. No website? Select **No, skip it**.
+Enter the address of your company's website, such as `acme.com`, and select **Continue**. Revdoku reads a few of its public pages and writes [notes](/chat#notes) from them, so the AI can answer questions about your product. No website? Select **No, skip it**.
 
 </Step>
 <Step title="Try your support widget">
 
-Revdoku publishes your portal and shows the widget. Ask it a question about your product, then select **Continue**.
+Revdoku publishes your new website and shows the widget. Ask it a question about your product, then select **Continue**.
 
 </Step>
 <Step title="Connect your docs">
@@ -43,9 +43,9 @@ Revdoku publishes your portal and shows the widget. Ask it a question about your
 Enter the GitHub repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them. No docs yet? Select **No, skip it**.
 
 </Step>
-<Step title="Open your portal">
+<Step title="Open your docs website">
 
-The last screen shows the address of your portal, such as `acme.revdoku.net`. To change it, select the pen beside it. You can use [your own domain](/guides/custom-domain) too.
+The last screen shows the address of your docs website, such as `acme.revdoku.net`. To change it, select the pen beside it. You can use [your own domain](/guides/custom-domain) too.
 
 </Step>
 
@@ -53,17 +53,17 @@ The last screen shows the address of your portal, such as `acme.revdoku.net`. To
 
 <Note>
 
-In place of a website, you can enter the address of a public GitHub repository, such as `github.com/acme/app`. The setup then makes the notes from its README, and your portal has a [support page](/ask#the-support-page).
+In place of your company's website, you can enter the address of a public GitHub repository, such as `github.com/acme/app`. The setup then makes the notes from its README, and your new website has a [support page](/chat#the-support-page).
 
 When you skip both parts, the setup asks for a name and creates an empty project. Add notes later in **Support** → **Notes**, connect your docs in **Settings** → **GitHub**, and select **Publish** at the top of the project.
 
 </Note>
 
-## Add the widget to your website
+## Add the widget to your own website
 
 1. On the last screen of the setup, select **Show widget code**. Later, you find the code in **Settings** → **Widget**.
-2. Paste the code into the HTML of your website, before `</body>`.
-3. Open your website and ask the widget a question.
+2. Paste the code into the HTML of your own website, before `</body>`.
+3. Open that website and ask the widget a question.
 
 The widget works on every website that has the code. In **Settings** → **Widget**, you can limit it to some websites, and **Copy as prompt for AI** copies the code with the steps for your AI app. See [Website widget](/widget) for the options.
 
@@ -83,7 +83,7 @@ When the AI cannot answer a question, it offers **Contact us**, and the visitor'
 
 | Task | Guide |
 | --- | --- |
-| Give the AI more facts, such as prices and return rules | [Notes](/ask#notes) |
+| Give the AI more facts, such as prices and return rules | [Notes](/chat#notes) |
 | Write and edit your docs, or preview a branch | [Docs](/docs-sites) |
 | Use your own domain, such as `docs.acme.com` | [Connect your own domain](/guides/custom-domain) |
 | Change colors, links and the layout | [Design and settings](/customize) |

@@ -1,10 +1,10 @@
 ---
 title: Connect your own domain
 sidebarTitle: Custom domain
-description: Serve your portal from your own domain, such as docs.acme.com. Add three DNS records at your DNS provider, and Revdoku does the rest.
+description: Serve your website from your own domain, such as docs.acme.com. Add three DNS records at your DNS provider, and Revdoku does the rest.
 ---
 
-Your portal starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `docs.acme.com` or `help.acme.com`. You need access to the DNS settings of the domain.
+Your website starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `docs.acme.com` or `help.acme.com`. You need access to the DNS settings of the domain.
 
 The number of custom domains is a limit of your account: see [Pricing](https://app.revdoku.com/pricing).
 
@@ -71,14 +71,14 @@ If the page says that the domain could not be activated, check the records at yo
 1. **Website address** shows your domain with the state **Live**, and "Also at" with the `revdoku.net` address, which keeps working.
 2. Select **Republish** at the top of the page once. The sitemap and the links of your pages then use the new domain.
 3. Keep the DNS records. HTTPS renewal needs them. The page keeps them in one closed row.
-4. Add a captcha for Ask on your domain: open **Captcha for** your domain on the same page. See [Captcha on your own domain](/guides/ask-security-check).
+4. Add a captcha for the chat on your domain: open **Captcha for** your domain on the same page. See [Captcha on your own domain](/guides/chat-security-check).
 
 Your support email address does not change: it stays `support@<name>.revdoku.net`.
 
 ## Change or remove the domain
 
 - To use another domain, select the pencil beside the address and enter the new one. The setup starts again for it.
-- To stop using your domain, select **Remove domain…** at the bottom of the page and confirm. Your portal stays at its `revdoku.net` address. Then remove the records at your DNS provider.
+- To stop using your domain, select **Remove domain…** at the bottom of the page and confirm. Your website stays at its `revdoku.net` address. Then remove the records at your DNS provider.
 
 ## Get help
 

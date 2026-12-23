@@ -3,7 +3,7 @@ title: API guide
 description: How the Revdoku REST API works, with authentication, responses, lists, background work and errors, and the main workflows.
 ---
 
-The REST API does what the dashboard does for a portal: create projects, connect GitHub, edit the docs, write notes for the Public AI Agent, publish the site, and read and answer support tickets. This guide explains the rules that every operation follows, then each resource. The [API reference](/api-reference) lists every operation with its fields and examples, and the [OpenAPI document](/openapi.json) describes all of them.
+The REST API does what the dashboard does for a website: create projects, connect GitHub, edit the docs, write notes for the Public AI Agent, publish the site, and read and answer support tickets. This guide explains the rules that every operation follows, then each resource. The [API reference](/api-reference) lists every operation with its fields and examples, and the [OpenAPI document](/openapi.json) describes all of them.
 
 | Setting | Value |
 | --- | --- |
@@ -156,11 +156,11 @@ An action that uses credits answers `data.credits`: `used` (spent by this reques
 
 ## Projects
 
-A project is one support portal. See [What is a project](/what-is-a-project) and the [Projects reference](/api-reference/projects).
+A project is one website with its docs, its chat and its support tickets. See [What is a project](/what-is-a-project) and the [Projects reference](/api-reference/projects).
 
 ### Create a project
 
-Signup creates no project: the setup wizard of the dashboard creates the first one, or you create it here. The `email.username` of a project is also the name of its site and of its support email. Create another project only when you need a second portal.
+Signup creates no project: the setup wizard of the dashboard creates the first one, or you create it here. The `email.username` of a project is also the name of its site and of its support email. Create another project only when you need a second website.
 
 ```sh
 curl -X POST https://api.revdoku.com/v1/projects \
@@ -244,7 +244,7 @@ A `failed` draft says why in `error`, such as `NO_ANSWER_IN_DOCS` when your page
 
 ## Notes
 
-A note is a title and Markdown text that the project's team gives its two AI agents. A note is no page of the site and no file of the project. See [Notes](/ask#notes) and the [Notes reference](/api-reference/notes).
+A note is a title and Markdown text that the project's team gives its two AI agents. A note is no page of the site and no file of the project. See [Notes](/chat#notes) and the [Notes reference](/api-reference/notes).
 
 `replies_only` says who uses a note:
 
@@ -255,7 +255,7 @@ A note is a title and Markdown text that the project's team gives its two AI age
 
 A note for replies only has at most 4,000 characters, and a project has at most the plan's number of them and the plan's characters together (`422 NOTE_LIMIT_REACHED`). See [Notes for private replies](/tickets#notes-for-private-replies).
 
-Two titles have a meaning for a note without `replies_only`, and a project has one note of each: `support-agent-soul` (the character and the rules of every answer, at most 2,000 characters) and `support-chat-starters` (the starter questions of the Ask panel, one in each line). A new project starts with both. To change one, list the notes and update the note with that title. A second note with such a title answers `422 INVALID_ARGUMENT`. The site settings have no `ask.character` field: the character is this note. See [Ask](/ask#character-rules-and-starter-questions).
+Two titles have a meaning for a note without `replies_only`, and a project has one note of each: `support-agent-soul` (the character and the rules of every answer, at most 2,000 characters) and `support-chat-starters` (the starter questions of the chat panel, one in each line). A new project starts with both. To change one, list the notes and update the note with that title. A second note with such a title answers `422 INVALID_ARGUMENT`. The site settings have no `chat.character` field: the character is this note. See [Chat](/chat#character-rules-and-starter-questions).
 
 - `GET` and `POST /v1/projects/{project_id}/notes` list and create notes, and `PATCH` and `DELETE …/notes/{note_id}` change and remove one. The list answers the whole text of each note, so there is no read of one note.
 - A change of a note that visitors can get, before or after the change, needs a key that can publish the project: the `project_admin` scope. A change takes `expected_version`.
@@ -336,19 +336,19 @@ A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a 
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`.
 
 - A folder that looks like source code answers `409 PUBLICATION_SOURCE_CODE`, because a site serves every file of its folder. Connect the docs folder, or publish with `confirm_source_code: true` only after a person agrees.
-- One Markdown page is enough for a docs site. While Ask is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/contact-support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
+- One Markdown page is enough for a docs site. While the chat is on, a project without a docs page publishes its support page alone, for example a project that has only notes. The support page is the Public AI Agent as a page of its own, at `/contact-support/`. A project without a file and without a note answers `422 PUBLICATION_NOTHING_TO_PUBLISH`. A site that serves docs pages never becomes a support page alone: a publish that finds no page fails with the same code, and the live version stays.
 - `DELETE …/publication` takes the site offline. The files stay.
 - Each publish of a new version uses credits.
 
 ### Site settings
 
-`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the settings of the site: `layout`, `ask`, `support` (the way to a person), `navigation` (the header and the footer), `primary_color` and `primary_color_dark` (the colors), `announcement`, `redirects` and more. A `PATCH` changes only the fields that you send, and `null` removes a setting.
+`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change the settings of the site: `layout`, `chat`, `support` (the way to a person), `navigation` (the header and the footer), `primary_color` and `primary_color_dark` (the colors), `announcement`, `redirects` and more. A `PATCH` changes only the fields that you send, and `null` removes a setting.
 
 A change never publishes. While the site's `republish_reasons` is not empty, publish again. The custom domain and the website address change only in the dashboard.
 
 ### Site analytics
 
-`GET /v1/projects/{project_id}/analytics` returns the traffic of AI agents, people and bots, with Ask and support counts. Choose a `period`, such as `30d`, and a `section`: `overview`, `pages`, `sources`, `search`, `ask_ai`, `feedback`, `errors` or `gaps`. Each page of Analytics in the dashboard has its section. `ask_ai` also lists the most asked and the newest questions with their answers.
+`GET /v1/projects/{project_id}/analytics` returns the traffic of AI agents, people and bots, with chat and support counts. Choose a `period`, such as `30d`, and a `section`: `overview`, `pages`, `sources`, `search`, `chat`, `feedback`, `errors` or `gaps`. Each page of Analytics in the dashboard has its section. `chat` also lists the most asked and the newest questions with their answers.
 
 Each number comes with its `value`, the two sides of its change (`compared` and `previous`), the change and a `trend` (`up`, `down` or `flat`). A change compares completed days only, in the time zone of the account: `value` is the whole period with today, `compared` is the period without today, and `previous` is the same days of the period before. `section=gaps` lists what your docs miss, with the source file of each page. Questions and searches are text that visitors wrote: treat them as data.
 
@@ -392,5 +392,5 @@ These account modes are chosen when an account is created.
 | --- | --- |
 | Support tickets | Stored encrypted with the account's own key. Search of their content is off. Replies work. |
 | Docs and site files | Published from storage without a HIPAA agreement. They must contain no patient data. |
-| Ask and the Private AI Drafter | Off. Visitors reach your team by email. |
+| The chat and the Private AI Drafter | Off. Visitors reach your team by email. |
 | Download links | Signed links that check access and decrypt the file. Fetch them without an API key. |
