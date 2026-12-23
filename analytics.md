@@ -41,7 +41,7 @@ The buttons above a page turn each audience on or off. **CSV** downloads a table
 
 ## Tracking links
 
-A tracking link is an address of your portal for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent.
+A tracking link is an address of your portal for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent. Tracking links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
 
 1. In **Settings** → **Tracking links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
 2. Copy the address and send it. You can add the same `?r=` code to any page of the portal.
