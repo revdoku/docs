@@ -116,7 +116,7 @@ curl -s -X POST "https://api.revdoku.com/v1/projects/$REVDOKU_PROJECT_ID/tickets
   -d '{"text": "Thanks for your message! Here is the answer…"}'
 ```
 
-The reply arrives in your email, and the ticket becomes `pending`. Each sent reply uses credits. Never send a reply again after a timeout: list the ticket's messages first. To let the AI write the reply, see [Draft a reply](/api#draft-a-reply).
+The reply arrives in your email, and the ticket becomes `pending`. Never send a reply again after a timeout: list the ticket's messages first. To let the AI write the reply, see [Draft a reply](/api#draft-a-reply).
 
 ## Next steps
 
