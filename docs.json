@@ -49,7 +49,7 @@
           "api-reference/github"
         ]
       },
-      { "group": "MCP", "pages": ["mcp", "mcp-tools"] },
+      { "group": "MCP", "pages": ["mcp", "guides/docs-from-your-website", "mcp-tools"] },
       { "group": "Resources", "pages": ["support", "changelog"] }
     ]
   },

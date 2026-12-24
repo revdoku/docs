@@ -184,6 +184,8 @@ The notes are facts and rules for the two AI agents of Revdoku. See [Notes](/cha
 
 Reads a public website and writes notes from it, or copies the README of a public GitHub repository.
 
+The scan of a website also takes its main color, its icon, and the links for sign-in, sign-up, privacy and terms. It sets each one only where the project has none, and only on a plan with advanced customization. `site_facts_applied` of the scan says what it set. The scan writes no docs page and does not copy the layout: see [Create a docs website from your company website](/guides/docs-from-your-website).
+
 | `action` | What it does | API |
 | --- | --- | --- |
 | `start` | Starts the scan. It runs in the background. | [Scan a website for notes, or copy a repository](/api-reference/notes#scan-a-website-for-notes-or-copy-a-repository) |

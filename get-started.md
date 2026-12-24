@@ -40,7 +40,7 @@ Revdoku publishes your new website and shows the widget. Ask it a question about
 </Step>
 <Step title="Connect your docs">
 
-Enter the GitHub repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them. No docs yet? Select **No, skip it**.
+Enter the GitHub repository with your docs, such as `github.com/acme/docs`, and select **Continue**. Give Revdoku access on GitHub and choose the repository. Revdoku copies your docs and publishes them. No docs yet? Select **No, skip it**. Your AI app can write them later: see [Create a docs website from your company website](/guides/docs-from-your-website).
 
 </Step>
 <Step title="Open your docs website">

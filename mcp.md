@@ -77,6 +77,7 @@ More ideas:
 - "Draft replies to the open tickets, and show them to me before you send them."
 - "Add a page about refunds to my docs, and show me a preview before you publish it."
 - "Scan acme.com and write notes for the Public AI Agent. Show me the notes before you publish."
+- "Create a docs website from acme.com." [Create a docs website from your company website](/guides/docs-from-your-website) has the whole prompt.
 
 Most AI apps ask you before a tool changes something, such as a reply or a publish.
 
