@@ -9,7 +9,7 @@ These are the tools that your AI app gets from `https://mcp.revdoku.com`. You ne
 - A tool that does more than one thing has the argument `action`. The first action in its table is the default, unless the page says that `action` is required.
 - A tool takes the names of the REST API and returns its resources. The link beside each action opens the API page with the fields of the answer and the errors.
 - **Read-only** marks a tool that changes nothing.
-- Some actions use credits: a publish, a preview, a website scan, a draft and a reply. See [Pricing](https://app.revdoku.com/pricing).
+- Some actions use credits: a publish, a preview, a website scan and a draft. See [Pricing](https://app.revdoku.com/pricing).
 
 These arguments mean the same in every tool, so the tables below leave them out:
 

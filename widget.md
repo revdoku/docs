@@ -90,7 +90,7 @@ On the Agency plan, a docs website can have a demo page: a quiet page with only 
 2. In the tab **Links**, check **Create widget demo page at /widget-demo**.
 3. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
 
-The page also works with a limit, and for a website without docs pages. No page of your docs website links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
+The page also works with a limit, and for a website without docs pages. No page of your docs website links it, and search engines do not list it. Questions and messages from it are real: questions use credits, and messages open tickets in **Support**.
 
 To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **General** → **Ref links** shows the demo address of each link.
 
