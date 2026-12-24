@@ -54,7 +54,7 @@ The other members of your team get the notice of a new request. The address must
 | Pending | You replied. The ticket waits for the customer. |
 | Solved | Done. A new message from the customer opens it again. |
 
-Your reply comes from your support address. The sender is your public name and the project's name, such as "Dana from Acme". Set your public name in **Account Settings** → **Profile** → **Public profile**. Without it, the sender is the project's name. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku. Each sent reply uses credits.
+Your reply comes from your support address. The sender is your public name and the project's name, such as "Dana from Acme". Set your public name in **Account Settings** → **Profile** → **Public profile**. Without it, the sender is the project's name. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku.
 
 ## The Private AI Drafter
 
