@@ -2,6 +2,23 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.790 — 2026-12-24
+
+### Added
+
+- Show your team in the chat: visitors see the names and pictures of the people who answer. Nobody shows until you turn a person on in **Settings** → **Widget & Chat** → **Team**.
+- Give the AI agent of your website a name and a picture, on the same page.
+- Set your public name and avatar in **Account Settings** → **Profile**. Your replies then come from you and your project, such as "Dana from Acme".
+- Turn off the search results in the chat. The search field in the header of your website stays.
+- See what your website offers to AI agents, with each address, in **Settings** → **General** → **AI Agents**.
+
+### Improved
+
+- Set up the chat, the widget and the contact form on one page. **Settings** → **Widget & Chat** shows what happens step by step when a visitor types a message. See [Chat and the Public AI Agent](/chat).
+- Find the settings for search engines in **Settings** → **General** → **Search Engines**.
+- Answers in the chat show faster.
+- A website that is live already gets the changes of the chat with its next publish.
+
 ## 1.0.788 — 2026-12-24
 
 ### Improved
