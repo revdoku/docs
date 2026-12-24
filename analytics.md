@@ -9,7 +9,7 @@ A program that only borrows the name of a browser counts as a bot. A page that a
 
 ## Overview
 
-The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer. **Detailed analytics** opens the pages below for the same period.
+The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer. Select the chart to open **Analytics** for the same period. The chart has one bar for each day; **Settings** → **Analytics** changes it to lines for you.
 
 **Support Tickets** lists the tickets that are open now first, whatever period you select. The pending tickets of the selected period follow. Solved tickets are not listed.
 
