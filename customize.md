@@ -54,7 +54,7 @@ Your website has one primary color for its links and buttons. You can set it in 
 
 | Setting | What it does |
 | --- | --- |
-| Name | The name of your website. It is also the sender name of your replies. |
+| Name | The name of your website. It is also a part of the sender name of your replies. |
 | Description | One public sentence about your website. Link previews show it for a page without its own description. |
 | Top announcement | One line of Markdown at the top of every page, such as news or a sale. The checkbox shows or hides it and keeps the text. While it is off, the next publish leaves it out of every page. |
 | Protect with password | One shared password for your visitors. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password). |
@@ -62,13 +62,16 @@ Your website has one primary color for its links and buttons. You can set it in 
 
 **Settings** → **General** → **Ref links** makes an address of your website for one person, and tells you when it is opened. See [Ref links](/analytics#ref-links).
 
-**Settings** → **Misc**:
+**Settings** → **General** → **AI Agents** lists what your website offers to AI agents, with the address of each part. You cannot change these parts yet. See [Docs for AI agents](/ai-agents).
+
+**Settings** → **General** → **Search Engines**:
 
 | Setting | What it does |
 | --- | --- |
 | Hide this site from search engines | Asks search engines not to list your website. The dashboard asks you first. |
 | Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It is off while the site is hidden from search engines. |
-| Show Revdoku badge | The small "powered by Revdoku" link. |
+
+**Settings** → **Misc** has **Show Revdoku badge**, the small "powered by Revdoku" link.
 
 ## From code
 
