@@ -9,7 +9,7 @@ A project is the documentation website of one product, with its support. It hold
 | --- | --- | --- |
 | Docs | Your documentation: a copy of your GitHub repository, or pages that you write in Revdoku. | **Docs**, and **Settings** → **GitHub** |
 | Site | The website that people visit: your docs with search, chat and a way to reach your team. | **Overview** and **Settings** |
-| Chat | The Public AI Agent. It answers questions from your docs and your notes. | **Settings** → **Search & Chat** |
+| Chat | The Public AI Agent. It answers questions from your docs and your notes. | **Settings** → **Widget & Chat** |
 | Notes | Facts for the Public AI Agent that are not in your docs, such as prices and return rules, and notes for the replies of your team only. A note is not a page of your website. See [Notes](/chat#notes). | **Support** → **Notes** |
 | Support tickets | Requests from the contact form and from email. You reply by email. | **Support** |
 | Analytics | Who reads your website (people, AI agents and bots) and what they search and ask. | **Analytics** |

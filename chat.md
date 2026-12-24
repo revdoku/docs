@@ -52,32 +52,40 @@ An AI app or your code reads and writes notes too: see [Notes](/api#notes) in th
 
 ## Turn the AI off
 
-You can turn the Public AI Agent off for your docs website, for the widget on your own website, or for both. In **Settings** → **Search & Chat**, step 1 has a switch for each: **On the docs website** and **In the widget on your website**. Republish to use the change.
+You can turn the Public AI Agent off for your docs website, for the widget on your own website, or for both. In **Settings** → **Widget & Chat**, the step **Chat with AI agent** has a switch for each: **Enable on** your address and **Enable in embeddable widget**. Republish to use the change.
 
 With the AI off, the panel shows up to five topics: pages of your docs, then the titles of your notes. A page topic opens its page. A note topic opens **Contact us**, because visitors never see the text of a note. A visitor who types sees the matching pages, and the last row sends the text to your team. A website without docs and notes opens **Contact us** at once.
 
 ## The support page
 
-Every docs website with the chat has a support page at `/contact-support/`, such as `https://acme.revdoku.net/contact-support/`. It shows the Public AI Agent and the way to contact you, in the layout of your docs. The page list of your website links it. Use its address for a link in an email or on another website. **Settings** → **Widget** shows the address.
+Every docs website with the chat has a support page at `/contact-support/`, such as `https://acme.revdoku.net/contact-support/`. It shows the Public AI Agent and the way to contact you, in the layout of your docs. The page list of your website links it. Use its address for a link in an email or on another website. **Settings** → **Widget & Chat** → **Links** shows the address.
 
 A project without docs pages publishes only the support page, and the address of the website opens it. The agent then answers from your notes. A docs page with the address `/contact-support/` replaces the support page.
 
-To publish a website without the support page, open **Settings** → **Contact form**, clear **Create dedicated support page with contact form at /contact-support**, and republish. The chat of your docs pages and the widget on your own website stay. A project without docs pages always keeps its support page, because it is the home page of the website.
+To publish a website without the support page, open **Settings** → **Widget & Chat** → **Links**, clear **Create dedicated support page with contact form at /contact-support**, and republish. The chat of your docs pages and the widget on your own website stay. A project without docs pages always keeps its support page, because it is the home page of the website.
 
 ## Settings
 
-Open **Settings** → **Search & Chat** to choose what happens when a visitor asks a question.
+Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens when a visitor types a message, from top to bottom:
 
-| Setting | Choices |
+| Step | What you choose |
 | --- | --- |
-| Public AI Agent | On or off. Off: the panel shows the matching pages and **Contact us**, without AI answers. |
-| Show Contact us | Under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. |
-| Character, rules and notes › | Opens **Support** → **Notes**, where the note `support-agent-soul` sets the character and the rules of the answers. See below. |
-| Human Support Agent | How a visitor reaches your team. Select **Contact form ›** to change it. See [Support tickets](/tickets#contact-form). |
+| Show Search Results | On or off. Off: the chat, the bar at the bottom of your docs pages and the widget show no matching pages. The search field in the header stays. |
+| Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note `support-agent-soul`. See below. |
+| When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. **Preview** shows it. See [Support tickets](/tickets#contact-form). |
 
-How the chat looks is in **Settings** → **Widget**: the floating button on your docs pages, and the title of the panel. See [Website widget](/widget#on-your-docs-pages).
+At least one step is on. The other tabs are **Team**, **Widget Code** and **Links**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
 
 A change shows on your website after the next publish. Select **Republish** at the top of the page.
+
+## The people and the AI agent in the chat
+
+Visitors see who answers. Open **Settings** → **Widget & Chat** → **Team**:
+
+- **AI agent**: choose a picture and a name for the Public AI Agent. The name of your website followed by "Agent" is the default.
+- **Your team**: check the people whom visitors see. Nobody shows until you check a person. A person needs a public name first: each person sets it in **Account Settings** → **Profile** → **Public profile**. Visitors see the first three people.
+
+Your team answers by email. So nobody shows while visitors cannot reach a person, or while they get a link to another website. Republish to use a change.
 
 ## Character, rules and starter questions
 

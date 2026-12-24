@@ -61,11 +61,11 @@ When you skip both parts, the setup asks for a name and creates an empty project
 
 ## Add the widget to your own website
 
-1. On the last screen of the setup, select **Show widget code**. Later, you find the code in **Settings** → **Widget**.
+1. On the last screen of the setup, select **Show widget code**. Later, you find the code in **Settings** → **Widget & Chat** → **Widget Code**.
 2. Paste the code into the HTML of your own website, before `</body>`.
 3. Open that website and ask the widget a question.
 
-The widget works on every website that has the code. In **Settings** → **Widget**, you can limit it to some websites, and **Copy as prompt for AI** copies the code with the steps for your AI app. See [Website widget](/widget) for the options.
+The widget works on every website that has the code. In **Settings** → **Widget & Chat** → **Widget Code**, you can limit it to some websites, and **Copy as prompt for AI** copies the code with the steps for your AI app. See [Website widget](/widget) for the options.
 
 ## Connect Claude or ChatGPT
 

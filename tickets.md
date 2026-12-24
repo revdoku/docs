@@ -18,15 +18,16 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 
 ## Contact form
 
-**Settings** → **Contact form** chooses what a visitor sees after **Contact us**. The page shows a preview of each choice.
+**Settings** → **Widget & Chat** chooses what a visitor gets after **Contact us**: see the step **When Contact Us is selected**. **Preview** shows each choice.
 
-| When a visitor asks for a person, show | What the visitor sees |
+| Show | What the visitor sees |
 | --- | --- |
 | Contact form | A form for an email address and a message. |
 | Contact form and email | The form, and your support address on every page. |
 | Email address only | Your support address. |
 | Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
-| Nothing | No **Contact us**, and no button in the header. |
+
+To show no **Contact us** and no button in the header, turn the step off.
 
 A change shows on your website after the next publish. Select **Republish** at the top of the page.
 
@@ -53,7 +54,7 @@ The other members of your team get the notice of a new request. The address must
 | Pending | You replied. The ticket waits for the customer. |
 | Solved | Done. A new message from the customer opens it again. |
 
-Your reply comes from your support address, with the project's name as the sender. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku. Each sent reply uses credits.
+Your reply comes from your support address. The sender is your public name and the project's name, such as "Dana from Acme". Set your public name in **Account Settings** → **Profile** → **Public profile**. Without it, the sender is the project's name. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku. Each sent reply uses credits.
 
 ## The Private AI Drafter
 

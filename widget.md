@@ -7,7 +7,7 @@ The widget shows the chat of your docs website on your own website. Visitors sea
 
 ## Add the widget
 
-1. Open **Settings** → **Widget**.
+1. Open **Settings** → **Widget & Chat**.
 2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, or a bar at the bottom.
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
@@ -19,11 +19,11 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, **Dedicated page with contact form** there shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
+The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
 
 ## On your docs pages
 
-Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn the button off or to change its side, use the first line of **Settings** → **Widget**, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
+Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn the button off or to change its side, open **Settings** → **Widget & Chat** → **Widget Code** and use the first line, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
 
 A docs website that you published before December 24, 2026 gets the button with its next publish.
 
@@ -33,8 +33,8 @@ A docs website that you published before December 24, 2026 gets the button with 
 
 Without a limit, the widget works on every website that has the code. To allow only some websites:
 
-1. Open **Settings** → **Widget**.
-2. Under **Options**, at **Limit widget to domains**, select the pencil.
+1. Open **Settings** → **Widget & Chat**.
+2. In the tab **Widget Code**, under **Options**, select the pencil at **Limit widget to domains**.
 3. Enter each domain, one per line, at most 10. Select **Save**.
 4. Select **Republish** at the top of the page.
 
@@ -86,8 +86,8 @@ The widget sends no request until a visitor uses it. When the pointer reaches it
 
 On the Agency plan, a docs website can have a demo page: a quiet page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
 
-1. Open **Settings** → **Widget**.
-2. In the tab **Misc**, check **Create widget demo page at /widget-demo**.
+1. Open **Settings** → **Widget & Chat**.
+2. In the tab **Links**, check **Create widget demo page at /widget-demo**.
 3. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
 
 The page also works with a limit, and for a website without docs pages. No page of your docs website links it, and search engines do not list it. Questions and messages from it are real: they use credits, and messages open tickets in **Support**.
