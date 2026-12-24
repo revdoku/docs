@@ -74,7 +74,7 @@ A GitHub copy, a website scan and a publish run in the background: wait until ea
 
 ## Improve your docs with an agent
 
-1. Read what the docs miss: `GET /v1/projects/{project_id}/analytics?section=gaps&period=30d`, or MCP `project_publication_get` with `action: "analytics"` and `section: "gaps"`. Each page in it has `source_path`, its file in the project.
+1. Read what the docs miss: `GET /v1/projects/{project_id}/analytics?period=30d`, or MCP `project_publication_get` with `action: "analytics"`. Look at the tables `questions` (without an answer), `searches` (without a `first_result`), `feedback` and `missing_pages`. Each page in `pages` and `feedback` has `source_path`, its file in the project.
 2. Write the missing answer in that file, or add a page: push to your GitHub repository, or, without a repository, write it with `POST …/files` (MCP `project_file_write`).
 3. A push updates the project and publishes the website again. After a write through Revdoku, publish the site.
 

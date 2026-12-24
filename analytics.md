@@ -5,11 +5,11 @@ description: See who reads your website, what they search and ask, and what your
 
 Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claude, that read your docs for a person), **Humans** (people who open a page in a browser) and **Bots** (crawlers that index or train, and other programs that load your web pages).
 
-A program that only borrows the name of a browser counts as a bot. A page that a browser loads ahead of time does not count. A reader without a known name shows as **Unknown bot**, or as **Unknown agent** when it reads your Markdown pages, `llms.txt` or the MCP server.
+A program that only borrows the name of a browser counts as a bot. A page that a browser loads ahead of time does not count. A program shows with the name that it gives itself, or as **No name**. Until December 24, 2026, a program that Revdoku did not know showed as **Unknown bot** or **Unknown agent**.
 
 ## Overview
 
-The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer.
+The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer. **Detailed analytics** opens the pages below for the same period.
 
 **Support Tickets** lists the tickets that are open now first, whatever period you select. The pending tickets of the selected period follow. Solved tickets are not listed.
 
@@ -32,12 +32,14 @@ Until December 23, 2026, programs that used the name of a browser counted as hum
 | Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
 | Sources | Where people come from, and who reads your website. **Referrers** is one list of websites, AI apps, [ref links](#ref-links) and unlocks with your password. The other tabs are **AI agents and bots**, **Countries**, **Devices** and **Links**. Browsers, devices and operating systems are separate daily counts, and Revdoku stores none of them with a visitor. **Links** has the links and the downloads that people select, and **Widget opens**: each time a visitor opens your chat widget on another website, by page. |
-| Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. |
+| Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. Each search shows its first result now, and **Try** opens your website with that search. **Readers** lists the AI agents and bots by program, with the company of their network and their country. |
 | Chat | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
-| Errors | The addresses that people and bots asked for and that do not exist. |
+| Errors | Each address that people and AI agents asked for and that does not exist. **Page now** is the address of that page today, **Last worked** the last day that a person got a page there, and **Linked from** the page or website that the request names as its source. |
 
-The buttons above a page turn each audience on or off. **CSV** downloads a table, also every question of **Chat** and every event of the **Search** activity. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
+The buttons above a page turn each audience on or off. **CSV** downloads a table, also every question of **Chat** and every search and page read of **Readers**. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
+
+The analytics show every search, question and address as it came, also text that a program sends to test your website. Revdoku leaves nothing out and marks nothing.
 
 ## Ref links
 
@@ -67,4 +69,4 @@ You get an email for each new support request. You can also get a daily recap of
 
 ## From code
 
-`GET /v1/projects/{project_id}/analytics` returns the same numbers, one `section` for each page. With `section=gaps` it lists what the docs miss, with the source file of each page, so that an AI coding agent can fix it. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
+`GET /v1/projects/{project_id}/analytics` returns the same data as tables, for an AI app or a program: pages, searches, chat questions, votes, missing pages, readers and more. Each page has its source file, so that an AI coding agent can change it. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
