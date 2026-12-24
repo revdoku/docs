@@ -2,6 +2,24 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.791 — 2026-12-24
+
+### Added
+
+- See which AI agents and bots read your website, by program, network company and country, in **Analytics** → **Search** → **Readers**.
+- Find out what happened to an address that no longer exists: **Analytics** → **Errors** shows the address of the page today, the last day that a person got a page there, and where the request came from.
+- Select **Try** beside a search in **Analytics** → **Search** to open your website with that search. It works after the next publish of your website.
+- Go from the Overview to all numbers of the same period with **Detailed analytics**.
+
+### Improved
+
+- Let your AI app work with your analytics. The API and MCP now answer them as tables that explain each column. The earlier form of the answer no longer works. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
+- Read on the password page of a website how long your access lasts.
+
+### Fixed
+
+- Pages and countries in **Analytics** show the true count of every audience. Some of them showed 0 before.
+
 ## 1.0.790 — 2026-12-24
 
 ### Added
