@@ -682,7 +682,7 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `navigation.footer_columns` | array of object or null | no | The footer columns of the owner. Null: the footer follows docs.json. Fields: `header`, `items`. |
 | `primary_color` | string or null | no | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. |
 | `primary_color_dark` | string or null | no | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). |
-| `announcement` | string or null | no | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it. |
+| `announcement` | string or null | no | One line of Markdown at the top of every page. An empty text or null removes it. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). show_announcement false hides it and keeps the text. |
 | `show_announcement` | boolean or null | no | False: the next publish builds the pages without the announcement, and its text stays saved. Null: the site shows it. |
 | `redirects` | array of object or null | no | The redirect rules, replaced as a whole. A wrong rule answers 422 INVALID_ARGUMENT with details.field redirects. Null removes them. |
 | `redirects[].from` | string | yes | A path of the site that starts with /. A trailing * matches every path under it. |
