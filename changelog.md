@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.794 — 2026-12-25
+
+### Added
+
+- Read your traffic as one bar for each day. **Settings** → **Analytics** changes the bars to lines for you.
+- Read a chat from start to end in **Analytics** → **Chat**, and copy it as Markdown.
+- See in **Analytics** → **Chat** which questions became a ticket, and open the ticket from there.
+
+### Improved
+
+- Read **Search**, **Pages** and **Errors** in **Analytics** as one table each. The buttons for AI agents, humans and bots show the totals and filter the table.
+- Select the chart in the **Overview** of a project to open **Analytics** for the same period.
+- Find the AI agents and bots that read your website in **Analytics** → **Sources**, and the opens of the widget in a tab of their own.
+- **Errors** shows only what was recorded. It no longer names a page that could replace a missing address.
+- Your AI app gets the same data as the dashboard, and some names changed. See [Get the site's analytics](/api-reference/publications#get-the-sites-analytics).
+
 ## 1.0.791 — 2026-12-24
 
 ### Added
