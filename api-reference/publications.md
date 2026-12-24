@@ -277,10 +277,10 @@ Returns the analytics of the project's site as totals and tables, for a person o
 | --- | --- | --- |
 | `days` | One row per day, the newest first. | `date`, `human_views`, `human_visitors`, `ai_agent_requests`, `bot_requests`, `searches`, `chat_questions` |
 | `pages` | Every page of the site, also the ones that nobody read, and earlier pages that were read. The most read first. | `path`, `title`, `on_site`, `source_path`, `updated_on`, `human_views`, `human_views_change`, `ai_agent_reads`, `ai_agent_reads_change`, `bot_requests`, `chat_questions`, `chat_unanswered`, `helpful`, `not_helpful` |
-| `searches` | What humans and AI agents search on the site, the most frequent first. | `query`, `searched_by`, `program`, `searches`, `searches_change`, `results`, `first_result`, `first_result_title`, `opened`, `sent_to_chat`, `last_on` |
+| `searches` | What humans and AI agents search on the site, the most frequent first. | `query`, `searched_by`, `program`, `searches`, `searches_change`, `results`, `opened`, `sent_to_chat`, `last_on` |
 | `questions` | What visitors ask in the chat, the most asked first. | `question`, `asked`, `answered`, `outcome`, `helpful`, `not_helpful`, `path`, `website_page`, `ticket_number`, `last_on` |
 | `feedback` | The votes of “Was this page helpful?”, the most No votes first. | `path`, `title`, `source_path`, `helpful`, `not_helpful`, `comments`, `last_comment` |
-| `missing_pages` | Every address that answered 404. The ones with a page now or before come first, then the most requested. | `path`, `requests`, `human_requests`, `ai_agent_requests`, `page_now`, `last_worked_on`, `linked_from` |
+| `missing_pages` | Every address that answered 404. The ones that worked before come first, then the most requested. | `path`, `requests`, `human_requests`, `ai_agent_requests`, `last_worked_on`, `linked_from` |
 | `readers` | The AI agents and bots that read the site. | `kind`, `program`, `network`, `country`, `requests`, `pages`, `searches`, `top_page`, `top_page_requests`, `days`, `last_on` |
 | `referrers` | Where humans come from. A page that they open inside the site is no visit from outside. | `source`, `kind`, `ref_link_id`, `views`, `views_change` |
 | `breakdowns` | One row per value of a dimension, the largest first. | `kind`, `value`, `audience`, `count` |
@@ -356,14 +356,13 @@ curl "https://api.revdoku.com/v1/projects/prj_example/analytics?period=30d&table
       "tables": [
         {
           "name": "missing_pages",
-          "about": "Every address that answered 404. The ones with a page now or before come first, then the most requested.",
+          "about": "Every address that answered 404. The ones that worked before come first, then the most requested.",
           "columns": {
             "path": "The requested address.",
             "requests": "Requests of humans and AI agents.",
             "human_requests": "Those of humans.",
             "ai_agent_requests": "Those of AI agents.",
-            "page_now": "The address of this page now.",
-            "last_worked_on": "The last day when a human got a page at this address.",
+            "last_worked_on": "The last day when a human got a page at this address. null: never in the analytics history.",
             "linked_from": "The page of the site, or the host of the website, that the request names as its source."
           },
           "total_rows": 41,
@@ -374,7 +373,6 @@ curl "https://api.revdoku.com/v1/projects/prj_example/analytics?period=30d&table
               "requests": 22,
               "human_requests": 15,
               "ai_agent_requests": 7,
-              "page_now": "/changelog/",
               "last_worked_on": "2026-11-27",
               "linked_from": null
             }

@@ -32,10 +32,10 @@ Until December 23, 2026, programs that used the name of a browser counted as hum
 | Overview | The traffic and the three lists of the project's **Overview**, for the period that you select. **Analytics** opens this page. |
 | Pages | Each page with its views and reads by each audience. |
 | Sources | Where people come from, and who reads your website. **Referrers** is one list of websites, AI apps, [ref links](#ref-links) and unlocks with your password. The other tabs are **AI agents and bots**, **Countries**, **Devices** and **Links**. Browsers, devices and operating systems are separate daily counts, and Revdoku stores none of them with a visitor. **Links** has the links and the downloads that people select, and **Widget opens**: each time a visitor opens your chat widget on another website, by page. |
-| Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. Each search shows its first result now, and **Try** opens your website with that search. **Readers** lists the AI agents and bots by program, with the company of their network and their country. |
+| Search | What AI agents and people search. **No results** in each list shows only the searches that found nothing. **Try** opens your website with a search. **Readers** lists the AI agents and bots by program, with the company of their network and their country. |
 | Chat | Every chat with the Public AI Agent, the most asked questions first. A chat that went to your team links its ticket. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
-| Errors | Each address that people and AI agents asked for and that does not exist. **Page now** is the address of that page today, **Last worked** the last day that a person got a page there, and **Linked from** the page or website that the request names as its source. |
+| Errors | Each address that people and AI agents asked for and that does not exist. Each address has one number, its requests. **Opened from your pages** lists the addresses that a visitor opened from a page of your website, and **Worked before** the addresses where people got a page before. The CSV also has the last day that an address worked and the page or website that the request came from. |
 
 The buttons above a page turn each audience on or off. **CSV** downloads a table, also every question of **Chat** and every search and page read of **Readers**. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
 
