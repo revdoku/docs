@@ -37,7 +37,7 @@ The menu of a page has **Move…** and **Delete…**. A page shows whether it is
 
 With a connected repository, **Docs** shows the files but does not edit them: change them on GitHub. Revdoku only reads the repository.
 
-A website scan writes no docs page. It reads the public pages of your company's website and writes notes: facts that the Public AI Agent answers from, which are not pages of your docs website. **Scan website…** is in **Support** → **Notes**. See [Notes](/chat#notes).
+A website scan writes no docs page. It reads the public pages of your company's website and writes notes: facts that the Public AI Agent answers from, which are not pages of your docs website. **Scan website…** is in **Support** → **Notes**. See [Notes](/chat#notes). To get docs pages from your website, let your AI app write them: see [Create a docs website from your company website](/guides/docs-from-your-website).
 
 ## Review the live site and suggest changes
 
