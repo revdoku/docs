@@ -322,7 +322,7 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `navigation.footer_columns` | list of objects or null | no | The columns of the footer. Each has a `header` and `items`, which are links. |
 | `primary_color` | string or null | no | The main color, such as `#2563eb`. It wins over the color in `docs.json`. Paid plans. |
 | `primary_color_dark` | string or null | no | The main color in the dark theme, such as `#a78bfa`. `null`: Revdoku chooses it. Paid plans. |
-| `announcement` | string or null | no | One line of Markdown at the top of every page. Paid plans. |
+| `announcement` | string or null | no | One line of Markdown at the top of every page. An empty text or `null` removes it. Paid plans. |
 | `show_announcement` | boolean or null | no | `false` hides the announcement and keeps its text. |
 | `redirects` | list of objects or null | no | `{from, to, status}` rules, replaced as a whole. |
 | `headers` | list of objects or null | no | `{for, headers}` rules, replaced as a whole. |
