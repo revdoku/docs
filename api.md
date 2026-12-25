@@ -104,7 +104,7 @@ Where two writers can meet, a change takes the value that you read. When someone
 | Parameter | Used by | Send |
 | --- | --- | --- |
 | `expected_metadata_version` | `PATCH /v1/projects/{project_id}` | `project.metadata_version` |
-| `expected_sha` | Each file and each delete of `POST …/files`: optional | The `sha` that your last write answered for the file (its Git blob SHA) |
+| `expected_file_hash` | Each file and each delete of `POST …/files`: optional | The `file_hash` of the file that you read or wrote last |
 | `expected_version` | `PATCH` and `DELETE` of a note | The `version` of the note that you read |
 | `expected_internal_note` | `PATCH …/tickets/{ticket_id}` with `internal_note` | The note that you read, or `null` |
 
@@ -180,7 +180,7 @@ curl -X POST https://api.revdoku.com/v1/projects \
 
 ### Archive a project
 
-The API archives a project and brings it back: `POST /v1/projects/{project_id}/archive` and `POST …/unarchive`. An archived project keeps its files and tickets, and its support address stops receiving email.
+The API archives a project and brings it back: `POST /v1/projects/{project_id}/archive` and `POST …/unarchive`. An archived project keeps its files and tickets, and its support address stops receiving email. Unpublish the site first: a project with a live site answers `409 PROJECT_PUBLICATION_ACTIVE`.
 
 Only an administrator of the account deletes a project for good, in the dashboard: archive it, then delete it from **Archived**.
 

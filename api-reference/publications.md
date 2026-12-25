@@ -96,13 +96,6 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/publication" \
 | `publication.project_id` | string | The project whose files the site publishes. |
 | `publication.offline_reason` | string: `suspended`, `unpublished`, `expired`, `unavailable` or null | Why a site that was built does not serve visitors now: suspended (a policy hold), unpublished (taken down), expired (a preview after 24 hours) or unavailable (its files are not there). A site that is ready and not live always has one. Null while it is live, and while it builds. |
 | `publication.republish_reasons` | array of string (enum, see OpenAPI) | Why the live site is older than the saved site settings or notes: layout, chat (the settings of the chat or the way to a person), address (the sitemap and page links name an earlier address), widget, badge, indexing, announcement, navigation (the header links, the button, the footer or the color), icon (the site icon changed), page_menu (the Copy options of a page), tweaks, password (the site password was turned on or off in the dashboard, and a publish moves the files of the site to private or public storage), or notes (a note for the AI agent of the site was added, changed or deleted). A settings change never publishes: publish again while the list has a reason. Empty when the live site is current, for a preview and while a publish runs. |
-| `plan_notice` | object or null | The site settings of the project that stay preview-only on the current plan. Null when the plan applies every setting. |
-| `plan_notice.message` | string | What stays preview-only and how to apply it. |
-| `plan_notice.required_plan` | string or null | The plan that applies the settings to the live site. |
-| `plan_notice.upgrade_plan_name` | string or null | The same plan name, for upgrade buttons. |
-| `plan_notice.upgrade_url` | string (uri) | The pricing page. |
-| `plan_notice.preview_available` | boolean | True: a preview shows the settings. |
-| `plan_notice.requirements` | array of object | The settings that stay preview-only. |
 | `credits` | CreditsUsed | The credits of an action: what this request spent, the account's balance after it and, for a publish or a preview, the price that a new version pays when it goes live. See https://app.revdoku.com/pricing.json. |
 | `credits.used` | integer | The credits that this request spent. 0 for work that pays later: a publish pays when its version goes live, and a draft pays when it is written. |
 | `credits.price` | integer or null | The credits of work that pays later: a draft when it is written; a publish or a preview when a new version goes live, for each started 100 pages of the site. For a publish it is the price for the pages of the last build of the site, or of one step (100 pages) when no build is known: the build pays for its own pages. Null for an action that pays nothing later. |
@@ -370,7 +363,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/analytics?period=30d&table
           "next_cursor": "eyJ...",
           "rows": [
             {
-              "path": "/docs/changelog/",
+              "path": "/changelog/",
               "requests": 22,
               "human_requests": 15,
               "ai_agent_requests": 7,
@@ -400,7 +393,7 @@ Guide: [Site analytics](/api#site-analytics)
 
 `GET /v1/projects/{project_id}/ref_links`
 
-Requires project read permission. The named links of the site with their opens, newest first. The opens by day are in the analytics (section sources). Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
+Requires project read permission. The named links of the site with their opens, newest first. The opens in a period are in the analytics (table referrers). Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
 
 **Parameters**
 
@@ -658,7 +651,7 @@ Changes the fields that the body sends and returns every setting. null removes a
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"chat": {"offer": "second"}}'
 ```
 
 **Response** `200`

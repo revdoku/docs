@@ -22,7 +22,7 @@ The connection of your key, with the accounts that it reaches (GET /v1/status), 
 
 ## [Projects](/api-reference/projects)
 
-A project is one website: its docs, its chat and its support tickets. List, create, rename, archive and delete projects.
+A project is one website: its docs, its chat and its support tickets. List, create, rename and archive projects.
 
 | Operation | Request |
 | --- | --- |

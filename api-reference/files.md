@@ -72,18 +72,18 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files" \
       {
         "id": "df_example",
         "project_id": "prj_example",
-        "name": "summary.txt",
-        "path": "reports/summary.txt",
+        "name": "index.md",
+        "path": "_docs/index.md",
         "role": "source",
         "deleted": false,
         "current_file_version": {
           "id": "dfrev_example",
           "file_id": "df_example",
           "version_number": 0,
-          "name": "summary.txt",
-          "content_type": "text/plain",
+          "name": "index.md",
+          "content_type": "text/markdown",
           "size_bytes": 1234,
-          "sha256": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7",
+          "file_hash": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7",
           "deleted": false,
           "ready": true,
           "has_text": false,
@@ -164,10 +164,10 @@ Writes, changes and deletes files of _docs/ of a project without a connected Git
 | `files[].path` | string | yes | A path in _docs/. |
 | `files[].content` | string | no | The text of the file (UTF-8). |
 | `files[].content_base64` | string | no | The bytes of the file, at most 256 KB (an image). |
-| `files[].expected_sha` | string | no | Optional: the Git blob SHA that the client read. A stale value answers 409 FILE_VERSION_CONFLICT. |
+| `files[].expected_file_hash` | string | no | Optional: the file_hash of the file that you read or wrote last. When the file changed since then, the answer is 409 FILE_VERSION_CONFLICT and nothing is written. |
 | `deletes` | array of object | no | The files to delete. A move is a write of the new path and a delete of the old one. |
 | `deletes[].path` | string | yes |  |
-| `deletes[].expected_sha` | string | no |  |
+| `deletes[].expected_file_hash` | string | no | Optional, as expected_file_hash of files. |
 
 **Example**
 
@@ -175,7 +175,7 @@ Writes, changes and deletes files of _docs/ of a project without a connected Git
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"files": [{"path": "_docs/guides/setup.md", "content": "# Setup"}]}'
 ```
 
 **Response** `201`
@@ -184,7 +184,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
 | --- | --- | --- |
 | `files` | array of DocsWriteResult |  |
 | `files[].path` | string |  |
-| `files[].sha` | string | The Git blob SHA of the new version. |
+| `files[].file_hash` | string | The hash of the new content, as file_hash of a file version. It changes only when the content changes. Send it as expected_file_hash with your next change of the file. |
 
 <Accordion title="Example response">
 
@@ -195,7 +195,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
     "files": [
       {
         "path": "_docs/guides/setup.mdx",
-        "sha": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+        "file_hash": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7"
       }
     ]
   }
@@ -210,7 +210,7 @@ Guide: [Files](/api#files)
 
 `GET /v1/projects/{project_id}/files/by_path`
 
-Returns file metadata only. Read content with the download endpoint. The disposition and content_url parameters return INVALID_ARGUMENT.
+Returns file metadata only. Read content with the download endpoint.
 
 **Parameters**
 
@@ -224,7 +224,7 @@ Returns file metadata only. Read content with the download endpoint. The disposi
 ```sh
 curl -G "https://api.revdoku.com/v1/projects/prj_example/files/by_path" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
-  --data-urlencode "path=notes/todo.txt"
+  --data-urlencode "path=_docs/index.md"
 ```
 
 **Response** `200`
@@ -300,7 +300,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/download"
 | `version.file_id` | string |  |
 | `version.name` | string or null |  |
 | `version.content_type` | string |  |
-| `version.sha256` | string or null |  |
+| `version.file_hash` | string or null | The hash of the file's content. It changes only when the content changes. Send it as expected_file_hash with your next change of the file. |
 | `version.created_by_system` | string or null |  |
 | `version.deleted` | boolean | True for the version that records a deletion. |
 | `version.ready` | boolean |  |

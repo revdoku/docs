@@ -1,7 +1,7 @@
 ---
 title: "Projects API reference"
 sidebarTitle: "Projects"
-description: "A project is one website: its docs, its chat and its support tickets. List, create, rename, archive and delete projects."
+description: "A project is one website: its docs, its chat and its support tickets. List, create, rename and archive projects."
 ---
 
 | Operation | Request |
@@ -24,7 +24,7 @@ Lists active projects by default, newest first. Counts and pages cover only proj
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `status` | string: `active`, `archived`, `all` | no |  |
-| `q` | string | no | Case-insensitive text in the project ID, or in the title or address when the key can see the address. |
+| `q` | string | no | Case-insensitive text in the project ID, or in the title or address when the key can see the address, or in the tags or the internal note when it can see them. |
 | `tag` | string | no | Only the projects with this tag. A connection that may not read tags gets no project. |
 | `include_client_accounts` | boolean | no | True also lists the projects of the client accounts of the agency; account_id of each project names its account. Needs a connection of the agency owner that includes the client accounts, else the answer is 422 INVALID_ARGUMENT. |
 | `limit` | integer | no |  |
@@ -53,7 +53,7 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].archived_at` | string (date-time) or null |  |
 | `projects[].storage_bytes` | integer (int64) |  |
 | `projects[].files_count` | integer (int64) | Current files. |
-| `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. Send it as expected_project_version. |
+| `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. |
 | `projects[].version_number` | integer |  |
 | `projects[].tags` | array of string or null | The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects. |
 | `projects[].internal_note` | string or null | The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags. |
@@ -124,7 +124,7 @@ Guide: [Projects](/api#projects)
 
 `POST /v1/projects`
 
-Waits until the address can receive email. Every project gets the address support@<name>.revdoku.net. email.username is the project's name: lowercase letters, digits and single hyphens, 3 to 63 characters, also the name of its site. A name that another project uses as an address or a site address, or that another account used, returns EMAIL_ALREADY_EXISTS; your account can use its own earlier names again. Without email.username the address takes the title's name when it is free, else two readable words. If confirmation does not finish, EMAIL_NOT_READY returns the created project_id in error.details: read that project instead of creating another. The title defaults to email.username; a title that another active project uses returns 409 PROJECT_TITLE_TAKEN. Its files come from a GitHub repository: connect one with the GitHub operations. Never retry a creation automatically.
+Waits until the address can receive email. Every project gets the address support@<name>.revdoku.net. email.username is the project's name: lowercase letters, digits and single hyphens, 3 to 63 characters, also the name of its site. A name that another project uses as an address or a site address, or that another account used, returns EMAIL_ALREADY_EXISTS; your account can use its own earlier names again. Without email.username the address takes the title's name when it is free, else two readable words. If confirmation does not finish, EMAIL_NOT_READY returns the created project_id in error.details: read that project instead of creating another. The title defaults to email.username; a title that another active project uses returns 409 PROJECT_TITLE_TAKEN. Its docs come from a GitHub repository (connect one with the GitHub operations), or from the files that you write. Never retry a creation automatically.
 
 **Request body**
 
@@ -134,7 +134,7 @@ Waits until the address can receive email. Every project gets the address suppor
 | `description` | string | no | A short public description of the site. Link previews show it for a page without its own description. For a private note use internal_note. |
 | `tags` | array of string or null | no | At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects. |
 | `internal_note` | string or null | no | The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags. |
-| `metadata` | object | no | Your own JSON object. A key that starts with publication_, and revdoku_attribution, allow_search_indexing, access_email_allowlist and website_project, are site settings: they answer 422 INVALID_ARGUMENT. Change them with PATCH /v1/projects/{project_id}/site_settings. |
+| `metadata` | object | no | Your own JSON object. Revdoku keeps some keys for itself, such as each key that starts with publication_: they answer 422 INVALID_ARGUMENT. The settings of the site have their own operation: PATCH /v1/projects/{project_id}/site_settings. |
 | `email` | ProjectEmailOptions | no |  |
 | `email.username` | string | no | The project's name, the same name as its site; the address is support@<name>.revdoku.net. Dots and underscores become hyphens; it needs 3 to 63 lowercase letters, digits and single hyphens (fewer than 3 returns EMAIL_NAME_INVALID). Omit to use the title's name or two readable words; blank/null is invalid. Unavailable names return EMAIL_ALREADY_EXISTS. |
 | `email.domain` | string | no | The built-in domain revdoku.net. Omit for the default domain. |
@@ -211,7 +211,7 @@ Guide: [Create a project](/api#create-a-project)
 
 `GET /v1/projects/{project_id}`
 
-Reading never changes the project. Read address settings, emails and files through their own endpoints.
+Reading never changes the project. Read its tickets, files and site with their own operations.
 
 **Parameters**
 
@@ -298,7 +298,7 @@ metadata must be a JSON object. It replaces the stored object; {} clears it. Sen
 | `tags` | array of string or null | no | At most 5 tags of the team, such as demo. The list replaces the tags; an empty list or null removes them. Needs a connection of the owner or an administrator of the account (of the agency, for a client account) for all of its projects. |
 | `internal_note` | string or null | no | The team's own note about the project. It is never public. Null removes it. It needs the same connection as tags. |
 | `expected_internal_note` | string or null | no | Only with internal_note: the note that you read, or null when the project had no note. When the stored note is another one, the answer is 409 INTERNAL_NOTE_CONFLICT and nothing changes. |
-| `metadata` | object | no | Replaces the whole object. Your own JSON object. A key that starts with publication_, and revdoku_attribution, allow_search_indexing, access_email_allowlist and website_project, are site settings: they answer 422 INVALID_ARGUMENT. Change them with PATCH /v1/projects/{project_id}/site_settings. |
+| `metadata` | object | no | Replaces the whole object. Your own JSON object. Revdoku keeps some keys for itself, such as each key that starts with publication_: they answer 422 INVALID_ARGUMENT. The settings of the site have their own operation: PATCH /v1/projects/{project_id}/site_settings. |
 | `expected_metadata_version` | string | no |  |
 
 **Example**
@@ -322,7 +322,7 @@ Guide: [Update a project](/api#update-a-project)
 
 `POST /v1/projects/{project_id}/archive`
 
-Archived projects keep their files and emails and become read-only.
+Archived projects keep their files and emails and become read-only. A project with a live site answers 409 PROJECT_PUBLICATION_ACTIVE: unpublish the site first.
 
 **Parameters**
 

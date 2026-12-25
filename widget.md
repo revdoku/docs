@@ -96,4 +96,4 @@ To know when a client opens the page, use a [ref link](/analytics#ref-links): **
 
 ## Widget opens
 
-**Analytics** → **Sources** has the tab **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who expands the panel, not a page that only shows the button. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it as `sources.humans.widget_opens` of the [analytics API](/api-reference/publications).
+**Analytics** → **Sources** has the tab **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who expands the panel, not a page that only shows the button. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it in the table `breakdowns` of the [analytics API](/api-reference/publications#get-the-sites-analytics), in the rows with the kind `widget_page`.

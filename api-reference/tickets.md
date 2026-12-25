@@ -166,7 +166,7 @@ Guide: [Tickets](/api#tickets)
 
 `PATCH /v1/projects/{project_id}/tickets/{ticket_id}`
 
-status is open, pending (it waits for the requester) or solved; it changes every ticket of a merged conversation. internal_note sets the team's note on the ticket: it is never sent to the requester, and a change of it is no activity of the ticket. Send expected_internal_note with it, the note that you read: when someone changed the note since, the answer is 409 TICKET_NOTE_CONFLICT and nothing changes. add_labels labels the first message; remove_labels removes the labels from every message. Built-in labels such as Junk change only in the dashboard. While an agent works on a message, a label change returns 423 EMAIL_LOCKED. An archived project returns 403 PROJECT_ARCHIVED, and a project that another actor locked returns 423 PROJECT_LOCKED.
+status is open, pending (it waits for the requester) or solved. internal_note sets the team's note on the ticket: it is never sent to the requester, and a change of it is no activity of the ticket. Send expected_internal_note with it, the note that you read: when someone changed the note since, the answer is 409 TICKET_NOTE_CONFLICT and nothing changes. add_labels labels the first message; remove_labels removes the labels from every message. Built-in labels such as Junk change only in the dashboard. While an agent works on a message, a label change returns 423 EMAIL_LOCKED. An archived project returns 403 PROJECT_ARCHIVED, and a project that another actor locked returns 423 PROJECT_LOCKED.
 
 Requires project write permission.
 
@@ -193,7 +193,7 @@ Requires project write permission.
 curl -X PATCH "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"status": "solved"}'
 ```
 
 **Response** `200`
@@ -318,7 +318,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/tickets/tkt_example/messag
 | `messages[].direction` | string: `received`, `sent` | received for incoming email; sent for email sent from this project. |
 | `messages[].delivery` | EmailDelivery or null | Sent messages only: the status of the delivery and the result for each recipient. Null for a received message. |
 | `messages[].labels` | array of EmailLabel | Labels on the email. When the AI filter is on for the account, it adds the label Junk to a junk message and the label sales to a message about buying, a few seconds after the email arrives, usually after the ticket event. Other messages get no label from it. Fields: `id`, `name`, `color`. |
-| `messages[].withheld` | boolean | True means Revdoku hides the email's content from API keys and MCP: the subject, display names, sender address (except its domain), body and attachments. If labels includes the Junk label, the email is junk: skip it. Downloads of the email and its files return EMAIL_WITHHELD, and a person can review it in the dashboard. Otherwise AI labels have not checked it yet: keep its ID and read it again with getTicketMessage / get_ticket_message after a few seconds. The read returns 503 EMAIL_LABELING_PENDING with Retry-After until the label is ready (at most about one minute). Do not drop a pending email. |
+| `messages[].withheld` | boolean | True means Revdoku hides the email's content from API keys and MCP: the subject, display names, sender address (except its domain), body and attachments. If labels includes the Junk label, the email is junk: skip it. Downloads of the email and its files return EMAIL_WITHHELD, and a person can review it in the dashboard. Otherwise AI labels have not checked it yet: keep its ID and read it again with getTicketMessage after a few seconds. The read returns 503 EMAIL_LABELING_PENDING with Retry-After until the label is ready (at most about one minute). Do not drop a pending email. |
 | `messages[].attachment_count` | integer |  |
 | `messages[].read` | boolean |  |
 | `messages[].read_at` | string (date-time) or null |  |

@@ -78,7 +78,7 @@ Changes a project, or archives it.
 | `action` | What it does | API |
 | --- | --- | --- |
 | `update` | Changes the title, the description, the tags, the internal note or the metadata. | [Update a project title, description, tags, internal note or metadata](/api-reference/projects#update-a-project-title-description-tags-internal-note-or-metadata) |
-| `archive` | Archives the project. Its support address stops receiving email. | [Archive a project](/api-reference/projects#archive-a-project) |
+| `archive` | Archives the project. Its support address stops receiving email. A live site must be unpublished first. | [Archive a project](/api-reference/projects#archive-a-project) |
 | `unarchive` | Brings an archived project back. | [Unarchive a project](/api-reference/projects#unarchive-a-project) |
 
 | Argument | Type | Required | Description |
@@ -254,10 +254,10 @@ Writes and deletes docs pages of a project without a GitHub repository. With a r
 | `files[].path` | string | yes | The path of the file, such as `_docs/guides/setup.md`. |
 | `files[].content` | string | no | The text. |
 | `files[].content_base64` | string | no | The bytes of an image, at most 256 KB, in place of `content`. |
-| `files[].expected_sha` | string | no | The `sha` that you read. When the file changed since then, nothing is written. |
+| `files[].expected_file_hash` | string | no | The `file_hash` that you read. When the file changed since then, nothing is written. |
 | `deletes` | list of objects | no | The files to delete. |
 | `deletes[].path` | string | yes | The path of the file. |
-| `deletes[].expected_sha` | string | no | The `sha` that you read. When the file changed since then, nothing is deleted. |
+| `deletes[].expected_file_hash` | string | no | The `file_hash` that you read. When the file changed since then, nothing is deleted. |
 
 ## Site
 
