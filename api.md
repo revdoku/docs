@@ -104,7 +104,7 @@ Where two writers can meet, a change takes the value that you read. When someone
 | Parameter | Used by | Send |
 | --- | --- | --- |
 | `expected_metadata_version` | `PATCH /v1/projects/{project_id}` | `project.metadata_version` |
-| `expected_sha` | Each file and each delete of `POST …/files`: optional | The `sha256` of the file version that you read, or the `sha` that your last write answered |
+| `expected_file_hash` | Each file and each delete of `POST …/files`: optional | The `file_hash` of the file that you read or wrote last |
 | `expected_version` | `PATCH` and `DELETE` of a note | The `version` of the note that you read |
 | `expected_internal_note` | `PATCH …/tickets/{ticket_id}` with `internal_note` | The note that you read, or `null` |
 

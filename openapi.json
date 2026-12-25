@@ -2495,7 +2495,7 @@
                           "name": "index.md",
                           "content_type": "text/markdown",
                           "size_bytes": 1234,
-                          "sha256": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7",
+                          "file_hash": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7",
                           "deleted": false,
                           "ready": true,
                           "has_text": false,
@@ -2630,7 +2630,7 @@
                     "files": [
                       {
                         "path": "_docs/guides/setup.mdx",
-                        "sha": "3b18e512dba79e4c8300dd08aeb37f8e728b8dad"
+                        "file_hash": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7"
                       }
                     ]
                   }
@@ -6455,11 +6455,12 @@
           "content_type": {
             "type": "string"
           },
-          "sha256": {
+          "file_hash": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "The hash of the file's content. It changes only when the content changes. Send it as expected_file_hash with your next change of the file."
           },
           "created_by_system": {
             "type": [
@@ -6547,7 +6548,7 @@
           "version_number",
           "name",
           "content_type",
-          "sha256",
+          "file_hash",
           "created_by_system",
           "deleted",
           "ready",
@@ -9252,9 +9253,9 @@
                   "type": "string",
                   "description": "The bytes of the file, at most 256 KB (an image)."
                 },
-                "expected_sha": {
+                "expected_file_hash": {
                   "type": "string",
-                  "description": "Optional: the sha256 of the file version that you read, or the sha that your last write answered. A stale value answers 409 FILE_VERSION_CONFLICT."
+                  "description": "Optional: the file_hash of the file that you read or wrote last. When the file changed since then, the answer is 409 FILE_VERSION_CONFLICT and nothing is written."
                 }
               }
             },
@@ -9273,9 +9274,9 @@
                 "path": {
                   "type": "string"
                 },
-                "expected_sha": {
+                "expected_file_hash": {
                   "type": "string",
-                  "description": "Optional, as expected_sha of files."
+                  "description": "Optional, as expected_file_hash of files."
                 }
               }
             },
@@ -9291,15 +9292,15 @@
         "type": "object",
         "required": [
           "path",
-          "sha"
+          "file_hash"
         ],
         "properties": {
           "path": {
             "type": "string"
           },
-          "sha": {
+          "file_hash": {
             "type": "string",
-            "description": "The Git blob SHA of the new version."
+            "description": "The hash of the new content, as file_hash of a file version. It changes only when the content changes. Send it as expected_file_hash with your next change of the file."
           }
         }
       },

@@ -117,7 +117,7 @@ The option starts checked for a rule of your team, such as the tone, the signatu
 **Settings** → **Support email** shows the support address of the project, such as `support@acme.revdoku.net`, and whether it receives email. The address follows the name of your website: when you change the `revdoku.net` address of the website, the support address moves with it, and the earlier address keeps receiving.
 
 - Turn off **Allow incoming emails** to stop new email for the project. Your tickets stay.
-- The switch for forwarded emails lets your team forward customer emails to the support address.
+- **Forwarded emails become new tickets** lets your team forward customer emails to the support address.
 
 ## Keep your inbox clean
 

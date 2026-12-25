@@ -254,10 +254,10 @@ Writes and deletes docs pages of a project without a GitHub repository. With a r
 | `files[].path` | string | yes | The path of the file, such as `_docs/guides/setup.md`. |
 | `files[].content` | string | no | The text. |
 | `files[].content_base64` | string | no | The bytes of an image, at most 256 KB, in place of `content`. |
-| `files[].expected_sha` | string | no | The `sha256` that you read. When the file changed since then, nothing is written. |
+| `files[].expected_file_hash` | string | no | The `file_hash` that you read. When the file changed since then, nothing is written. |
 | `deletes` | list of objects | no | The files to delete. |
 | `deletes[].path` | string | yes | The path of the file. |
-| `deletes[].expected_sha` | string | no | The `sha256` that you read. When the file changed since then, nothing is deleted. |
+| `deletes[].expected_file_hash` | string | no | The `file_hash` that you read. When the file changed since then, nothing is deleted. |
 
 ## Site
 
