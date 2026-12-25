@@ -53,7 +53,7 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].archived_at` | string (date-time) or null |  |
 | `projects[].storage_bytes` | integer (int64) |  |
 | `projects[].files_count` | integer (int64) | Current files. |
-| `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. Send it as expected_project_version. |
+| `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. |
 | `projects[].version_number` | integer |  |
 | `projects[].tags` | array of string or null | The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects. |
 | `projects[].internal_note` | string or null | The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags. |
