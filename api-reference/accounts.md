@@ -14,7 +14,7 @@ description: "The connection of your key, with the accounts that it reaches (GET
 
 `GET /v1/status`
 
-Works with every API key, including project-scoped keys. The answer is status: the selected account, every account that the key reaches (accounts, with default_account_id), the connection, the user and the versions. Send an id of accounts as account_id to act in that account. Read quotas with GET /v1/account/limits.
+Works with every API key, including project-scoped keys. The answer is status: the selected account, every account that the key reaches (accounts, with default_account_id), the connection, the user and the server version. Send an id of accounts as account_id to act in that account. Read quotas with GET /v1/account/limits.
 
 **Example**
 
@@ -163,7 +163,7 @@ curl -X POST "https://api.revdoku.com/v1/accounts" \
 | `account.agency_account` | object or null | Parent agency only when granted to this credential. Null does not make a client independent. Fields: `id`, `name`. |
 | `account.region` | string or null |  |
 | `account.status` | string: `active`, `read_only` | The state of the account, which Revdoku or billing sets. It is not background work and has its own values, not those of WorkStatus: active, or read_only (changes are refused with 423 ACCOUNT_READ_ONLY or ACCOUNT_SUSPENDED; reads still work). |
-| `account.status_reason` | string or null | Why the account is read_only, for example suspended, agency_subscription_inactive or subscription_required (the trial or the subscription ended). Null while active. |
+| `account.status_reason` | string or null | Why the account is read_only: suspension (a policy hold), billing (an operator made the account read-only because its plan ended), agency_subscription_inactive (the Agency plan of the account or of its agency ended), or manual or demo (set by Revdoku). Null while active. |
 | `account.previous_status` | string or null | The status before the last change. Null without a change. |
 | `account.status_updated_at` | string (date-time) or null | When the status changed last. |
 | `account.restriction` | object or null | What a read_only account cannot do and why: {code, message}, with the policy link and the support address of a suspension. Null without a restriction. |

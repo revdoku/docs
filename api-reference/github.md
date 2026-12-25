@@ -128,7 +128,7 @@ Reads the file list of one branch and answers what it holds: the folders with do
 | `repo_owner` | string | no | The owner of the repository, as for connectGithubRepository. Send it with repo_name, or neither for the connected repository. |
 | `repo_name` | string | no | The name of the repository. |
 | `branch` | string | no | The branch to read. Default: the repository's default branch, or the linked branch for the connected repository. |
-| `repo_path` | string | no | A folder that publishable and reason describe, such as docs. The branch must have it: else 422 GITHUB_SYNC_PATH_NOT_FOUND. |
+| `repo_path` | string | no | A folder that publishable and not_publishable_reason describe, such as docs. The branch must have it: else 422 GITHUB_SYNC_PATH_NOT_FOUND. |
 | `installation_id` | integer | no | The connected GitHub account that reads the repository. Default: the connected account of repo_owner. |
 
 **Example**
@@ -147,7 +147,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/github/scan" \
 | `scan.repo_name` | string |  |
 | `scan.repo_full_name` | string |  |
 | `scan.branch` | string | The branch that was read. |
-| `scan.repo_path` | string or null | The folder that publishable and reason describe: the repo_path that you sent, else the folder of the connected link when you scan the connected repository, else recommended_path. |
+| `scan.repo_path` | string or null | The folder that publishable and not_publishable_reason describe: the repo_path that you sent, else the folder of the connected link when you scan the connected repository, else recommended_path. |
 | `scan.publishable` | boolean | True when the folder looks like docs: a docs.json or mint.json, or Markdown pages. False when it looks like source code or has no Markdown page. A first publish of a folder that looks like source code answers 409 PUBLICATION_SOURCE_CODE unless confirm_source_code is true. A folder of HTML pages is no site: Revdoku publishes docs, not static websites. |
 | `scan.not_publishable_reason` | string or null | Why the folder does not look like a site, in one sentence. Null when publishable is true. |
 | `scan.recommended_path` | string or null | The folder that Revdoku recommends: the first entry of folders. Pass it as repo_path to connectGithubRepository. Null is the whole repository. |

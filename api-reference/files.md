@@ -72,16 +72,16 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files" \
       {
         "id": "df_example",
         "project_id": "prj_example",
-        "name": "summary.txt",
-        "path": "reports/summary.txt",
+        "name": "index.md",
+        "path": "_docs/index.md",
         "role": "source",
         "deleted": false,
         "current_file_version": {
           "id": "dfrev_example",
           "file_id": "df_example",
           "version_number": 0,
-          "name": "summary.txt",
-          "content_type": "text/plain",
+          "name": "index.md",
+          "content_type": "text/markdown",
           "size_bytes": 1234,
           "sha256": "0d6a3c2b8f5e41a7c9b2d4e6f8a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7",
           "deleted": false,
@@ -164,10 +164,10 @@ Writes, changes and deletes files of _docs/ of a project without a connected Git
 | `files[].path` | string | yes | A path in _docs/. |
 | `files[].content` | string | no | The text of the file (UTF-8). |
 | `files[].content_base64` | string | no | The bytes of the file, at most 256 KB (an image). |
-| `files[].expected_sha` | string | no | Optional: the Git blob SHA that the client read. A stale value answers 409 FILE_VERSION_CONFLICT. |
+| `files[].expected_sha` | string | no | Optional: the sha256 of the file version that you read, or the sha that your last write answered. A stale value answers 409 FILE_VERSION_CONFLICT. |
 | `deletes` | array of object | no | The files to delete. A move is a write of the new path and a delete of the old one. |
 | `deletes[].path` | string | yes |  |
-| `deletes[].expected_sha` | string | no |  |
+| `deletes[].expected_sha` | string | no | Optional, as expected_sha of files. |
 
 **Example**
 
@@ -175,7 +175,7 @@ Writes, changes and deletes files of _docs/ of a project without a connected Git
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"files": [{"path": "_docs/guides/setup.md", "content": "# Setup"}]}'
 ```
 
 **Response** `201`
@@ -210,7 +210,7 @@ Guide: [Files](/api#files)
 
 `GET /v1/projects/{project_id}/files/by_path`
 
-Returns file metadata only. Read content with the download endpoint. The disposition and content_url parameters return INVALID_ARGUMENT.
+Returns file metadata only. Read content with the download endpoint.
 
 **Parameters**
 
@@ -224,7 +224,7 @@ Returns file metadata only. Read content with the download endpoint. The disposi
 ```sh
 curl -G "https://api.revdoku.com/v1/projects/prj_example/files/by_path" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
-  --data-urlencode "path=notes/todo.txt"
+  --data-urlencode "path=_docs/index.md"
 ```
 
 **Response** `200`
