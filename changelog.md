@@ -17,6 +17,7 @@ New features, improvements and fixes in Revdoku, newest first.
 - A ref link that somebody opened can no longer be deleted by mistake.
 - **Errors** in **Analytics** is now **Not found**, with the source of each request in a column of its own.
 - **Activity** → **Logs** is a table with the values as they were recorded.
+- The hash of a file has one name in the API and in MCP: `file_hash`. Send it back as `expected_file_hash` when you change the file. The names `sha256`, `sha` and `expected_sha` no longer work. See [Write docs files](/api-reference/files#write-docs-files).
 
 ## 1.0.794 — 2026-12-25
 
