@@ -2,6 +2,22 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.795 — 2026-12-26
+
+### Added
+
+- Switch the chart in the **Overview** of a project and in **Analytics** between bars and lines, with the button on the chart.
+- Pin a project from its **⋮** menu. Pinned projects are first in the project menu of the sidebar.
+- Open a ref link from **Analytics** → **Sources** to see its address and all its opens.
+
+### Improved
+
+- Ref links now have `?ref=` in their address, so a visitor can see what it is. Copy the new address from **Settings** → **General** → **Ref Links**: opens of an address with `?r=` no longer count. See [Ref links](/analytics#ref-links).
+- The notice of an opened ref link names the link, the website and the total opens.
+- A ref link that somebody opened can no longer be deleted by mistake.
+- **Errors** in **Analytics** is now **Not found**, with the source of each request in a column of its own.
+- **Activity** → **Logs** is a table with the values as they were recorded.
+
 ## 1.0.794 — 2026-12-25
 
 ### Added
