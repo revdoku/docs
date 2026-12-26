@@ -35,7 +35,7 @@ Until December 23, 2026, programs that used the name of a browser counted as hum
 | Search | Every search on your website, one row for each text, with who searched it. The buttons above the page have the number of searches of AI agents and of people and choose which to list, and the chips narrow the list to one AI agent, one country or **No results**. **Try** opens your website with a search; it shows when you point at a row, or tap a search on a phone. **AI agents and bots** lists the programs that read your website, with the company of their network and their country. A program that gives no name shows as its network and country. |
 | Chat | Every chat with the Public AI Agent, the most asked questions first. A check mark means that the AI answered, and a cross that it found no answer. **Answers** says how many questions of the chat got an answer. Select a question to read the chat. Select several chats and then **Read** to read them one after the other. **Markdown** shows the same chats as Markdown text, and **Copy as Markdown** copies it, for example for your AI app. An arrow, **Passed to a person**, means that the AI did not answer and showed your contact form or address, for example for "Can I book a demo?": such a question counts neither as answered nor as unanswered. When the visitor sends the contact form, the chat creates a ticket: its link is beside the question, and **Created a ticket** lists these chats. |
 | Feedback | The answers to "Was this page helpful?", with the comments. |
-| Errors | Each address that somebody asked for and that does not exist, with the number of requests. The buttons above the page choose whose requests count: AI agents, people or bots. When a request names the page or website that it came from, it shows under the address. The CSV also has the last day that an address worked. |
+| Not found | Each address that somebody asked for and that does not exist, with the number of requests. The buttons above the page choose whose requests count: AI agents, people or bots. **Source** is the page or website that the request came from, when the request names it. The CSV also has the last day that an address worked. |
 
 The buttons above a page show the total of each audience with its change, and turn the audience on or off. When a number does not cover the whole period, the button names the day from which it counts. **CSV** downloads a table, also every question of **Chat** and every search and page read of **AI agents and bots**. For the length of the history, see [Pricing](https://app.revdoku.com/pricing).
 
@@ -43,15 +43,17 @@ The analytics show every search, question and address as it came, also text that
 
 ## Ref links
 
-A ref link is an address of your website for one person or one place, such as `https://acme.revdoku.net/?r=k3x9`. Use it to see that somebody opened a demo that you sent. Ref links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
+A ref link is an address of your website for one person or one place, such as `https://acme.revdoku.net/?ref=k3x9`. Use it to see that somebody opened a demo that you sent. Ref links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
 
 1. In **Settings** → **General** → **Ref links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
-2. Copy the address and send it. You can add the same `?r=` code to any page of the website.
-3. You get a notice for the first open of each day. **Settings** → **General** → **Ref links** shows all opens and the last one. **Analytics** → **Sources** → **Referrers** shows the opens in a period as `ref:k3x9:Demo for Maria`, beside the websites and AI apps. Select **Ref links** above the list to see only them.
+2. Copy the address and send it. You can add the same `?ref=` code to any page of the website. A new link starts to count after about two minutes. You do not need to publish the website again.
+3. You get a notice for the first open of each day, with the name of the link and its total opens. **Settings** → **General** → **Ref links** shows all opens and the last one. **Analytics** → **Sources** → **Referrers** shows the opens in a period as `ref:k3x9:Demo for Maria`, beside the websites and AI apps. Select **Ref links** above the list to see only them.
 
 A ref link gives no access: a [website with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a website you also get a notice when a visitor types the password, and **Referrers** counts it as `access:password`. An open counts in every browser, also with Do Not Track or Global Privacy Control. Bots, link previews and visitors who select **Disable analytics** on the Privacy page of your website do not count. With a link, Revdoku keeps the number of opens for each day and the time of the last open. It keeps no IP address, country or browser. A link that you name after a person shows when that person opened it, so treat it as personal data. The Privacy page of your website tells visitors about ref links.
 
-When you delete a link, its address still opens the website, but new opens do not count under the link. The earlier opens stay in **Referrers** with the mark **Deleted**. The name of the link stays there too, for as long as Revdoku keeps the analytics of your website. To remove a name sooner, rename the link before you delete it.
+Only the codes of your own links count. Any other `?ref=` in an address is an ordinary visit.
+
+You can delete a link that nobody opened. Its address still opens the website, but it does not count. A link that somebody opened stays, so that your analytics can name its opens. To remove the name of a person, rename the link.
 
 ## Find what your docs miss
 
