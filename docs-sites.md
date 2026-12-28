@@ -20,7 +20,7 @@ The setup after signup does this for you. To connect a repository later:
 3. Choose the repository. Revdoku finds the folder with your docs. To use another folder or branch, change it under the detected folder.
 4. Select **Import and publish**. Revdoku copies the files and publishes your website.
 
-A project that has files in **Docs** cannot connect a repository, also not an empty one. Add those files to the repository, delete them from **Docs**, then connect. Revdoku copies the files of the repository to **Docs**.
+A project that has files in **Docs** cannot connect a repository, also not an empty one. Add those files to the repository, delete them from **Docs**, then connect. Your AI app can do this for you: see [Move your docs to GitHub](/guides/move-docs-to-github).
 
 No docs repository yet? Start from a template on GitHub: [template-api](https://github.com/revdoku/template-api), [template-product](https://github.com/revdoku/template-product), [template-sdk](https://github.com/revdoku/template-sdk), [template-mcp-server](https://github.com/revdoku/template-mcp-server) or [template-mobile-app](https://github.com/revdoku/template-mobile-app). Select **Use this template** on GitHub, then connect your copy.
 

@@ -78,6 +78,7 @@ More ideas:
 - "Add a page about refunds to my docs, and show me a preview before you publish it."
 - "Scan acme.com and write notes for the Public AI Agent. Show me the notes before you publish."
 - "Create a docs website from acme.com." [Create a docs website from your company website](/guides/docs-from-your-website) has the whole prompt.
+- "Move my docs to a GitHub repository." [Move your docs to GitHub](/guides/move-docs-to-github) has the whole prompt.
 
 Most AI apps ask you before a tool changes something, such as a reply or a publish.
 
