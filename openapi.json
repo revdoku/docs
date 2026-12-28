@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "28.0.0",
+    "version": "28.1.0",
     "description": "A project is one website: its docs, its chat and its support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://docs.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -3503,7 +3503,7 @@
           "Publications"
         ],
         "summary": "Get the site settings",
-        "description": "Returns the settings of the project's site: the layout, search indexing, the badge, the chat, the way to a person, the header and footer, the color and the announcement. A field is null when the project has no setting. Requires project read permission.",
+        "description": "Returns the settings of the project's site: the layout, search indexing, the Revdoku branding, the chat, the way to a person, the header and footer, the color and the announcement. A field is null when the project has no setting. Requires project read permission.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -8169,7 +8169,7 @@
               "boolean",
               "null"
             ],
-            "description": "The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
+            "description": "The Revdoku branding: the badge in the footer and the name in the chat. false needs a higher plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
           },
           "chat": {
             "type": "object",
@@ -8599,7 +8599,7 @@
               "boolean",
               "null"
             ],
-            "description": "The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
+            "description": "The Revdoku branding: the badge in the footer and the name in the chat. false needs a higher plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
           },
           "chat": {
             "type": [

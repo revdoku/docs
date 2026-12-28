@@ -308,7 +308,7 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `layout` | string or null | no | The layout of the docs: `sidebar`, `notebook` or `minimal`. Paid plans. |
 | `hide_from_search_engines` | boolean or null | no | `true` asks search engines not to index the site. |
 | `notify_search_engines` | boolean or null | no | Send changed pages to IndexNow after a publish. `true` needs a paid plan. |
-| `show_badge` | boolean or null | no | The Revdoku badge. `false` needs a paid plan. |
+| `show_badge` | boolean or null | no | Revdoku branding. `false` needs a higher plan. |
 | `chat` | object or null | no | The settings of the chat. |
 | `chat.answers` | boolean or null | no | The AI answers on the docs website. |
 | `chat.widget_answers` | boolean or null | no | The AI answers in the widget. |

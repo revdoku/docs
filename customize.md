@@ -72,7 +72,7 @@ Your website has one primary color for its links and buttons. You can set it in 
 | Hide this site from search engines | Asks search engines not to list your website. The dashboard asks you first. |
 | Notify search engines of changes | After each publish, Revdoku tells Bing and other search engines which pages are new, changed or removed. It is off while the site is hidden from search engines. |
 
-**Settings** → **Misc** has **Show Revdoku badge**, the small "powered by Revdoku" link.
+**Settings** → **Misc** has **Show Revdoku branding**: the small "powered by Revdoku" link on every page and the name Revdoku in the chat. On the Standard and Agency plans you can turn it off. The change shows after the next publish.
 
 ## From code
 
