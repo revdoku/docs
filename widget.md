@@ -19,7 +19,7 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-The tab **Links** has a link that opens the widget on **Contact us**. After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
+The tab **Links** has two links for a website with the widget code: the first opens the widget, and the second opens it on **Contact us**. See [Open the widget from your own button](#open-the-widget-from-your-own-button). After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
 
 ## On your docs pages
 
@@ -77,8 +77,11 @@ Without a script, add an attribute to a link or a button of your page:
 | `data-revdoku-widget="contact"` | Opens the panel on **Contact us**. |
 
 ```html
-<a href="mailto:support@acme.com" data-revdoku-widget="contact">Contact support</a>
+<a href="https://acme.revdoku.net/" data-revdoku-widget="open">Get help</a>
+<a href="https://acme.revdoku.net/" data-revdoku-widget="contact">Contact support</a>
 ```
+
+Copy both links from **Settings** → **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
 
 The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your docs website, so the panel opens faster. Questions and messages from the widget work as on your docs website: see [Chat](/chat) and [Support tickets](/tickets).
 
