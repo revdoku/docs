@@ -74,16 +74,16 @@ Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens
 | Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note `support-agent-soul`. See below. |
 | When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. **Preview** shows it. See [Support tickets](/tickets#contact-form). |
 
-At least one step is on. The other tabs are **Team**, **Widget Code** and **Links**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
+At least one step is on. The other tabs are **Public Team**, **Widget Code** and **Links**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
 
 A change shows on your website after the next publish. Select **Republish** at the top of the page.
 
 ## The people and the AI agent in the chat
 
-Visitors see who answers. Open **Settings** → **Widget & Chat** → **Team**:
+Visitors see who answers. Open **Settings** → **Widget & Chat** → **Public Team**:
 
 - **AI agent**: choose a picture and a name for the Public AI Agent. The name of your website followed by "Agent" is the default.
-- **Your team**: check the people whom visitors see. Nobody shows until you check a person. A person needs a public name first: each person sets it in **Account Settings** → **Profile** → **Public profile**. Visitors see the first three people.
+- **Your team**: check the people whom visitors see. Nobody shows until you check a person. A person needs a public name first: each person sets it, and an avatar, in **Account Settings** → **Public Profile**. Visitors see the first three people.
 
 Your team answers by email. So nobody shows while visitors cannot reach a person, or while they get a link to another website. Republish to use a change.
 
