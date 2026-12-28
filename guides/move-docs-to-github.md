@@ -23,6 +23,7 @@ Your website stays online during the move. Its address, its settings, the notes,
 ## Copy this prompt
 
 Paste the prompt into your AI app. Replace `Acme Docs` with the name of your project.
+You can also copy it with the name filled in: select **Settings** → **GitHub** → **Copy Prompt** in your project.
 
 ```text
 Move the docs of my Revdoku project "Acme Docs" to a new GitHub

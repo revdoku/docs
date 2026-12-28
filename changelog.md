@@ -2,6 +2,26 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.797 — 2026-12-28
+
+### Added
+
+- Write an internal note for your team in the thread of a ticket with **Add note**. Your team gets a notice in the dashboard, and the customer never sees the note. See [Tickets](/tickets).
+- Keep a note about a customer. It shows on all tickets of this customer.
+- Link your own privacy page and terms page at the end of each page of your website, in **Settings** → **Navigation**. They show after the next publish.
+- Move your docs from Revdoku to a GitHub repository with your AI app. Copy the prompt in **Settings** → **GitHub**. See [Move your docs to GitHub](/guides/move-docs-to-github).
+- Get the daily recap only with activity, always or never, in **Account Settings** → **Notifications**.
+
+### Improved
+
+- Your answer to the email of a new request is now an internal note. To send it to the customer, choose **Send as reply to ticket** in **Account Settings** → **Notifications**.
+- See the name, the address and the note of the customer at the top of a ticket, and who wrote each message.
+- The chat on your website stays beside the page in a narrow window, and the search bar uses the full width up to the **Chat** button. This shows after the next publish.
+- Everyone who can read a project now reads its internal note, also the people of a client account.
+- **Show Revdoku badge** is now **Show Revdoku branding**: one switch for the badge and the name Revdoku in the chat. See [Pricing](https://app.revdoku.com/pricing) for the plans that can turn it off.
+- Copy a link that opens the chat on your website from **Settings** → **Widget & Chat** → **Links**.
+- Internal notes of tickets and customers have new names in the API and in MCP. See [Tickets](/api-reference/tickets#change-a-ticket-status-internal-notes-or-labels).
+
 ## 1.0.795 — 2026-12-26
 
 ### Added
