@@ -127,7 +127,8 @@ Email with a virus or spam is refused before it reaches **Support**.
 
 ## More tools
 
-- **Internal note**: a note on a ticket for your team. Customers never see it.
+- **Internal note**: write a note for your team in the thread of a ticket: open the menu at the top of the reply box and select **Internal note**. The panel beside the ticket has one more note, about the customer: it shows on all tickets of this customer. Only the members of your account see these notes. Customers never see them.
+- **Reply to tickets by email**: answer the email of a new request, and your answer goes to the customer or becomes an internal note. Each member chooses this in **Account Settings** → **Notifications**. The default for all members is in **Settings** → **Support email**.
 - **Notifications**: you get an email for each new request. Turn it off, or turn on the daily and weekly recaps, in **Account Settings** → **Notifications**.
 - **Ticket numbers**: **Settings** → **Tickets** → **Misc** sets the next ticket number.
 - **Delete request…** in the menu of a ticket deletes the ticket with all its messages.
