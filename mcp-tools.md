@@ -322,6 +322,8 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `navigation.links` | list of objects or null | no | Header links. |
 | `navigation.primary` | object or null | no | Header button. |
 | `navigation.footer_columns` | list of objects or null | no | The columns of the footer. Each has a `header` and `items`, which are links. |
+| `navigation.privacy_url` | string or null | no | Your privacy page, linked at the end of each page. `null`: the built-in page. |
+| `navigation.terms_url` | string or null | no | Your terms page, linked at the end of each page. `null`: no link. |
 | `primary_color` | string or null | no | The main color, such as `#2563eb`. It wins over the color in `docs.json`. Paid plans. |
 | `primary_color_dark` | string or null | no | The main color in the dark theme, such as `#a78bfa`. `null`: Revdoku chooses it. Paid plans. |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. An empty text or `null` removes it. Paid plans. |

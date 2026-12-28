@@ -583,7 +583,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 | `site_settings.show_badge` | boolean or null | The Revdoku badge in the footer. false needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown. |
 | `site_settings.chat` | object | The chat of the docs site. Fields: `answers`, `widget_answers`, `message`, `offer`, `launcher`, `title`, `widget_websites`, `widget_demo`. |
 | `site_settings.support` | object | How a visitor reaches a person, in force now. Fields: `handoff`, `link_url`. |
-| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`. |
+| `site_settings.navigation` | object | The owner's header and footer, in the shapes of docs.json navbar and footer.links. A paid plan sets them; an account without a plan reads null. Fields: `links`, `primary`, `footer_columns`, `privacy_url`, `terms_url`. |
 | `site_settings.primary_color` | string or null | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. A paid plan sets it; an account without a plan reads null. |
 | `site_settings.primary_color_dark` | string or null | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). A paid plan sets it; an account without a plan reads null. |
 | `site_settings.announcement` | string or null | One line of Markdown at the top of every page. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: none. show_announcement false hides it. |
@@ -630,6 +630,8 @@ Changes the fields that the body sends and returns every setting. null removes a
 | `navigation.links` | array of object or null | no | The header links of the owner. Null: the header follows docs.json. Fields: `label`, `href`. |
 | `navigation.primary` | object or null | no | The button of the header. Null: none (or the button of docs.json while links is null). |
 | `navigation.footer_columns` | array of object or null | no | The footer columns of the owner. Null: the footer follows docs.json. Fields: `header`, `items`. |
+| `navigation.privacy_url` | string or null | no | The owner's privacy page, linked at the end of each page: an http(s) or mailto address, or a path of the site. Null: the built-in Privacy page. |
+| `navigation.terms_url` | string or null | no | The owner's terms page, linked at the end of each page: an http(s) or mailto address, or a path of the site. Null: no Terms link. |
 | `primary_color` | string or null | no | The primary color of the site, such as #2563eb. White text on it needs a contrast of 4.5:1. It replaces docs.json colors.primary. Null: none, so the site shows the color of docs.json. |
 | `primary_color_dark` | string or null | no | The primary color of the site in the dark theme, such as #a78bfa. It needs a contrast of 4.5:1 on the dark page (#0b0f19). Null: the site chooses it (docs.json colors.light, else a lighter color made from the primary color). |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. An empty text or null removes it. Needs a paid plan (403 SITE_SETTING_UPGRADE_REQUIRED). show_announcement false hides it and keeps the text. |

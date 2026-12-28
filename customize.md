@@ -47,6 +47,7 @@ Your website has one primary color for its links and buttons. You can set it in 
 - With **Use custom links instead of docs.json** off, the links come from `navbar` and `footer` in your `docs.json`.
 - Turn the switch on to edit them in the dashboard. The **Header** tab has the links and one button, such as **Sign up**. The **Footer** tab has up to 4 columns of links. Drag a row to change the order.
 - Revdoku adds the **Contact Us** button to the header itself.
+- **Privacy link** and **Terms link** are the links at the end of each page. Without a privacy link, your website links a built-in page that says what it keeps about a visitor. Without a terms link, it shows none.
 
 ## General settings
 
