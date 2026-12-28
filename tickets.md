@@ -54,7 +54,7 @@ The other members of your team get the notice of a new request. The address must
 | Pending | You replied. The ticket waits for the customer. |
 | Solved | Done. A new message from the customer opens it again. |
 
-Your reply comes from your support address. The sender is your public name and the project's name, such as "Dana from Acme". Set your public name in **Account Settings** → **Profile** → **Public profile**. Without it, the sender is the project's name. Its subject starts with the ticket number, such as `[#12]`. A reply can end with a line that names Revdoku.
+Your reply comes from your support address. The sender is your public name and the project's name, such as "Dana from Acme". Set your public name in **Account Settings** → **Profile** → **Public profile**. Without it, the sender is the project's name. Its subject starts with the ticket number, such as `[#1012]`. A reply can end with a line that names Revdoku.
 
 ## The Private AI Drafter
 
@@ -128,9 +128,9 @@ Email with a virus or spam is refused before it reaches **Support**.
 ## More tools
 
 - **Internal note**: write a note for your team in the thread of a ticket: open the menu at the top of the reply box and select **Internal note**. The panel beside the ticket has one more note, about the customer: it shows on all tickets of this customer. Only the members of your account see these notes. Customers never see them.
-- **Reply to tickets by email**: answer the email of a new request, and your answer goes to the customer or becomes an internal note. Each member chooses this in **Account Settings** → **Notifications**. The default for all members is in **Settings** → **Support email**.
-- **Notifications**: you get an email for each new request. Turn it off, or turn on the daily and weekly recaps, in **Account Settings** → **Notifications**.
-- **Ticket numbers**: **Settings** → **Tickets** → **Misc** sets the next ticket number.
+- **Reply to tickets by email**: answer the email of a new request, and your answer becomes an internal note. To send it to the customer instead, open **Account Settings** → **Notifications** and choose **Send as reply to ticket**. Each member chooses for themselves.
+- **Notifications**: you get an email for each new request. Change it in **Account Settings** → **Notifications**. The daily and the weekly recap are there too: get the daily recap only with activity, always or never.
+- **Ticket numbers**: they start at 1000 in each project. Set a higher next number in **Settings** → **Tickets** → **Misc**.
 - **Delete request…** in the menu of a ticket deletes the ticket with all its messages.
 
 ## Connect other tools
