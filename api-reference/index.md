@@ -41,7 +41,7 @@ Support requests from the contact form, the chat and email. Read each ticket and
 | --- | --- |
 | [List tickets](/api-reference/tickets#list-tickets) | `GET /v1/projects/{project_id}/tickets` |
 | [Read a ticket](/api-reference/tickets#read-a-ticket) | `GET /v1/projects/{project_id}/tickets/{ticket_id}` |
-| [Change a ticket: status, internal note or labels](/api-reference/tickets#change-a-ticket-status-internal-note-or-labels) | `PATCH /v1/projects/{project_id}/tickets/{ticket_id}` |
+| [Change a ticket: status, internal notes or labels](/api-reference/tickets#change-a-ticket-status-internal-notes-or-labels) | `PATCH /v1/projects/{project_id}/tickets/{ticket_id}` |
 | [Read the draft of a reply](/api-reference/tickets#read-the-draft-of-a-reply) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/draft` |
 | [Start a draft of a reply](/api-reference/tickets#start-a-draft-of-a-reply) | `POST /v1/projects/{project_id}/tickets/{ticket_id}/draft` |
 | [List the messages of a ticket](/api-reference/tickets#list-the-messages-of-a-ticket) | `GET /v1/projects/{project_id}/tickets/{ticket_id}/messages` |

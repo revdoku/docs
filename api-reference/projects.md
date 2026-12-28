@@ -24,7 +24,7 @@ Lists active projects by default, newest first. Counts and pages cover only proj
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `status` | string: `active`, `archived`, `all` | no |  |
-| `q` | string | no | Case-insensitive text in the project ID, or in the title or address when the key can see the address, or in the tags or the internal note when it can see them. |
+| `q` | string | no | Case-insensitive text in the project ID, or in the title or address when the key can see the address, or in the internal note, or in the tags when it can see them. |
 | `tag` | string | no | Only the projects with this tag. A connection that may not read tags gets no project. |
 | `include_client_accounts` | boolean | no | True also lists the projects of the client accounts of the agency; account_id of each project names its account. Needs a connection of the agency owner that includes the client accounts, else the answer is 422 INVALID_ARGUMENT. |
 | `limit` | integer | no |  |
@@ -56,7 +56,7 @@ curl "https://api.revdoku.com/v1/projects" \
 | `projects[].project_version` | string or null | The current version of the project's file tree. It changes when a sync copies new files from GitHub, and with every file write, move, restore and delete. |
 | `projects[].version_number` | integer |  |
 | `projects[].tags` | array of string or null | The team's tags of the project, in lower case, such as demo. Only the owner and the administrators of the account read them: of the agency, for a project of a client account. Null for a connection that is not one of that account for all of its projects. |
-| `projects[].internal_note` | string or null | The team's own note about the project. It is never public, and the people of a client account never see it. Null without a note, and for a connection that may not read tags. |
+| `projects[].internal_note` | string or null | The team's own note about the project. It is never public. Everyone who can read the project reads it, also the people of a client account. Null without a note. |
 | `projects[].site_updated_at` | string (date-time) or null | When a person, an AI app or GitHub last put a new version of the site live. A rebuild by Revdoku does not count. Null before the first publish. |
 | `projects[].last_opened_at` | string (date-time) or null | The newest open of a ref link of the site. Null while nobody opened one. |
 | `projects[].created_at` | string (date-time) or null |  |

@@ -68,7 +68,7 @@ Creates a project. The name of the project is also the name of its site and of i
 | `title` | string | no | The title. Each active project of an account has its own. |
 | `description` | string | no | A public sentence. Link previews of the site show it. |
 | `tags` | list of strings | no | Private tags of the team, such as demo. Only its owner and administrators see them. |
-| `internal_note` | string or null | no | Private note of the team. Never public. |
+| `internal_note` | string or null | no | Note for the members of the account. Never public. |
 | `metadata` | object | no | Optional JSON object stored with the project. |
 
 ### project_update
@@ -86,7 +86,7 @@ Changes a project, or archives it.
 | `title` | string or null | no | New title, unique among active projects. Empty or `null` clears it. |
 | `description` | string | no | New public description. Replaces the old one. |
 | `tags` | list of strings | no | New private tags of the team. The list replaces the old one; [] removes them. |
-| `internal_note` | string or null | no | New private note of the team. Replaces the old one; `null` removes it. |
+| `internal_note` | string or null | no | New note for the members of the account. Replaces the old one; `null` removes it. |
 | `expected_internal_note` | string or null | no | With `internal_note`: the note that you read, or `null`. A stale value returns `INTERNAL_NOTE_CONFLICT` and changes nothing. |
 | `metadata` | object | no | New metadata object. Replaces the whole object. |
 | `expected_metadata_version` | string | no | The `metadata_version` that you read. A stale value returns `PROJECT_METADATA_CONFLICT` and changes nothing. |
@@ -133,7 +133,7 @@ Answers the person who opened the ticket, or starts a draft.
 
 ### project_ticket_update
 
-Solves or reopens a ticket, and changes its internal note and its labels. API: [Change a ticket: status, internal note or labels](/api-reference/tickets#change-a-ticket-status-internal-note-or-labels).
+Solves or reopens a ticket, adds an internal note, and changes the note about the requester and the labels. API: [Change a ticket: status, internal notes or labels](/api-reference/tickets#change-a-ticket-status-internal-notes-or-labels).
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -141,8 +141,9 @@ Solves or reopens a ticket, and changes its internal note and its labels. API: [
 | `status` | string | no | `open`, `pending` (waits for the requester) or `solved`. |
 | `add_labels` | list of strings | no | Label names to add. |
 | `remove_labels` | list of strings | no | Label names to remove. |
-| `internal_note` | string or null | no | The team's internal note, never sent to the requester. It replaces the note; an empty text removes it. |
-| `expected_internal_note` | string or null | no | With `internal_note`: the note that you read, or `null`. A stale value returns `TICKET_NOTE_CONFLICT` and changes nothing. |
+| `add_internal_note` | string | no | Adds an internal note of the team to the thread, never sent to the requester. |
+| `requester_internal_note` | string or null | no | The team's internal note about the requester, the same on all their tickets. It replaces the note; an empty text removes it. |
+| `expected_requester_internal_note` | string or null | no | With `requester_internal_note`: the note that you read, or `null`. A stale value returns `TICKET_NOTE_CONFLICT` and changes nothing. |
 
 ### project_ticket_download
 
@@ -307,7 +308,7 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `layout` | string or null | no | The layout of the docs: `sidebar`, `notebook` or `minimal`. Paid plans. |
 | `hide_from_search_engines` | boolean or null | no | `true` asks search engines not to index the site. |
 | `notify_search_engines` | boolean or null | no | Send changed pages to IndexNow after a publish. `true` needs a paid plan. |
-| `show_badge` | boolean or null | no | The Revdoku badge. `false` needs a paid plan. |
+| `show_badge` | boolean or null | no | Revdoku branding. `false` needs a higher plan. |
 | `chat` | object or null | no | The settings of the chat. |
 | `chat.answers` | boolean or null | no | The AI answers on the docs website. |
 | `chat.widget_answers` | boolean or null | no | The AI answers in the widget. |
@@ -321,6 +322,8 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `navigation.links` | list of objects or null | no | Header links. |
 | `navigation.primary` | object or null | no | Header button. |
 | `navigation.footer_columns` | list of objects or null | no | The columns of the footer. Each has a `header` and `items`, which are links. |
+| `navigation.privacy_url` | string or null | no | Your privacy page, linked at the end of each page. `null`: the built-in page. |
+| `navigation.terms_url` | string or null | no | Your terms page, linked at the end of each page. `null`: no link. |
 | `primary_color` | string or null | no | The main color, such as `#2563eb`. It wins over the color in `docs.json`. Paid plans. |
 | `primary_color_dark` | string or null | no | The main color in the dark theme, such as `#a78bfa`. `null`: Revdoku chooses it. Paid plans. |
 | `announcement` | string or null | no | One line of Markdown at the top of every page. An empty text or `null` removes it. Paid plans. |
