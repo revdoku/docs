@@ -127,7 +127,7 @@ Email with a virus or spam is refused before it reaches **Support**.
 
 ## More tools
 
-- **Internal note**: select **Add note** in the reply box to write a note for your team in the thread of a ticket. The name and the email address of the customer have a note too: it shows on all tickets of this customer. Only the members of your account see these notes. Customers never see them.
+- **Internal note**: select **Add note** in the reply box to write a note for your team in the thread of a ticket. The name and the email address of the customer have a note too: it shows on all tickets of this customer. When you add a note to a ticket, the other members of your team get a notice in the dashboard, without an email. Only the members of your account see these notes. Customers never see them.
 - **Reply to tickets by email**: answer the email of a new request, and your answer becomes an internal note. To send it to the customer instead, open **Account Settings** → **Notifications** and choose **Send as reply to ticket**. Each member chooses for themselves.
 - **Notifications**: you get an email for each new request. Change it in **Account Settings** → **Notifications**. The daily and the weekly recap are there too: get the daily recap only with activity, always or never.
 - **Ticket numbers**: they start at 1000 in each project. Set a higher next number in **Settings** → **Tickets** → **Misc**.
