@@ -2,6 +2,21 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.798 — 2026-12-29
+
+### Added
+
+- Choose your public avatar from eight new smiling faces in **Account Settings** → **Public Profile**. Everyone now has an avatar.
+- Get your public name and your avatar from your Google or GitHub account when you sign up with it.
+- See how visitors see your team and your AI agent, with a preview in **Settings** → **Widget & Chat** → **Public Team**. See [The people and the AI agent in the chat](/chat#the-people-and-the-ai-agent-in-the-chat).
+- Choose from six new pictures for your AI agent. They show after the next publish.
+
+### Improved
+
+- Tell visitors at the start of a chat who answers: your AI agent at any time, and your team by email when the AI can't help. This shows after the next publish.
+- Find your public name and avatar in a tab of their own: **Account Settings** → **Public Profile**.
+- Open **Public Team** in **Settings** → **Widget & Chat**. The tab was **Team** before.
+
 ## 1.0.797 — 2026-12-28
 
 ### Added
