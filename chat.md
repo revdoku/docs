@@ -48,6 +48,8 @@ When you check that option on a note that your live website has, the website kee
 
 To make a note from a reply that your team wrote, use **Save as note…** in the menu of the reply. See [Support tickets](/tickets#save-a-reply-as-a-note). **Scan sent replies…** suggests notes from many replies at once: see [Scan sent replies](/tickets#scan-sent-replies).
 
+To add notes for questions that your agent could not answer, select **Copy prompt for … unanswered questions** in **Support** → **Notes**, and paste the prompt into Claude, ChatGPT or Codex. The prompt has the questions of the last 30 days that got no answer, 50 at most. Your AI app shows you the facts that it found, asks you for the missing ones, and then writes the notes. The button shows only while there are such questions, and only for people who can publish the project.
+
 An AI app or your code reads and writes notes too: see [Notes](/api#notes) in the API guide and the `project_notes` tool of [MCP](/mcp).
 
 ## Turn the AI off

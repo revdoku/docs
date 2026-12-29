@@ -25,9 +25,22 @@ For what your account includes, see [Pricing](https://app.revdoku.com/pricing).
 | Contact form | A form for an email address and a message. |
 | Contact form and email | The form, and your support address on every page. |
 | Email address only | Your support address. |
-| Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions. No ticket is made. |
+| Link to another website | A link to a page where you already answer questions, such as your GitHub Discussions, or to your booking page. No ticket is made. |
 
 To show no **Contact us** and no button in the header, turn the step off.
+
+### Link to a booking page or another website
+
+1. In **Show**, select **Link to another website**.
+2. Enter the **Page address**. These pages work:
+   - A page on GitHub, on every plan.
+   - A page on your own website, when its domain is the custom domain of your docs website.
+   - A booking page on Cal.com, Calendly, Google Calendar, HubSpot, Microsoft Bookings, SavvyCal or TidyCal.
+   - A page on Discord, Slack and other community websites.
+3. Optional: enter a **Caption**, such as `Book a call`. Visitors then see "Book a call · cal.com": the website always shows after your caption.
+4. Select **Save**, and republish.
+
+A link to a website other than GitHub needs a paid plan: see [Pricing](https://app.revdoku.com/pricing). For Google Calendar, use the link of your appointment schedule.
 
 A change shows on your website after the next publish. Select **Republish** at the top of the page.
 
