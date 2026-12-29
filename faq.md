@@ -14,6 +14,10 @@ Sign up and create a project. Enter the address of your company's website, so th
 
 Connect a GitHub repository with your docs, or write the pages in Revdoku. Then publish. Your docs get their own address, such as `acme.revdoku.net`. People read, search and chat there. AI agents read the same pages as Markdown or search them with MCP, and you set up nothing for that. See [Your docs](/docs-sites).
 
+### How do humans and AI agents use my docs?
+
+Humans ask the AI chat, on your docs website or in the widget on your own website. The AI answers from your docs and links the pages. AI agents, such as ChatGPT and Claude, use your docs website: they read each page as Markdown, or search your docs with MCP. You publish once, and both get the same facts. See [Humans and AI agents read the same docs](/docs-sites#humans-and-ai-agents-read-the-same-docs).
+
 ### Which docs formats can I publish, and can my docs have several languages?
 
 Revdoku publishes plain Markdown and MDX, and it reads the formats of Mintlify, MkDocs and Docusaurus. A repository of another docs tool publishes as plain Markdown. See [What Revdoku publishes](/docs-sites#what-revdoku-publishes).
@@ -51,6 +55,12 @@ Publish your docs website first. Then open **Settings** → **Widget & Chat**, c
 ### What does the AI use to answer the questions of my visitors?
 
 The Public AI Agent uses the published pages of your docs and your [notes](/chat#notes). Notes are facts that are not in your docs. You write them, or Revdoku writes them from the public pages of your company's website. Your own [rules for the chat](/chat#character-rules-and-starter-questions) set the tone. The agent never reads your support tickets.
+
+### Does the AI update its knowledge automatically?
+
+Yes. Each time your docs website publishes, the AI learns the new text of your docs. With a connected GitHub repository, every push publishes the website, so the AI updates its knowledge automatically. When you write your docs in Revdoku, select **Republish** after a change.
+
+The AI also knows facts from your company's website, which Revdoku keeps as notes. When the website changes, select **Scan again** in **Support** → **Notes**. Revdoku suggests the updates, you accept them, and the AI uses them after the next publish. See [Notes](/chat#notes).
 
 ### What happens when the AI cannot answer a question?
 

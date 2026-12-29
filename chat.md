@@ -19,6 +19,8 @@ Each code block of a page also has **Chat about this code**. The **Contact Us** 
 
 The Public AI Agent reads the published pages of your docs and your [notes](#notes). It never reads support tickets, their internal notes or a note for private replies. When your pages and your notes do not answer a question, it says so and offers **Contact us**.
 
+The agent answers from the last publish. With a connected GitHub repository, every push publishes your website, so the agent updates its knowledge automatically.
+
 To improve the answers, add the missing facts to your [docs](/docs-sites) or to your notes. **Analytics** → **Chat** shows every question, and which ones got no answer.
 
 ## Notes
