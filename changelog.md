@@ -2,6 +2,21 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.801 — 2026-12-29
+
+### Added
+
+- Choose how many AI answers your website gives in a day, in **Settings** → **Widget & Chat** → **Limits**. See [Limit the AI answers](/chat#limit-the-ai-answers).
+- See what uses your credits and how far they go: select **How credits are used** in **Account Settings** → **Subscription**.
+- Share a link that opens the chat and asks a question. See [Links that ask a question](/widget#links-that-ask-a-question).
+- Send visitors who select **Contact us** to your booking page, with a caption of your own. See [Link to a booking page or another website](/tickets#link-to-a-booking-page-or-another-website).
+- Copy a prompt that helps your AI app write notes for unanswered questions, in **Support** → **Notes**. See [Notes](/chat#notes).
+
+### Improved
+
+- AI answers in the chat and notes from a website scan use fewer credits. See [Pricing](https://app.revdoku.com/pricing).
+- The note with the character and the rules of your AI agent is now `support-chat-soul`. Your text stays. See [Character, rules and starter questions](/chat#character-rules-and-starter-questions).
+
 ## 1.0.798 — 2026-12-29
 
 ### Added

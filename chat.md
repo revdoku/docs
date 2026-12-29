@@ -76,9 +76,9 @@ Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens
 | Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note `support-chat-soul`. See below. |
 | When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. **Preview** shows it. See [Support tickets](/tickets#contact-form). |
 
-At least one step is on. The other tabs are **Public Team**, **Widget Code** and **Links**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
+At least one step is on. The other tabs are **Public Team**, **Widget Code**, **Links** and **Limits**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
 
-A change shows on your website after the next publish. Select **Republish** at the top of the page.
+A change shows on your website after the next publish. Select **Republish** at the top of the page. Only the [limit of AI answers](#limit-the-ai-answers) applies at once.
 
 ## The people and the AI agent in the chat
 
@@ -115,6 +115,20 @@ Your AI app can change both notes too: [connect it](/mcp) and say, for example, 
 ## Credits
 
 Each question that the AI answers uses credits. Without enough credits, the chat shows the matching pages and **Contact us**. See [Pricing](https://app.revdoku.com/pricing).
+
+To see the credits that you have and what each action uses, select **How credits are used** in **Account Settings** → **Subscription**. Only the person who manages billing sees it.
+
+## Limit the AI answers
+
+A daily limit keeps your website from using too many credits in one day. To change it:
+
+1. Open **Settings** → **Widget & Chat** → **Limits**.
+2. Select the pencil at **AI answers a day**.
+3. Enter a number and select **Save**. It applies at once.
+
+At the limit, visitors still see the matching pages and **Contact us**. The count starts again each day at 00:00 UTC.
+
+Until you set a number, the websites of your account share one daily limit, which follows the credits of your plan. A client account of an agency can only lower its number.
 
 ## On your own domain
 
