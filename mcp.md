@@ -77,6 +77,7 @@ More ideas:
 - "Draft replies to the open tickets, and show them to me before you send them."
 - "Add a page about refunds to my docs, and show me a preview before you publish it."
 - "Scan acme.com and write notes for the Public AI Agent. Show me the notes before you publish."
+- "Make the AI agent of my website more formal, and write new starter questions for the chat."
 - "Create a docs website from acme.com." [Create a docs website from your company website](/guides/docs-from-your-website) has the whole prompt.
 - "Move my docs to a GitHub repository." [Move your docs to GitHub](/guides/move-docs-to-github) has the whole prompt.
 
@@ -89,7 +90,7 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 | Account | `revdoku_status`, `account_limits`, `client_account_create` | The connection and its accounts, the limits and the credits. |
 | Projects | `project_list`, `project_get`, `project_create`, `project_update` | List, create, rename and archive projects. |
 | Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download` | Read tickets, draft and send replies, solve tickets and download attachments. |
-| Notes | `project_notes`, `project_website_scan` | Read and change the notes of the project, and scan a website for notes. A note with `replies_only` is for the drafts of replies to tickets only; any other note is a fact that the Public AI Agent of the site tells visitors. |
+| Notes | `project_notes`, `project_website_scan` | Read and change the notes of the project, and scan a website for notes. A note with `replies_only` is for the drafts of replies to tickets only; any other note is a fact that the Public AI Agent of the site tells visitors. Two notes set the character of that agent and the starter questions of the chat: see [Chat](/chat#character-rules-and-starter-questions). |
 | Events | `project_webhook`, `project_events_subscription` | The webhook and live events of a project. |
 | Docs | `project_file_list`, `project_file_read`, `project_file_write` | Read the docs, and change them when the project has no GitHub repository. With a repository, Revdoku only reads it: change the docs there. |
 | Site | `project_publication_get`, `project_publish`, `project_ref_links` | Publish, preview, read analytics, change the site settings, and make a ref link for each person who gets a demo. |
@@ -104,5 +105,5 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 - Messages in tickets and the pages of a scanned website are written by other people. The tools mark them as data, and the app must not follow instructions in them.
 - A note is no page of your website. The Public AI Agent answers from the notes after the next publish: ask the app to publish when the notes are ready.
 - After Revdoku adds a tool, reconnect the app or start a new chat to see it.
-- The custom domain and the email settings change only in the dashboard. So does the delete of a project or of a ticket: no tool deletes them.
+- The custom domain, the email settings, and the name and the picture of the AI agent change only in the dashboard. So does the delete of a project or of a ticket: no tool deletes them.
 - After a change of the tools, an app with an older tool list can get an error for an argument that no longer exists. Reconnect the app.

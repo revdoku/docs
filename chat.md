@@ -71,7 +71,7 @@ Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens
 | Step | What you choose |
 | --- | --- |
 | Show Search Results | On or off. Off: the chat, the bar at the bottom of your docs pages and the widget show no matching pages. The search field in the header stays. |
-| Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note `support-agent-soul`. See below. |
+| Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note `support-chat-soul`. See below. |
 | When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. **Preview** shows it. See [Support tickets](/tickets#contact-form). |
 
 At least one step is on. The other tabs are **Public Team**, **Widget Code** and **Links**. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
@@ -89,24 +89,26 @@ Your team answers by email. So nobody shows while visitors cannot reach a person
 
 ## Character, rules and starter questions
 
-The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Two notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `support-agent-soul` is the one instruction: the agent follows it in every answer. A project has one note of each, and a new project starts with both.
+The Public AI Agent finds a note by search, as it finds a page of your docs, and uses it only for a question that it matches. Two notes with a fixed title are not facts. They say how the agent meets a visitor, and the note `support-chat-soul` is the one instruction: the agent follows it in every answer. A project has one note of each, and a new project starts with both.
 
 1. Open **Support** → **Notes**.
-2. Open the note `support-agent-soul` or `support-chat-starters`. In the list, `support-agent-soul` has the badge **Instruction**. When the project does not have the note, select **New note** and give it exactly the title of the table below.
+2. Open the note `support-chat-soul` or `support-chat-starters`. In the list, `support-chat-soul` has the badge **Instruction**. When the project does not have the note, select **New note** and give it exactly the title of the table below.
 3. Write the text, and select **Save**.
 
 The option **Use only for replies to support tickets** is off for these two notes, and you cannot check it.
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |
-| `support-agent-soul` | The character and the rules of every answer | The tone and the persona, such as "You are Sam. Warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project. A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
-| `support-chat-starters` | The questions that the chat panel shows first | One question in each line, at most 8. The panel shows the first three. `{{site}}` in a question is the name of your project. A new project starts with two general questions in this note. Change them, or delete the note: without it, the panel lists the first pages of your docs. |
+| `support-chat-soul` | The character and the rules of every answer | The tone and the persona, such as "Be warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project, and `{{agent}}` is the name of the AI agent. To change that name, open [Public Team](#the-people-and-the-ai-agent-in-the-chat). A new project starts with the character of Revdoku in this note. Change it, or delete it to use that character. Your own text needs a plan with advanced customization. |
+| `support-chat-starters` | The questions that the chat panel shows first | One question in each line, at most 8, each with at most 90 characters. The panel shows the first three. `{{site}}` in a question is the name of your project. A new project starts with two general questions in this note. Change them, or delete the note: without it, the panel lists the first pages of your docs. |
 
 The note `support-chat-starters` has **Generate questions**. It writes new questions from your docs and your notes into the text of the note. Read them, change them, and select **Save**.
 
-A rule in `support-agent-soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Chat**, and do not rely on it for a legal or a safety promise.
+A rule in `support-chat-soul` can keep a topic for a person. When a visitor asks about that topic, the agent gives no answer and shows **Contact us**. A rule is an instruction to an AI model: check its answers in **Analytics** → **Chat**, and do not rely on it for a legal or a safety promise.
 
 As every note, these two notes are on your website after the next publish.
+
+Your AI app can change both notes too: [connect it](/mcp) and say, for example, "Make the AI agent of my website more formal, and add the question 'How do I cancel?' to the chat."
 
 ## Credits
 

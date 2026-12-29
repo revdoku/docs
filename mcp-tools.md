@@ -166,6 +166,8 @@ Gives a download link that works for 15 minutes. Read-only.
 
 The notes are facts and rules for the two AI agents of Revdoku. See [Notes](/chat#notes).
 
+The note `support-chat-soul` is the character and the rules of the Public AI Agent, and the note `support-chat-starters` has the starter questions of the chat. A project has one note of each: list the notes, then update it. See [Character, rules and starter questions](/chat#character-rules-and-starter-questions).
+
 | `action` | What it does | API |
 | --- | --- | --- |
 | `list` | Lists the notes with their whole text. | [List the notes](/api-reference/notes#list-the-notes) |
