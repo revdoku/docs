@@ -50,7 +50,7 @@
         ]
       },
       { "group": "MCP", "pages": ["mcp", "guides/docs-from-your-website", "guides/move-docs-to-github", "mcp-tools"] },
-      { "group": "Resources", "pages": ["support", "changelog"] }
+      { "group": "Resources", "pages": ["faq", "support", "changelog"] }
     ]
   },
   "openapi": "openapi.json",

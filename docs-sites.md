@@ -11,6 +11,19 @@ The docs of a project are Markdown and MDX pages. Revdoku reads plain Markdown a
 | A GitHub repository | On GitHub | After each push to the connected branch |
 | Revdoku | In **Docs** in the dashboard, or from your AI app | When you select **Republish** |
 
+## Humans and AI agents read the same docs
+
+![The docs website docs.myapp.com. A person searches for the rate limit, one AI agent reads the Markdown of the page, another AI agent searches with MCP, and crawlers index the pages. All find the same answer.](/images/docs-website-readers.png)
+
+You publish your docs once. Each reader gets them in its own way:
+
+- **A person** types in **Search or chat** and opens the page, or asks the [chat](/chat).
+- **An AI agent** reads the Markdown of a page: the address of the page with `.md`, such as `/rate-limits.md`.
+- **An AI agent with MCP** searches your docs with the tool `search_docs` of your website's own MCP server.
+- **Crawlers** of search engines and AI apps read and index the pages, so that Google, Bing, ChatGPT and Claude can find them.
+
+This is on for every website, with no setup. [Docs for AI agents](/ai-agents) has the addresses. To publish your docs, connect a repository or write the pages in Revdoku, as the next sections show.
+
 ## Connect a GitHub repository
 
 The setup after signup does this for you. To connect a repository later:

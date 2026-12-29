@@ -5,6 +5,17 @@ description: Add the chat and the contact form to your own website with one line
 
 The widget shows the chat of your docs website on your own website. Visitors search your docs, chat with the Public AI Agent and contact your team without leaving your own website.
 
+## What a visitor sees
+
+![The chat widget over the website myapp.com. A visitor asks about the rate limit, API keys and webhooks, and the AI agent answers each question with a link to the docs.](/images/widget-chat.png)
+
+1. The visitor selects the button in the corner of your website, and the panel opens. Its first lines name your AI agent, and the people of your team when you [show them](/chat#the-people-and-the-ai-agent-in-the-chat).
+2. The visitor asks a question. The AI agent answers from your docs and your [notes](/chat#notes), and links the page with the answer.
+3. The visitor asks more questions in the same chat.
+4. Under the last answer, the visitor can rate it, copy it, or select **contact us** to reach a person. See [From a chat to a ticket](/tickets#from-a-chat-to-a-ticket).
+
+The names, the questions and the answers in the picture are an example.
+
 ## Add the widget
 
 1. Open **Settings** → **Widget & Chat**.

@@ -7,6 +7,10 @@ Revdoku counts three audiences: **AI agents** (AI apps, such as ChatGPT or Claud
 
 A program that only borrows the name of a browser counts as a bot. A page that a browser loads ahead of time does not count. A program shows with the name that it gives itself, or as **No name**. Until December 24, 2026, a program that Revdoku did not know showed as **Unknown bot** or **Unknown agent**.
 
+![An example week in Analytics: 44% AI agents, 40% humans and 16% bots, one bar for each day, and a list of the AI agents: ChatGPT-User, Claude-User and Perplexity-User.](/images/analytics-week.png)
+
+The picture shows an example week. The three numbers at the top are the share of each audience and its change against the week before. The chart has one bar for each day, with a color for each audience. The list names the AI agents that read the docs, with their share of the requests.
+
 ## Overview
 
 The **Overview** of a project shows the traffic of each audience against the period before, then three lists: **Support Tickets**, **Chats** and **Searches**. An amber count marks what needs a person, such as open tickets and questions without an answer. Select the chart to open **Analytics** for the same period. The chart has one bar for each day; **Settings** → **Analytics** changes it to lines for you.
