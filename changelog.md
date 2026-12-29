@@ -2,6 +2,20 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.802 — 2026-12-29
+
+### Added
+
+- Show the chat inside a page of your website, for example beside the text of your start page: choose the position **Inside the page** in **Settings** → **Widget & Chat** → **Widget Code**. See [Inside the page](/widget#inside-the-page).
+- Ask one of up to three follow-up questions under the newest answer in the chat. See [Chat](/chat).
+
+### Improved
+
+- Links that ask a question use the chat of the page that has the link. From an email or another website, the question waits in the chat until the visitor sends it. See [Links that ask a question](/widget#links-that-ask-a-question).
+- Show the first screen of the widget faster. Publish your website and copy the widget code again to get it.
+- The credits of some actions and of the Agency plan changed. AI drafts of replies and notes from sent replies use fewer credits. AI answers in the chat and publishing use more. See [Pricing](https://app.revdoku.com/pricing).
+- New accounts start with a 7-day free trial. A trial that already runs keeps its end date.
+
 ## 1.0.801 — 2026-12-29
 
 ### Added
