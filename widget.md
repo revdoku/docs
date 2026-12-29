@@ -19,7 +19,7 @@ The code looks like this:
 <script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
 ```
 
-The tab **Links** has two links for a website with the widget code: the first opens the widget, and the second opens it on **Contact us**. See [Open the widget from your own button](#open-the-widget-from-your-own-button). After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
+The tab **Links** has three links for a website with the widget code: one opens the widget, one opens it on **Contact us**, and one asks a question. See [Open the widget from your own button](#open-the-widget-from-your-own-button). It also has an address that asks a question on your docs website: see [Links that ask a question](#links-that-ask-a-question). After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
 
 ## On your docs pages
 
@@ -81,9 +81,41 @@ Without a script, add an attribute to a link or a button of your page:
 <a href="https://acme.revdoku.net/" data-revdoku-widget="contact">Contact support</a>
 ```
 
-Copy both links from **Settings** → **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
+Copy these links from **Settings** → **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
 
 The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your docs website, so the panel opens faster. Questions and messages from the widget work as on your docs website: see [Chat](/chat) and [Support tickets](/tickets).
+
+## Links that ask a question
+
+A link can ask a question for the visitor. A click opens the chat and sends the question at once, as if the visitor typed it. Copy both kinds of link from **Settings** → **Widget & Chat** → **Links**, and write your own question in them.
+
+### On a website with the widget
+
+Add `data-revdoku-question` to a link or a button that opens the widget:
+
+```html
+<a href="https://acme.revdoku.net/" data-revdoku-widget="open" data-revdoku-question="How do I get started?">How do I get started?</a>
+```
+
+The answer shows in the widget, and the visitor stays on your page. In a script, use `RevdokuChat.open({ question: 'How do I get started?' })`.
+
+### In an email or on a docs page
+
+Add `?chat=` and the question to the address of any page of your docs website:
+
+```text
+https://acme.revdoku.net/?chat=How%20do%20I%20get%20started%3F
+```
+
+The page opens and asks the question in its chat. In the address, write a space as `%20`, a question mark as `%3F` and `&` as `%26`. `?chat` without a question only opens the chat.
+
+A link in your docs can leave out the address, and then the visitor stays on the page:
+
+```markdown
+[How do I get started?](?chat=How%20do%20I%20get%20started%3F)
+```
+
+A question has 3 to 500 characters. It uses credits as a typed question does: see [Credits](/chat#credits). With the Public AI Agent off, the question becomes the message in **Contact us**, and the visitor sends it.
 
 ## Show the widget to a client
 
