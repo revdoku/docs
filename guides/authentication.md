@@ -5,7 +5,7 @@ description: Use an API key from the dashboard, or let a command-line tool or AI
 
 A server application uses an API key from the dashboard: **Connect** → **Connect via API** → **Copy API key**. Send it in every request as `Authorization: Bearer YOUR_API_KEY`. See [Authentication](/api#authentication) in the API guide for the scopes.
 
-A command-line tool or a local AI agent can sign in instead, and get its own API key. The person approves each sign-in in the browser. A person without an account signs up on the way: the sign-in page leads to the sign-up page, and then back to the approval. A new account starts with a 30-day trial of the Starter plan, without a card. The API itself creates no accounts.
+A command-line tool or a local AI agent can sign in instead, and get its own API key. The person approves each sign-in in the browser. A person without an account signs up on the way: the sign-in page leads to the sign-up page, and then back to the approval. A new account starts with a 7-day trial of the Starter plan, without a card. The API itself creates no accounts.
 
 | Flow | Use it for | Endpoints |
 | --- | --- | --- |

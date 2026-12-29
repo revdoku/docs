@@ -212,7 +212,7 @@ curl "https://api.revdoku.com/v1/account/limits" \
 | `limits.audit_retention_days` | integer or null |  |
 | `limits.plan` | object | The plan of the account and its state. A client account answers the plan of its agency. Fields: `name`, `status`, `trial_ends_at`. |
 | `limits.plan.name` | string or null | The name of the plan, for example Starter. |
-| `limits.plan.status` | string | `trial`: the 30-day trial runs. `payment_failed`: a payment failed, and the payment provider still tries. `ended`: the trial or the subscription ended, and the credits get no refill. `active`: every other account. The account works in every status. |
+| `limits.plan.status` | string | `trial`: the 7-day trial runs. `payment_failed`: a payment failed, and the payment provider still tries. `ended`: the trial or the subscription ended, and the credits get no refill. `active`: every other account. The account works in every status. |
 | `limits.plan.trial_ends_at` | string or null | The end of the trial while the status is trial, else null. |
 | `limits.credit_balance` | object | The credits of the account now. It is no credits object: credits names what one action used. Fields: `left`, `monthly`, `next_refill_at`. |
 | `limits.usage` | object or null | The usage of the account. Null for a connection that may not read it: a connection to selected projects, or without the scope project_admin. Fields: `project_creations`. |

@@ -5079,7 +5079,7 @@
                   "payment_failed",
                   "ended"
                 ],
-                "description": "trial: the 30-day trial runs. payment_failed: a payment failed, and the payment provider still tries. ended: the trial or the subscription ended, and the credits get no refill. active: every other account. The account works in every status."
+                "description": "trial: the 7-day trial runs. payment_failed: a payment failed, and the payment provider still tries. ended: the trial or the subscription ended, and the credits get no refill. active: every other account. The account works in every status."
               },
               "trial_ends_at": {
                 "type": [
