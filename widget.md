@@ -126,7 +126,13 @@ In a docs page, write the link in Markdown:
 [How do I get started?](?chat=How%20do%20I%20get%20started%3F)
 ```
 
-Only a click on such a link asks. An address with `?chat=` in an email or on a website without the widget opens the page and asks nothing.
+In an email, or on a website without the widget, use the full address of a page of your docs website:
+
+```text
+https://acme.revdoku.net/?chat=How%20do%20I%20get%20started%3F
+```
+
+The page opens with the question in the chat, and the visitor sends it. Until then the question uses no credits.
 
 A link or a button with `data-revdoku-question` does the same on a website with the widget. Its `href` opens when the widget did not load:
 
