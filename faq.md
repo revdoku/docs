@@ -1,7 +1,7 @@
 ---
 title: Frequently asked questions
 sidebarTitle: FAQ
-description: Short answers about the docs website, the widget, the AI chat, support tickets, analytics, AI apps and data protection.
+description: Short answers about the docs website, the widget, the AI chat, support tickets, analytics, AI apps, plans, credits and data protection.
 ---
 
 ## Docs website
@@ -93,6 +93,32 @@ Add the MCP server `https://mcp.revdoku.com` as a connector in your AI app. Then
 ### What can I manage from Claude or ChatGPT with the Revdoku MCP server?
 
 You can publish your website, edit your docs, write notes for the AI, read your analytics and answer support tickets. When your docs are in a GitHub repository, the app changes them there, because Revdoku only reads the repository. See [MCP tools](/mcp-tools) for every action.
+
+## Plans and credits
+
+### Do I need a card for the free trial?
+
+No card is required for the 7-day free trial. Sign up, connect your GitHub repository and publish your docs website. See [Getting started](/get-started).
+
+### What is an AI app connection?
+
+An AI app or agent that you connect to Revdoku, such as ChatGPT, Claude or Codex. See [Connect your AI app](/mcp#connect-your-ai-app).
+
+### What uses credits?
+
+Credits are used for publishing updates, generating AI answers and some other functions, such as website scans and drafts of replies. Receiving emails, sending replies and questions that the AI cannot answer use none.
+
+There are no overage charges. Without credits, AI answers and publishing wait for the next refill or an upgrade. Your website stays online, visitors still search it and contact you, and you can still reply.
+
+To see the credits of each action, open the credits line of a plan on [Pricing](https://app.revdoku.com/pricing) and select **How credits are used**.
+
+### Can I change or cancel my plan?
+
+Yes. An upgrade starts at once, and you pay the difference. If you cancel, your plan stays until the end of the billing period.
+
+### Do you have an Enterprise plan?
+
+Yes, Enterprise plans are available with advanced security, HIPAA support, and a high-security mode. Select **Contact us** for details.
 
 ## Data
 
