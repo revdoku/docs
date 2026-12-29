@@ -5,6 +5,15 @@ description: Requests from the contact form and from email become tickets. Your 
 
 Each request from a customer is a support ticket. You answer it in **Support**, and the customer gets your reply by email. When the customer answers, the answer joins the same ticket.
 
+## From a chat to a ticket
+
+![The chat widget. A visitor asks for a demo, the AI agent says that a human can help with that, and the visitor enters an email address for the reply.](/images/chat-to-ticket.png)
+
+1. A visitor asks something that needs a person, such as "Can I get a demo?". The AI agent says that a human can help, and the contact form opens in the chat. When the AI agent only finds no answer, it offers **Contact us**.
+2. The visitor enters an email address and sends the question.
+3. The question becomes a private ticket in **Support**, and your team gets a notice.
+4. You reply in the dashboard. The visitor gets the reply by email.
+
 ## Where tickets come from
 
 | Channel | How it works |

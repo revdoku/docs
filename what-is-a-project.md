@@ -14,6 +14,18 @@ A project is the documentation website of one product, with its support. It hold
 | Support tickets | Requests from the contact form and from email. You reply by email. | **Support** |
 | Analytics | Who reads your website (people, AI agents and bots) and what they search and ask. | **Analytics** |
 
+## How the parts work together
+
+![Diagram: your docs website docs.myapp.com and your own website myapp.com with the chat widget. AI apps, people, AI agents and crawlers use them. Revdoku joins them with GitHub, support tickets and analytics.](/images/how-revdoku-works.png)
+
+1. **Chat widget.** A small panel on your own website, such as `myapp.com`. Visitors search, ask questions and write to you there. See [Website widget](/widget#what-a-visitor-sees).
+2. **Docs website.** Your docs at their own address, such as `docs.myapp.com`. People, AI agents and crawlers read them. See [Docs](/docs-sites#humans-and-ai-agents-read-the-same-docs).
+3. **Support tickets.** A question that needs a person becomes a private ticket for your team. See [Support tickets](/tickets#from-a-chat-to-a-ticket).
+4. **Analytics.** You see who reads your docs, what they search and what they ask. See [Analytics](/analytics).
+5. **AI apps.** You manage all of this from Claude, ChatGPT or another AI app. See [Connect an AI app](/mcp).
+
+The docs come from your GitHub repository, or you write them in Revdoku. The website and the widget use the same docs, so you change a fact in one place.
+
 ## How a visitor gets help
 
 <Steps>
