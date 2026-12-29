@@ -12,7 +12,7 @@ A preview of another branch is made on request (the menu beside **Republish** in
 | `docs.json` | Navigation, header, footer, page menu and redirects, in the Mintlify `docs.json` format. | Here |
 | `index.mdx`, `what-is-a-project.md`, `get-started.md`, `how-this-site-works.md` | Get started. `how-this-site-works.md` says how this site is made; the header links it. | Here |
 | `docs-sites.md`, `chat.md`, `tickets.md`, `widget.md`, `customize.md`, `guides/custom-domain.md`, `analytics.md`, `ai-agents.md`, `guides/chat-security-check.md` | Guides for the owner of a website. | Here |
-| `faq.md` | Short answers with links to the guides. The homepage of revdoku.com links these questions: its links ask them in the chat. When you change a question here, change it there too. | Here |
+| `faq.md` | Short answers with links to the guides. The homepage of revdoku.com links this page. Its question links ask the chat, in their own words, and the chat answers from the docs. So keep an answer here for each topic that the homepage links. | Here |
 | `quickstart.md`, `api.md`, `guides/authentication.md`, `guides/email-events.md`, `coding-agents.md`, `support.md` | Guides for developers and support. | Here |
 | `mcp.md`, `guides/docs-from-your-website.md`, `guides/move-docs-to-github.md`, `mcp-tools.md` | The MCP section: how to connect an AI app, a prompt that makes docs from a company website, a prompt that moves docs to a GitHub repository, and every tool with its actions and arguments. | Here |
 | `changelog.md` | The public changelog. It starts with an H1 and has no front matter, because the release check reads that format. It is high level only: what a person can do now, never how Revdoku works. Add the entry of a release after the release is live. | Here |
