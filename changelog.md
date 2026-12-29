@@ -8,6 +8,12 @@ New features, improvements and fixes in Revdoku, newest first.
 
 - See who answers at the first look: each name in the chat now has its picture before it, and the picture of the AI agent has the letters AI. Publish your website again to get it. See [The people and the AI agent in the chat](/chat#the-people-and-the-ai-agent-in-the-chat).
 
+## 1.0.804 — 2026-12-30
+
+### Improved
+
+- The chat answers a repeated question at once and without credits, also after you publish your website again, while the pages behind the answer stay the same. See [Chat](/chat#credits).
+
 ## 1.0.802 — 2026-12-29
 
 ### Added
