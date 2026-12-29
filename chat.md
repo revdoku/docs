@@ -119,3 +119,5 @@ On your own domain, the chat needs your own captcha keys to check that a visitor
 ## On your own website
 
 To show the chat on your own website, add the [website widget](/widget).
+
+A link in an email, on your website or in your docs can open the chat and ask a question. See [Links that ask a question](/widget#links-that-ask-a-question).
