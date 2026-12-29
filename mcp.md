@@ -6,7 +6,7 @@ description: Connect Claude, ChatGPT, Codex or another AI app to mcp.revdoku.com
 
 MCP is a standard that gives an AI app tools. With the Revdoku MCP server, you manage everything from your favorite AI app: publish your website, edit your docs, write notes for the Public AI Agent, read your analytics and answer support tickets. You sign in to Revdoku in the browser and choose which projects the app can use. The app never sees your sign-in code.
 
-![A chat with Claude. The owner writes: Set the rate limit to 200 in my docs and notes. Claude updates both with Revdoku, and the docs website and the chat widget show the new number.](/images/manage-from-claude.png)
+![A chat with Claude. The owner writes: Set the reset link to 60 minutes in my docs and notes. Claude updates both with Revdoku, and the docs website and the chat widget show the new time.](/images/manage-from-claude.png)
 
 In this example, you ask Claude to change one fact. Claude uses the Revdoku tools to change the page and the note, and publishes the website. The docs website and the chat widget then both give the new answer. When your docs are in a GitHub repository, the app changes the page there, because Revdoku only reads the repository.
 
