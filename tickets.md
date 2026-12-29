@@ -76,7 +76,7 @@ A note with the option **Use only for replies to support tickets** is for the re
 
 In the list, such a note has the tag **For private replies only** with a lock. Visitors and the Public AI Agent of your website never get it. The number and the length of these notes have limits: see [Pricing](https://app.revdoku.com/pricing).
 
-A note without the option is a fact that the Public AI Agent also tells visitors: see [Notes](/chat#notes). The drafter finds such a note by search, as it finds a docs page. To set the tone and the rules of the answers on your website, use the note `support-agent-soul`: see [Character, rules and starter questions](/chat#character-rules-and-starter-questions).
+A note without the option is a fact that the Public AI Agent also tells visitors: see [Notes](/chat#notes). The drafter finds such a note by search, as it finds a docs page. To set the tone and the rules of the answers on your website, use the note `support-chat-soul`: see [Character, rules and starter questions](/chat#character-rules-and-starter-questions).
 
 When you check the option on a note that your live website has, the website keeps the note until its next publish. The note then shows **Republish to hide**. Publish the website again to hide the note from visitors.
 
