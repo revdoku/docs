@@ -19,7 +19,7 @@ The names, the questions and the answers in the picture are an example.
 ## Add the widget
 
 1. Open **Settings** → **Widget & Chat**.
-2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, or a bar at the bottom.
+2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, a bar at the bottom, or [inside the page](#inside-the-page).
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
 The widget works at once on every website that has the code. Your docs website must be published. A docs website that is protected with a password shows no widget on other websites.
@@ -27,10 +27,21 @@ The widget works at once on every website that has the code. Your docs website m
 The code looks like this:
 
 ```html
-<script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" async></script>
+<script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" data-prerendered="https://files.revdoku.net/…/widget.html" async></script>
 ```
 
-The tab **Links** has three links for a website with the widget code: one opens the widget, one opens it on **Contact us**, and one asks a question. See [Open the widget from your own button](#open-the-widget-from-your-own-button). It also has an address that asks a question on your docs website: see [Links that ask a question](#links-that-ask-a-question). After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
+The tab **Links** has links for a page with the chat: one opens the widget, one opens it on **Contact us**, and two ask a question. See [Open the widget from your own button](#open-the-widget-from-your-own-button) and [Links that ask a question](#links-that-ask-a-question). After the site is published, it also shows the address of the support page of your docs website, such as `https://acme.revdoku.net/contact-support/`, with a copy button. The support page is the Public AI Agent as a page of its own. Use its address for a link in an email, or on a website where you cannot add the code. See [The support page](/chat#the-support-page).
+
+## Inside the page
+
+The chat can be a part of your page, for example at the right side of your start page. Select the **Position** **Inside the page**, and paste the code in the place where the chat goes:
+
+```html
+<div data-revdoku-widget="inline"></div>
+<script src="https://files.revdoku.net/_revdoku/published-site/widget-v1.min.js" data-site="https://acme.revdoku.net" data-prerendered="https://files.revdoku.net/…/widget.html" async></script>
+```
+
+The chat is as wide as its place and 560 pixels high. To change the height, add a style to the element, such as `style="height: 480px"`. This page has no button in the corner. On a phone, the page shows the button in place of the chat, and the chat opens over the full screen.
 
 ## On your docs pages
 
@@ -69,6 +80,7 @@ Shared hosts, such as `github.io` or `vercel.app`, cannot have a wildcard: list 
 | `data-color` | The color of the button, such as `#2563eb`. The code that the dashboard gives you has the color of your docs website. |
 | `data-position="left"` | The button at the bottom left, in place of the bottom right. |
 | `data-launcher="bar"` | A "Search or chat…" bar at the bottom of the page, in place of a button. |
+| `data-prerendered` | The address of a ready copy of the chat, which shows at once. Copy it from the dashboard with the code. |
 
 ## Open the widget from your own button
 
@@ -94,37 +106,35 @@ Without a script, add an attribute to a link or a button of your page:
 
 Copy these links from **Settings** → **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
 
-The widget sends no request until a visitor uses it. When the pointer reaches its button, the browser opens a connection to your docs website, so the panel opens faster. Questions and messages from the widget work as on your docs website: see [Chat](/chat) and [Support tickets](/tickets).
+With `data-prerendered`, the widget first shows a ready copy of the chat. It connects to your docs website only when the visitor types, selects a question or selects **Contact us**. A code that you copied earlier works without it. To get the copy, publish your docs website, and copy the code again. Questions and messages from the widget work as on your docs website: see [Chat](/chat) and [Support tickets](/tickets).
 
 ## Links that ask a question
 
-A link can ask a question for the visitor. A click opens the chat and sends the question at once, as if the visitor typed it. Copy both kinds of link from **Settings** → **Widget & Chat** → **Links**, and write your own question in them.
+A link can ask a question for the visitor. A click sends the question at once, as if the visitor typed it, and the visitor stays on the page. Copy the links from **Settings** → **Widget & Chat** → **Links**, and write your own question in them.
 
-### On a website with the widget
+On a page with the chat, use `?chat=` and the question as the address of the link:
 
-Add `data-revdoku-question` to a link or a button that opens the widget:
+```html
+<a href="?chat=How%20do%20I%20get%20started%3F">How do I get started?</a>
+```
+
+This works on each page of your docs website and on each page with the widget. The question goes to the chat [inside the page](#inside-the-page). A page without it opens the widget. In the address, write a space as `%20`, a question mark as `%3F` and `&` as `%26`. `?chat` without a question only opens the chat.
+
+In a docs page, write the link in Markdown:
+
+```markdown
+[How do I get started?](?chat=How%20do%20I%20get%20started%3F)
+```
+
+Only a click on such a link asks. An address with `?chat=` in an email or on a website without the widget opens the page and asks nothing.
+
+A link or a button with `data-revdoku-question` does the same on a website with the widget. Its `href` opens when the widget did not load:
 
 ```html
 <a href="https://acme.revdoku.net/" data-revdoku-widget="open" data-revdoku-question="How do I get started?">How do I get started?</a>
 ```
 
-The answer shows in the widget, and the visitor stays on your page. In a script, use `RevdokuChat.open({ question: 'How do I get started?' })`.
-
-### In an email or on a docs page
-
-Add `?chat=` and the question to the address of any page of your docs website:
-
-```text
-https://acme.revdoku.net/?chat=How%20do%20I%20get%20started%3F
-```
-
-The page opens and asks the question in its chat. In the address, write a space as `%20`, a question mark as `%3F` and `&` as `%26`. `?chat` without a question only opens the chat.
-
-A link in your docs can leave out the address, and then the visitor stays on the page:
-
-```markdown
-[How do I get started?](?chat=How%20do%20I%20get%20started%3F)
-```
+In a script, use `RevdokuChat.open({ question: 'How do I get started?' })`.
 
 A question has 3 to 500 characters. It uses credits as a typed question does: see [Credits](/chat#credits). With the Public AI Agent off, the question becomes the message in **Contact us**, and the visitor sends it.
 
@@ -142,4 +152,4 @@ To know when a client opens the page, use a [ref link](/analytics#ref-links): **
 
 ## Widget opens
 
-**Analytics** → **Sources** has the tab **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who expands the panel, not a page that only shows the button. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it in the table `breakdowns` of the [analytics API](/api-reference/publications#get-the-sites-analytics), in the rows with the kind `widget_page`.
+**Analytics** → **Sources** has the tab **Widget opens**: how many times visitors opened the widget panel, on each page of your websites. An open is a visitor who starts to use the chat, not a page that only shows it. Without `data-prerendered` in the code, an open is a visitor who expands the panel. The page is its address without the query, such as `acme.com/pricing`. The count keeps nothing that identifies a visitor. Developers read it in the table `breakdowns` of the [analytics API](/api-reference/publications#get-the-sites-analytics), in the rows with the kind `widget_page`.
