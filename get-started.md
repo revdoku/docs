@@ -15,7 +15,7 @@ Revdoku publishes your docs in two places: as a website, and as a widget on your
 | [Analytics](/analytics) | Who reads your docs (humans, AI agents and bots), what they search and what they ask. |
 | [Revdoku MCP](/mcp) | Manage all of this from Claude or ChatGPT. |
 
-You need a GitHub repository with your docs, your company's website, or both. You start with a 30-day trial and need no card.
+You need a GitHub repository with your docs, your company's website, or both. You start with a 7-day trial and need no card.
 
 ## Create your docs website
 
