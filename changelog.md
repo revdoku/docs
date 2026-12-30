@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.806 — 2026-12-30
+
+### Improved
+
+- See how far the credits of each plan go: select **How credits are used** on a plan card of the [Pricing](https://app.revdoku.com/pricing) page.
+- Select a question under **FAQ** on the Pricing page, and the chat answers it. See also [Plans and credits](/faq#plans-and-credits).
+
 ## 1.0.805 — 2026-12-30
 
 ### Improved
