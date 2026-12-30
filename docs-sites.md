@@ -104,7 +104,7 @@ Revdoku publishes docs. A folder with a docs config, or with at least one Markdo
 
 A site can ask its visitors for one shared password, for example while your team reviews the docs before a launch.
 
-1. Open **Settings** → **General** and select **Protect with password**.
+1. Open **Settings** → **Docs Website** and select **Protect with password**.
 2. Type a password of 4 characters or more and select **Save**. The icons beside it show the password and copy it.
 3. Republish the site. The publish moves the files of the site to private storage.
 

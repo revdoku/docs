@@ -19,7 +19,7 @@ The names, the questions and the answers in the picture are an example.
 ## Add the widget
 
 1. Open **Settings** → **Widget & Chat**.
-2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** under **Options**: at the right, at the left, a bar at the bottom, or [inside the page](#inside-the-page).
+2. In the tab **Widget Code**, find **Add widget to another website**. To change where the widget shows, select a **Position** beside it: at the right, at the left, or a bar at the bottom. For a chat that is a part of the page, see [Inside the page](#inside-the-page).
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
 The widget works at once on every website that has the code. Your docs website must be published. A docs website that is protected with a password shows no widget on other websites.
@@ -34,7 +34,7 @@ The tab **Links** has links for a page with the chat: one opens the widget, one 
 
 ## Inside the page
 
-The chat can be a part of your page, for example at the right side of your start page. Select the **Position** **Inside the page**, and paste the code in the place where the chat goes:
+The chat can be a part of your page, for example at the right side of your start page. Copy the code under **Embed chat** in the tab **Widget Code**, and paste it in the place where the chat goes:
 
 ```html
 <div data-revdoku-widget="inline"></div>
@@ -45,18 +45,18 @@ The chat is as wide as its place and 560 pixels high. To change the height, add 
 
 ## On your docs pages
 
-Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn the button off or to change its side, open **Settings** → **Widget & Chat** → **Widget Code** and use the first line, **Show floating widget on** your address. Then select **Republish** at the top of the page. The bar stays.
+Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn the button off or to change its side, open **Settings** → **Docs Website** and use **Show separate floating chat button (widget)**. Then select **Republish** at the top of the page. The bar stays, and the chat works inside it.
 
 A docs website that you published before December 24, 2026 gets the button with its next publish.
 
-**Title**, under **Options**, is the title of the panel on your docs pages and on your own website: Support, Questions or Ask.
+**Title**, under **Options for both** in the tab **Widget Code**, is the title of the panel on your docs pages and on your own website: Support, Questions or Ask.
 
 ## Limit the widget to your websites
 
 Without a limit, the widget works on every website that has the code. To allow only some websites:
 
 1. Open **Settings** → **Widget & Chat**.
-2. In the tab **Widget Code**, under **Options**, select the pencil at **Limit widget to domains**.
+2. In the tab **Widget Code**, under **Options for both**, select the pencil at **Limit widget to domains**.
 3. Enter each domain, one per line, at most 10. Select **Save**.
 4. Select **Republish** at the top of the page.
 
@@ -154,7 +154,7 @@ On the Agency plan, a docs website can have a demo page: a quiet page with only 
 
 The page also works with a limit, and for a website without docs pages. No page of your docs website links it, and search engines do not list it. Questions and messages from it are real: questions use credits, and messages open tickets in **Support**.
 
-To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **General** → **Ref links** shows the demo address of each link.
+To know when a client opens the page, use a [ref link](/analytics#ref-links): **Settings** → **Docs Website** → **Ref Links** shows the demo address of each link.
 
 ## Widget opens
 

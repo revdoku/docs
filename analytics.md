@@ -49,9 +49,9 @@ The analytics show every search, question and address as it came, also text that
 
 A ref link is an address of your website for one person or one place, such as `https://acme.revdoku.net/?ref=k3x9`. Use it to see that somebody opened a demo that you sent. Ref links are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
 
-1. In **Settings** → **General** → **Ref links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
+1. In **Settings** → **Docs Website** → **Ref Links**, create a link and give it a name, such as "Demo for Maria". Only your team sees the name.
 2. Copy the address and send it. You can add the same `?ref=` code to any page of the website. A new link starts to count after about two minutes. You do not need to publish the website again.
-3. You get a notice for the first open of each day, with the name of the link and its total opens. **Settings** → **General** → **Ref links** shows all opens and the last one. **Analytics** → **Sources** → **Referrers** shows the opens in a period as `ref:k3x9:Demo for Maria`, beside the websites and AI apps. Select **Ref links** above the list to see only them.
+3. You get a notice for the first open of each day, with the name of the link and its total opens. **Settings** → **Docs Website** → **Ref Links** shows all opens and the last one. **Analytics** → **Sources** → **Referrers** shows the opens in a period as `ref:k3x9:Demo for Maria`, beside the websites and AI apps. Select **Ref links** above the list to see only them.
 
 A ref link gives no access: a [website with a password](/docs-sites#protect-a-site-with-a-password) still asks for the password. For such a website you also get a notice when a visitor types the password, and **Referrers** counts it as `access:password`. An open counts in every browser, also with Do Not Track or Global Privacy Control. Bots, link previews and visitors who select **Disable analytics** on the Privacy page of your website do not count. With a link, Revdoku keeps the number of opens for each day and the time of the last open. It keeps no IP address, country or browser. A link that you name after a person shows when that person opened it, so treat it as personal data. The Privacy page of your website tells visitors about ref links.
 
