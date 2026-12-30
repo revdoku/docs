@@ -2,6 +2,28 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.809 — 2026-12-30
+
+### Improved
+
+- Find the settings of your docs website in **Settings** → **Docs Website**, the new name of **General**. The switch of the floating chat button is there too. See [On your docs pages](/widget#on-your-docs-pages).
+- Your docs pages show the floating chat button without the greeting. The widget on other websites keeps it. Publish your website again to get this and the fix below.
+
+### Fixed
+
+- The check that a visitor is a person stays visible in the chat while the visitor types.
+
+## 1.0.808 — 2026-12-30
+
+### Improved
+
+- Get answers in the chat much faster.
+- Ask the next question while an answer is on its way: it goes when that answer is complete. Publish your website again to get it.
+
+### Fixed
+
+- Lists and long answers in the chat show as they should.
+
 ## 1.0.806 — 2026-12-30
 
 ### Improved

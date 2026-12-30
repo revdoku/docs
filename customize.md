@@ -51,7 +51,7 @@ Your website has one primary color for its links and buttons. You can set it in 
 
 ## General settings
 
-**Settings** → **General**. The pencil beside a setting opens it.
+**Settings** → **Docs Website** → **General**. The pencil beside a setting opens it.
 
 | Setting | What it does |
 | --- | --- |
@@ -59,13 +59,14 @@ Your website has one primary color for its links and buttons. You can set it in 
 | Description | One public sentence about your website. Link previews show it for a page without its own description. |
 | Top announcement | One line of Markdown at the top of every page, such as news or a sale. The checkbox shows or hides it and keeps the text. While it is off, the next publish leaves it out of every page. |
 | Protect with password | One shared password for your visitors. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password). |
+| Show separate floating chat button (widget) | The chat button at the right or the left of your docs pages. Without it, the chat works inside the search bar. See [On your docs pages](/widget#on-your-docs-pages). |
 | Unpublish site… | Takes the website offline. Your files, settings and domain stay. |
 
-**Settings** → **General** → **Ref links** makes an address of your website for one person, and tells you when it is opened. See [Ref links](/analytics#ref-links).
+**Settings** → **Docs Website** → **Ref Links** makes an address of your website for one person, and tells you when it is opened. See [Ref links](/analytics#ref-links).
 
-**Settings** → **General** → **AI Agents** lists what your website offers to AI agents, with the address of each part. You cannot change these parts yet. See [Docs for AI agents](/ai-agents).
+**Settings** → **Docs Website** → **AI Agents** lists what your website offers to AI agents, with the address of each part. You cannot change these parts yet. See [Docs for AI agents](/ai-agents).
 
-**Settings** → **General** → **Search Engines**:
+**Settings** → **Docs Website** → **Search Engines**:
 
 | Setting | What it does |
 | --- | --- |
