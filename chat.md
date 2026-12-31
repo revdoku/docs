@@ -10,7 +10,7 @@ Every page of your website has **Search or chat**. A visitor types a question, s
 
 1. **Search or chat** opens from the bar at the bottom of the page, from the search field in the header, or with ⌘K (Ctrl K).
 2. While the visitor types, the matching pages show. A click opens a page. Enter sends the question to the chat.
-3. The answer shows its sources and asks "Was this helpful?". Under the newest answer, up to three follow-up questions show. A click asks one.
+3. The answer shows its sources and asks "Was this helpful?". Under the newest answer, up to three follow-up questions show. A click asks one. They stay when the next question gets no answer.
 4. When the answer does not help, the visitor selects **Contact us**, enters an email address and sends the message. A No vote opens the same form. The message becomes a [support ticket](/tickets).
 
 Each code block of a page also has **Chat about this code**. The **Contact Us** button in the header of every page opens the contact form at once.
