@@ -25,7 +25,7 @@ Create an API key in the dashboard: **Connect** → **Connect via API** → **Co
 
 **Connect via API** creates a `project_admin` key for all projects. In a project, **This project** creates a key for that project only, which can read it and answer its tickets. `GET /v1/status` shows the scope and the projects of a key.
 
-Command-line tools and AI agents can also sign in in the browser. See [Authentication](/guides/authentication). AI apps can use the [MCP server](/mcp) instead of a key.
+An AI agent can get its own key, also for a person without an account: see [Sign up with an AI agent](/auth). AI apps can use the [MCP server](/mcp) instead of a key.
 
 ## Requests and responses
 
@@ -114,7 +114,7 @@ An error has a stable `code`, a readable `message` and `details` with what you n
 
 | HTTP | Common codes | What to do |
 | --- | --- | --- |
-| `401` | `UNAUTHORIZED` | Check the API key. |
+| `401` | `UNAUTHORIZED` | Check the API key. An AI agent without a key gets one: see [Sign up with an AI agent](/auth). |
 | `402` | `INSUFFICIENT_CREDITS` | The account has too few credits. Nothing changed. |
 | `403` | `PROJECT_PERMISSION_DENIED`, `FORBIDDEN` | The key cannot do this. Use a key with the right scope. |
 | `403` | `PROJECT_LIMIT_REACHED` and other limits of the account | `details.upgrade_url` links to the pricing page. |
