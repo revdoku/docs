@@ -91,6 +91,15 @@ Changes a project, or archives it.
 | `metadata` | object | no | New metadata object. Replaces the whole object. |
 | `expected_metadata_version` | string | no | The `metadata_version` that you read. A stale value returns `PROJECT_METADATA_CONFLICT` and changes nothing. |
 
+### project_transfer_link
+
+The transfer link is for the owner of an agency: a public page where a person asks to take over a project of a client account. The link gives no access, and only the dashboard transfers a project. See [Transfer a project](/what-is-a-project#transfer-a-project).
+
+| `action` | What it does | API |
+| --- | --- | --- |
+| `get` | Reads the link. | [Read the transfer link](/api-reference/projects#read-the-transfer-link) |
+| `create` | Creates the link, or returns the link that exists. | [Create the transfer link](/api-reference/projects#create-the-transfer-link) |
+
 ## Tickets
 
 ### project_ticket_list

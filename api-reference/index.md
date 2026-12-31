@@ -32,6 +32,8 @@ A project is one website: its docs, its chat and its support tickets. List, crea
 | [Update a project title, description, tags, internal note or metadata](/api-reference/projects#update-a-project-title-description-tags-internal-note-or-metadata) | `PATCH /v1/projects/{project_id}` |
 | [Archive a project](/api-reference/projects#archive-a-project) | `POST /v1/projects/{project_id}/archive` |
 | [Unarchive a project](/api-reference/projects#unarchive-a-project) | `POST /v1/projects/{project_id}/unarchive` |
+| [Read the transfer link](/api-reference/projects#read-the-transfer-link) | `GET /v1/projects/{project_id}/transfer_link` |
+| [Create the transfer link](/api-reference/projects#create-the-transfer-link) | `POST /v1/projects/{project_id}/transfer_link` |
 
 ## [Tickets](/api-reference/tickets)
 

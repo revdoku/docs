@@ -74,6 +74,23 @@ Your docs are at the root of the website.
 
 Every page has **Search or chat** and, when your website has a way to reach your team, a **Contact Us** button in the header.
 
+## Transfer a project
+
+An agency can transfer a project of a client account to another person, such as a customer who wants the demo that you made. Client accounts are a part of the Agency plan. See [Pricing](https://app.revdoku.com/pricing).
+
+1. In the project, open **Settings** → **Misc** → **Danger Zone** and select **Transfer Project**.
+2. Select **Create link**, and send the link. You can also publish it: the link gives no access.
+3. The person opens the link, signs in or creates an account, and selects **Request transfer**. You get an email and a notice with the name and the email address of the person.
+4. Check who asks. Then select **Transfer** or **Decline**.
+
+The new owner gets the website, the tickets and the files. All projects of the client account move together, and the account starts its own free trial. You and your agency lose access, and you cannot undo a transfer.
+
+- The link works while a website of the client account is live.
+- **New link** replaces the link, and **Turn off** ends it.
+- An Administrator of the client account needs no link: select **Transfer** beside the name.
+
+An AI app can create the link with [`project_transfer_link`](/mcp-tools#project_transfer_link). Only you can transfer the project, in the dashboard.
+
 ## Projects in the API
 
 The API and MCP use the same word: `/v1/projects` and the `project_*` tools. A project ID starts with `prj_`. The published website of a project is its site, which the API calls a `publication`.
