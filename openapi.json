@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "28.4.0",
+    "version": "28.5.0",
     "description": "A project is one website: its docs, its chat and its support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://docs.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -3823,7 +3823,7 @@
           "Publications"
         ],
         "summary": "Create a ref link",
-        "description": "Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link, and only one that nobody opened. A new link counts after about two minutes. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
+        "description": "Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Send code to choose the text after ?ref=, or Revdoku chooses a random one. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link, and only one that nobody opened. A new link counts after about two minutes. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -3834,7 +3834,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RefLinkRequest"
+                "$ref": "#/components/schemas/RefLinkCreateRequest"
               }
             }
           }
@@ -9851,8 +9851,9 @@
           },
           "code": {
             "type": "string",
-            "pattern": "^(?=.*[2-9])[a-hjkmnp-z2-9]{4}$",
-            "description": "The ref parameter of the address."
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "The ref parameter of the address.",
+            "maxLength": 16
           },
           "url": {
             "type": [
@@ -9914,6 +9915,31 @@
             "minLength": 1,
             "maxLength": 80,
             "description": "The team's name of the link, such as Demo for Maria. Visitors never see it."
+          },
+          "account_id": {
+            "type": "string",
+            "description": "Select another granted account for this request."
+          }
+        }
+      },
+      "RefLinkCreateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "The team's name of the link, such as Demo for Maria. Visitors never see it."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 16,
+            "description": "The text after ?ref=, such as demo. Visitors see it, so do not use the name of a person. One website cannot have a code twice (422 INVALID_ARGUMENT). It never changes. Omit it for a random code."
           },
           "account_id": {
             "type": "string",
