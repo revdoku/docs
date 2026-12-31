@@ -33,7 +33,7 @@
       },
       {
         "group": "Developers",
-        "pages": ["quickstart", "api", "guides/authentication", "guides/email-events", "coding-agents"]
+        "pages": ["quickstart", "auth", "api", "guides/authentication", "guides/email-events", "coding-agents"]
       },
       {
         "group": "API reference",

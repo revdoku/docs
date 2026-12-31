@@ -9,14 +9,14 @@ A coding agent, such as Claude Code, Codex or Cursor, can write your Revdoku int
 ## Prompt for your coding agent
 
 1. Copy this prompt into your coding agent, and replace the task on the last line.
-2. The agent gets its own API key with the [OAuth device flow](/guides/authentication#oauth-device-flow): it gives you a link and a Connection ID, you sign in (or sign up) and select **Connect**, and the agent puts the key in your project's `.env` file as `REVDOKU_API_KEY`. You can also copy a key yourself: in the dashboard, select **Connect** → **Connect via API** → **Copy API key**, and put it in `.env`. Keep the key out of the chat.
+2. The agent gets its own API key with the [OAuth device flow](/auth): it gives you a link and a Connection ID, you sign in (or sign up) and select **Connect**, and the agent puts the key in your project's `.env` file as `REVDOKU_API_KEY`. You can also copy a key yourself: in the dashboard, select **Connect** → **Connect via API** → **Copy API key**, and put it in `.env`. Keep the key out of the chat.
 
 ```text
 Build a Revdoku integration in this project. Revdoku publishes a website from a GitHub repository of docs: docs pages, AI chat and support tickets, with a REST API.
 
 1. Before you write code, read https://docs.revdoku.com/llms.txt and https://docs.revdoku.com/quickstart.md.
 2. Call the REST API at https://api.revdoku.com/v1 with the HTTP client of this project. The OpenAPI document is https://docs.revdoku.com/openapi.json.
-3. Check that .env is in .gitignore. If .env has no REVDOKU_API_KEY, get a key with the OAuth device flow of https://docs.revdoku.com/guides/authentication.md: give me the link and the Connection ID, wait until I approve, and write revdoku_api_key into .env as REVDOKU_API_KEY. Never ask me to paste a key into this chat. Read the key from the environment on the server only, and never print or commit it.
+3. Check that .env is in .gitignore. If .env has no REVDOKU_API_KEY, get a key with steps 1 and 2 of https://docs.revdoku.com/auth.md: give me the link and the Connection ID, wait until I approve, and write revdoku_api_key into .env as REVDOKU_API_KEY. Never ask me to paste a key into this chat. Read the key from the environment on the server only, and never print or commit it.
 4. Start with a small script that lists my projects with their id, title and site url. Run it and show me the output.
 5. Add the rules of https://docs.revdoku.com/coding-agents.md#rules-for-agentsmd-or-claudemd to AGENTS.md or CLAUDE.md.
 
@@ -95,6 +95,7 @@ A person marks up the site in the browser, and an agent writes the changes.
 | Source | Address |
 | --- | --- |
 | Index for agents | https://docs.revdoku.com/llms.txt |
+| Start a trial for a person | https://docs.revdoku.com/auth.md |
 | MCP server of these docs | https://docs.revdoku.com/mcp |
 | Markdown of a page | The page address with `.md` in place of the last slash, such as https://docs.revdoku.com/quickstart.md |
 | OpenAPI document | https://docs.revdoku.com/openapi.json |
