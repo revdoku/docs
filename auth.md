@@ -3,11 +3,11 @@ title: Sign up with an AI agent
 description: "For AI agents: start a Revdoku trial for a person and publish their docs website. The person signs up and approves in the browser."
 ---
 
-This page is for an AI agent, such as Claude Code or Codex, whose person wants a docs website. The person opens one link, signs up and selects **Connect**. You do the rest with the REST API: write the docs, publish them and show the person the website.
+This page is for an AI agent, such as Claude Code or Codex, whose person wants a docs website. The person opens one link, signs up and selects **Connect**. You write the docs, publish them with the REST API and show the person the website.
 
-A new account starts with a 7-day trial, without a card. The days start with the first project.
+A new account has a 7-day trial, without a card. The days start with the first project.
 
-If you cannot run commands or send HTTP requests, use the [MCP server](/mcp) instead. The person can sign up there too.
+If you cannot send HTTP requests, use the [MCP server](/mcp). The person can sign up there too.
 
 ## 1. Give the person a link
 
@@ -23,8 +23,8 @@ curl -s -X POST https://app.revdoku.com/oauth/device_authorization -H "Content-T
 
 Send the person the link, and `user_code` as the **Connection ID**. Ask them to sign up, to check that the browser shows the same Connection ID, and to select **Connect**. The link works for 30 minutes.
 
-- With `"prompt": "create"`, the link opens the sign-up page. A person who has an account can sign in there too. Leave `prompt` out when you know that they have one.
-- Never fill in the sign-up page yourself: the person accepts the Terms of Use. The mailbox of an AI agent cannot own an account.
+- With `"prompt": "create"`, the link opens the sign-up page. Leave `prompt` out when the person has an account.
+- Never fill in the sign-up page yourself: the person accepts the Terms of Use, and the mailbox of an AI agent cannot own an account.
 - Never ask the person to paste a password, a code or an API key into the chat.
 
 ## 2. Wait for the API key
@@ -46,9 +46,9 @@ while :; do
 done
 ```
 
-`access_denied` means that the person canceled, and `expired_token` that the link is too old: ask them, then start again at step 1. Keep the key for later work. Each sign-in makes a new connection, and the plan limits their number.
+`access_denied` means that the person canceled, and `expired_token` that the link is too old: ask them, then start again at step 1. Keep the key: each sign-in makes a new connection, and the plan limits their number.
 
-While you wait, write the docs in Markdown from the code and the README of the app: `index.md`, then a page for each task. Start each page with a `title` and a `description` in the front matter. Link other pages with their path, such as `/quickstart`. A `docs.json` in the Mintlify format, beside `index.md`, sets the navigation. See [What Revdoku publishes](/docs-sites#what-revdoku-publishes).
+While you wait, write the docs in Markdown from the code and the README of the app: `index.md`, then a page for each task. Start each page with a `title` and a `description` in the front matter, and link other pages with their path, such as `/quickstart`. A `docs.json` in the Mintlify format, beside `index.md`, sets the navigation. See [What Revdoku publishes](/docs-sites#what-revdoku-publishes).
 
 ## 3. Create the project and publish
 
@@ -76,9 +76,9 @@ curl -s https://api.revdoku.com/v1/projects/prj_.../publication -H "Authorizatio
 ```
 
 - The website is public: write nothing secret into the docs.
-- Never repeat a create, a write or a publish after an unknown result. Read the resource first.
+- After an unknown result, read the resource before you repeat a create, a write or a publish.
 - When a limit stops a request, give the person `error.details.upgrade_url`.
-- Are the docs in a GitHub repository? [Connect the repository](/quickstart#4-connect-your-github-repository) in place of the files. The person then installs the Revdoku GitHub App.
+- Are the docs in a GitHub repository? [Connect it](/quickstart#4-connect-your-github-repository) in place of the files. The person then installs the Revdoku GitHub App.
 
 ## 4. Show the person the website
 
@@ -90,4 +90,4 @@ curl -s https://api.revdoku.com/v1/projects/prj_.../publication -H "Authorizatio
 | To keep the plan, they subscribe in the browser. You cannot pay for them | [Pricing](https://app.revdoku.com/pricing) |
 | Their own domain, such as `docs.acme.com`. They set it in the dashboard | `dashboard_url` of the project, and [Custom domain](/guides/custom-domain) |
 
-After that, you can add [notes for the AI chat](/api#notes), answer [support tickets](/api#tickets) and read the [analytics](/api#site-analytics) for the person. See the [API guide](/api).
+After that, you can add [notes for the AI chat](/api#notes), answer [support tickets](/api#tickets) and read the [analytics](/api#site-analytics). See the [API guide](/api).

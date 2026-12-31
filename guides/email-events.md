@@ -3,15 +3,15 @@ title: Webhooks and events
 description: Get an event for each new support ticket and message, as a signed webhook or a live WebSocket subscription.
 ---
 
-Revdoku sends an event when a support ticket opens or a new message arrives. Use a webhook when your application has a public HTTPS address, and a live subscription when it does not, such as a script on your computer.
+Revdoku sends an event when a support ticket opens, gets a new message or changes its status. Use a webhook when your application has a public HTTPS address, and a live subscription when it does not, such as a script on your computer.
 
 | Event | When |
 | --- | --- |
 | `ticket.created` | The first message of a new ticket. |
 | `ticket.message_received` | A new message on an existing ticket. |
-| `ticket.status_changed` | Your team changed the status: a person or the API set it, or a reply was sent. `message_id` is `null`. |
+| `ticket.status_changed` | Your team changed the status, also by a reply to an open ticket. `message_id` is `null`. |
 
-An event carries IDs only, never the subject, the sender or the text. Read the message with the [ticket operations](/api-reference/tickets).
+An event carries IDs only. Read the message with the [ticket operations](/api-reference/tickets).
 
 ```json
 {
@@ -31,7 +31,7 @@ An event carries IDs only, never the subject, the sender or the text. Read the m
 }
 ```
 
-While the AI junk filter checks a message, its event waits, for at most a minute. A message with the `Junk` label sends no event.
+While the AI junk filter checks a message, its event waits, for at most a minute. A Junk message sends no event.
 
 ## Webhook
 
@@ -76,8 +76,8 @@ def verify(body: bytes, timestamp: str, signature: str, secret: str) -> bool:
 </CodeGroup>
 
 - Use the raw request body, before you parse the JSON.
-- Revdoku tries up to 8 times after a network error, `408`, `429` or `5xx`. Another status stops delivery. An attempt has 15 seconds.
-- Events can repeat or arrive out of order. Skip event IDs that you already saved.
+- Revdoku tries up to 8 times after a network error, `408`, `429` or `5xx`. Another status stops the delivery. An attempt has 15 seconds.
+- Events can repeat or arrive out of order. Skip the event IDs that you saved.
 - `PUT` with a new URL, or with `"rotate_secret": true`, makes a new secret. `DELETE …/webhook` turns the webhook off.
 - A project has one webhook. **Analytics** → **Webhooks** in the dashboard shows each attempt.
 
@@ -89,7 +89,7 @@ def verify(body: bytes, timestamp: str, signature: str, secret: str) -> bool:
 4. Catch up: list tickets with `updated_after` set to your last check, and read their new messages.
 5. Handle each live event. After a disconnect, get a new token, connect again and catch up again.
 
-The steps in JavaScript, for Node.js 22 or newer:
+In JavaScript, for Node.js 22 or newer:
 
 ```js JavaScript
 const api = 'https://api.revdoku.com/v1';
@@ -125,5 +125,5 @@ socket.addEventListener('message', ({ data }) => {
 socket.addEventListener('close', () => console.log('Closed.'));
 ```
 
-- When the server refuses the subscription (`reject_subscription`), do not connect again in a loop: check the key and its access to the project.
+- After `reject_subscription`, do not connect again in a loop: check the key and its access to the project.
 - Wait longer before each new connection, up to 30 seconds.

@@ -669,7 +669,7 @@ Your portal gets the changes of its pages at its next publish.
 ### Improved
 
 - The setup of a new portal copies the README of a public GitHub repository as it is, with the pages that it links. No AI rewrites them.
-- An AI app or your code starts the same copy. See [Docs from a public GitHub repository](/api#docs-from-a-public-github-repository).
+- An AI app or your code starts the same copy. See [Docs from a public GitHub repository](/api#copy-a-public-github-repository).
 - To use another custom domain, remove the current one first in **Settings** → **Domain**. The dashboard asks you to type the domain.
 - The Revdoku docs are at [support.revdoku.com](/). Links to `docs.revdoku.com` still open them.
 

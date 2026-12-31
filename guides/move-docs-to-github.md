@@ -1,9 +1,9 @@
 ---
 title: Move your docs to GitHub
-description: Your docs are in Revdoku, and you want them in a GitHub repository. Your AI app copies the files, you review the copy, and then the repository updates your website.
+description: Your AI app copies your docs from Revdoku to a GitHub repository, you review the copy, and then the repository updates your website.
 ---
 
-You wrote your docs in Revdoku, without a repository. Your AI app can move them to a new GitHub repository. You review the copy before the app deletes anything.
+Your docs are in Revdoku, without a repository. Your AI app can move them to a new GitHub repository. You review the copy before the app deletes anything.
 
 ## What changes
 
@@ -13,12 +13,12 @@ You wrote your docs in Revdoku, without a repository. Your AI app can move them 
 | When the website changes | When you select **Republish** | After each push |
 | **Docs** in the dashboard | You edit the files | It shows a copy of the repository |
 
-Your website stays online during the move. Its address, its settings, the notes, the tickets and the analytics stay. The addresses of your pages stay too, because the files keep their paths.
+Your website stays online during the move. Its address, the addresses of its pages, its settings, the notes, the tickets and the analytics stay.
 
 ## Before you start
 
-- [Connect your AI app](/mcp) to Revdoku. Let it change all projects: Revdoku asks for this before an app can set up GitHub. You must be an owner or administrator of the account.
-- Use an app that can write to GitHub, such as Claude Code or Codex. With another app, such as ChatGPT in the browser, you upload the files on GitHub yourself: the prompt covers this too.
+- [Connect your AI app](/mcp) to Revdoku, and let it change all projects. You must be an owner or administrator of the account.
+- Use an app that can write to GitHub, such as Claude Code or Codex. With another app, you upload the files on GitHub yourself: the prompt covers this too.
 
 ## Copy this prompt
 
@@ -78,11 +78,11 @@ before I confirm in step 5.
 
 ## Review the copy
 
-The app stops and waits for your answer before it deletes the files from **Docs**.
+The app waits for your answer before it deletes the files from **Docs**.
 
 1. Open the link to the repository. Check that it has all files and no others.
-2. Open some of the pages and compare them with your website.
-3. If something is wrong, tell the app what to correct. When all is right, say yes.
+2. Compare some of the pages with your website.
+3. Tell the app what to correct, or say yes.
 
 Do not change files in **Docs** and do not select **Republish** until the app says that the move is done.
 
@@ -90,9 +90,9 @@ Do not change files in **Docs** and do not select **Republish** until the app sa
 
 Revdoku reads the repository through its GitHub App. When it has no access yet, your AI app gives you a link:
 
-- **The Revdoku GitHub App is not on your GitHub account:** install it there, and choose the new repository.
-- **The app is there, but only for some repositories:** add the new repository to its list.
-- **The app is there, but your Revdoku account does not use this GitHub account yet:** open **Settings** → **GitHub** in your project and select **Connect** beside it.
+- **Your GitHub account does not have the App:** install it there, and choose the new repository.
+- **The App can read only some repositories:** add the new one to its list.
+- **Your Revdoku account does not use this GitHub account yet:** open **Settings** → **GitHub** in your project and select **Connect** beside it.
 
 Then tell your AI app to go on.
 
