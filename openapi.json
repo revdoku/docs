@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "28.5.0",
+    "version": "28.6.0",
     "description": "A project is one website: its docs, its chat and its support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://docs.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -889,14 +889,14 @@
         }
       }
     },
-    "/v1/projects/{project_id}/transfer_link": {
+    "/v1/projects/{project_id}/transfer": {
       "get": {
-        "operationId": "getTransferLink",
+        "operationId": "getProjectTransfer",
         "tags": [
           "Projects"
         ],
-        "summary": "Read the transfer link",
-        "description": "Requires project read permission. transfer_link is null when there is no link. Only the owner of an agency has it, for a project in a client account: any other call answers 403 AGENCY_ACCOUNT_REQUIRED.",
+        "summary": "Read the transfer of a project",
+        "description": "Requires project read permission. Read it until status is ready or failed. After a move this address still answers for the account where you started it; every other call of the project then needs target_account_id as account_id. Only the owner of an agency can transfer a project: any other call answers 403 AGENCY_ACCOUNT_REQUIRED.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -924,18 +924,11 @@
                     "data": {
                       "type": "object",
                       "required": [
-                        "transfer_link"
+                        "transfer"
                       ],
                       "properties": {
-                        "transfer_link": {
-                          "anyOf": [
-                            {
-                              "$ref": "#/components/schemas/TransferLink"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
+                        "transfer": {
+                          "$ref": "#/components/schemas/ProjectTransfer"
                         }
                       }
                     }
@@ -950,12 +943,12 @@
         }
       },
       "post": {
-        "operationId": "createTransferLink",
+        "operationId": "createProjectTransfer",
         "tags": [
           "Projects"
         ],
-        "summary": "Create the transfer link",
-        "description": "Requires the permission to publish the project. Makes a public page where a person asks to take over the project. The link gives no access: the agency owner gets each request, and transfers the project or declines in the dashboard. A link that exists stays the same, so you can repeat the call. Only the dashboard replaces a link or turns it off. Only the owner of an agency has it, for a project in a client account: any other call answers 403 AGENCY_ACCOUNT_REQUIRED.",
+        "summary": "Transfer a project",
+        "description": "Requires the admin permission for the project. Transfers one project with its website, files, tickets, notes, settings and analytics. An account is never transferred. type account moves the project between the agency and its client accounts in the background, and its live website stays online: read the transfer until status is ready or failed. After a failure the project is still in its account. type link makes a public page where anybody can ask for the project. The link gives no access: the agency owner confirms or declines each person in the dashboard, and the project then goes to the account of that person. A link that exists stays the same; only the dashboard replaces it or turns it off. During a transfer a second one answers 409 PROJECT_TRANSFER_IN_PROGRESS. Do not send a move again after an uncertain result: read it first. Only the owner of an agency can transfer a project: any other call answers 403 AGENCY_ACCOUNT_REQUIRED.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -966,14 +959,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ActionRequest"
+                "$ref": "#/components/schemas/ProjectTransferRequest"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Created",
+            "description": "type link: the link is there.",
             "content": {
               "application/json": {
                 "schema": {
@@ -990,11 +983,11 @@
                     "data": {
                       "type": "object",
                       "required": [
-                        "transfer_link"
+                        "transfer"
                       ],
                       "properties": {
-                        "transfer_link": {
-                          "$ref": "#/components/schemas/TransferLink"
+                        "transfer": {
+                          "$ref": "#/components/schemas/ProjectTransfer"
                         }
                       }
                     }
@@ -1003,14 +996,55 @@
                 "example": {
                   "success": true,
                   "data": {
-                    "transfer_link": {
-                      "url": "https://app.revdoku.com/transfer/EXAMPLE",
-                      "projects": [
-                        {
-                          "id": "prj_example",
-                          "title": "Acme Docs"
+                    "transfer": {
+                      "status": null,
+                      "target_account_id": null,
+                      "error": null,
+                      "link": {
+                        "url": "https://app.revdoku.com/transfer/EXAMPLE"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "type account: the move started.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "data"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "transfer"
+                      ],
+                      "properties": {
+                        "transfer": {
+                          "$ref": "#/components/schemas/ProjectTransfer"
                         }
-                      ]
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "transfer": {
+                      "status": "queued",
+                      "target_account_id": "acct_example",
+                      "error": null,
+                      "link": null
                     }
                   }
                 }
@@ -4880,6 +4914,8 @@
           "PROJECT_PUBLICATION_ACTIVE",
           "PROJECT_PUBLICATION_SUSPENDED",
           "PROJECT_TITLE_TAKEN",
+          "PROJECT_TRANSFER_FAILED",
+          "PROJECT_TRANSFER_IN_PROGRESS",
           "PROJECT_UNAVAILABLE",
           "PUBLICATION_FAILED",
           "PUBLICATION_LIMIT_REACHED",
@@ -5948,42 +5984,89 @@
         },
         "description": "The fields to change, in a flat body without a wrapper object. A field that is left out does not change."
       },
-      "TransferLink": {
+      "ProjectTransferRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "Select another granted account for this request."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "account",
+              "link"
+            ],
+            "description": "account moves the project to target_account_id. link makes the public link."
+          },
+          "target_account_id": {
+            "type": "string",
+            "pattern": "^acct_",
+            "description": "Only for type account: the agency or one of its client accounts, which gets the project."
+          }
+        }
+      },
+      "ProjectTransfer": {
         "type": "object",
         "required": [
-          "url",
-          "projects"
+          "status",
+          "target_account_id",
+          "error",
+          "link"
         ],
-        "description": "The public link where a person asks to take over a project of a client account. The whole client account moves.",
+        "description": "The last move of a project between the accounts of an agency, and its public transfer link.",
         "properties": {
-          "url": {
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The state of the move. Null when the project was never moved."
+          },
+          "target_account_id": {
             "type": [
               "string",
               "null"
             ],
-            "format": "uri",
-            "description": "The address to send or to publish. Null while no website of the account is live, because the page does not open."
+            "pattern": "^acct_",
+            "description": "The account that gets the project."
           },
-          "projects": {
-            "type": "array",
-            "description": "Every project that a transfer moves.",
-            "items": {
-              "type": "object",
-              "required": [
-                "id",
-                "title"
-              ],
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "pattern": "^prj_"
-                },
-                "title": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                }
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the move failed. The project is still in its account."
+          },
+          "link": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "url"
+            ],
+            "description": "The public link. Null when there is none.",
+            "properties": {
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri",
+                "description": "The address to send or to publish. Null while the website of the project is not live, because the page does not open."
               }
             }
           }

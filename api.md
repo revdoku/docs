@@ -139,9 +139,7 @@ An agency creates a client account with `POST /v1/accounts`. The account shares 
 
 A key of the agency owner reaches the client accounts only when the owner turns on **Include all client accounts** for it, in **Account Settings** → **Access**. Without it, `POST /v1/accounts` answers `403 AGENCY_ACCOUNT_REQUIRED`, and `details.manage_connections_url` is that page.
 
-`POST /v1/projects/{project_id}/transfer_link` makes the public link where a person asks to take over a project of a client account. The link gives no access: the agency owner transfers the project in the dashboard. See [Transfer a project](/what-is-a-project#transfer-a-project).
-
-After a transfer, the agency's keys no longer reach the account (`403 ACCOUNT_ACCESS_UNAVAILABLE`). Its connected repository keeps syncing and publishing.
+`POST /v1/projects/{project_id}/transfer` gives one project to another account. `type: account` moves it between the agency and its client accounts. `type: link` makes the public link where a person asks for the project: the link gives no access, and the agency owner confirms the person in the dashboard. See [Transfer a project](/api-reference/projects#transfer-a-project).
 
 ### Limits
 
