@@ -12,6 +12,8 @@ description: "A project is one website: its docs, its chat and its support ticke
 | [Update a project title, description, tags, internal note or metadata](#update-a-project-title-description-tags-internal-note-or-metadata) | `PATCH /v1/projects/{project_id}` |
 | [Archive a project](#archive-a-project) | `POST /v1/projects/{project_id}/archive` |
 | [Unarchive a project](#unarchive-a-project) | `POST /v1/projects/{project_id}/unarchive` |
+| [Read the transfer link](#read-the-transfer-link) | `GET /v1/projects/{project_id}/transfer_link` |
+| [Create the transfer link](#create-the-transfer-link) | `POST /v1/projects/{project_id}/transfer_link` |
 
 ## List projects
 
@@ -377,3 +379,82 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/unarchive" \
 | `project` | Project | A project holds one docs site: the files, the published site, the site analytics, and the support email address with its tickets. Name it with title (the address part of email.address when title is null). Use id in API calls. Fields as in [List projects](#list-projects). |
 
 Guide: [Projects](/api#projects)
+
+## Read the transfer link
+
+`GET /v1/projects/{project_id}/transfer_link`
+
+Requires project read permission. transfer_link is null when there is no link. Only the owner of an agency has it, for a project in a client account: any other call answers 403 AGENCY_ACCOUNT_REQUIRED. The example names the client account with account_id.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `project_id` | string | yes |  |
+
+**Example**
+
+```sh
+curl "https://api.revdoku.com/v1/projects/prj_example/transfer_link?account_id=acct_example" \
+  -H "Authorization: Bearer $REVDOKU_API_KEY"
+```
+
+**Response** `200`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `transfer_link` | TransferLink or null | The public link where a person asks to take over a project of a client account. The whole client account moves. |
+| `transfer_link.url` | string (uri) or null | The address to send or to publish. Null while no website of the account is live, because the page does not open. |
+| `transfer_link.projects` | array of object | Every project that a transfer moves. Fields: `id`, `title`. |
+
+Guide: [Transfer a project](/what-is-a-project#transfer-a-project)
+
+## Create the transfer link
+
+`POST /v1/projects/{project_id}/transfer_link`
+
+Requires the permission to publish the project. Makes a public page where a person asks to take over the project. The link gives no access: the agency owner gets each request, and transfers the project or declines in the dashboard. A link that exists stays the same, so you can repeat the call. Only the dashboard replaces a link or turns it off. Only the owner of an agency has it, for a project in a client account: any other call answers 403 AGENCY_ACCOUNT_REQUIRED. The example names the client account with account_id.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `project_id` | string | yes |  |
+
+**Example**
+
+```sh
+curl -X POST "https://api.revdoku.com/v1/projects/prj_example/transfer_link" \
+  -H "Authorization: Bearer $REVDOKU_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"account_id": "acct_example"}'
+```
+
+**Response** `201`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `transfer_link` | TransferLink | The public link where a person asks to take over a project of a client account. Fields as in [Read the transfer link](#read-the-transfer-link). |
+
+<Accordion title="Example response">
+
+```json
+{
+  "success": true,
+  "data": {
+    "transfer_link": {
+      "url": "https://app.revdoku.com/transfer/EXAMPLE",
+      "projects": [
+        {
+          "id": "prj_example",
+          "title": "Acme Docs"
+        }
+      ]
+    }
+  }
+}
+```
+
+</Accordion>
+
+Guide: [Transfer a project](/what-is-a-project#transfer-a-project)

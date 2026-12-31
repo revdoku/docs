@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.816 — 2026-12-31
+
+### Added
+
+- Transfer a project of a client account to another person, such as a customer who wants your demo. Create a link in **Settings** → **Misc** → **Danger Zone** and send it: you see who asks, and you decide. See [Transfer a project](/what-is-a-project#transfer-a-project).
+- Let your AI app create the transfer link. Connect the app again to get the new tool. Developers find it in the [Projects reference](/api-reference/projects#create-the-transfer-link).
+
 ## 1.0.815 — 2026-12-31
 
 ### Improved
