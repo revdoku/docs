@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.815 — 2026-12-31
+
+### Improved
+
+- Ask your AI agent for a docs website, also before you have an account: it gives you one link, you sign up and approve, and it writes and publishes the docs. See [Sign up with an AI agent](/auth).
+
 ## 1.0.809 — 2026-12-30
 
 ### Improved
