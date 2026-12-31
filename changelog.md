@@ -2,6 +2,15 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.818 — 2026-12-31
+
+### Improved
+
+- Read an answer in the chat from its start, while it is written at a pace you can follow.
+- See the follow-up questions also after a question without an answer. See [Chat](/chat).
+
+Publish your website again to get this.
+
 ## 1.0.817 — 2026-12-31
 
 ### Added
