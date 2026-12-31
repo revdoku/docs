@@ -6,12 +6,12 @@ description: Serve your website from your own domain, such as docs.acme.com. Add
 
 Your website starts at `https://<name>.revdoku.net`. You can serve it from your own domain instead, such as `docs.acme.com` or `help.acme.com`. You need access to the DNS settings of the domain.
 
-The number of custom domains is a limit of your account: see [Pricing](https://app.revdoku.com/pricing).
+Your plan limits the number of custom domains: see [Pricing](https://app.revdoku.com/pricing).
 
 ## Before you start
 
 - Choose the address. A subdomain, such as `docs.acme.com`, is the usual choice: your main website stays where it is.
-- Find out who can change the DNS records of the domain. It is the company where you manage the domain or its name servers, such as Cloudflare or GoDaddy.
+- Find out who can change the DNS records: the company where you manage the domain or its name servers, such as Cloudflare or GoDaddy.
 
 ## Step 1: Set custom domain
 
@@ -22,7 +22,7 @@ For a root domain, such as `acme.com`, or a `www.` name, the page offers to add 
 
 ## Step 2: Add the DNS records
 
-The page shows every record at once, so you add them in one visit to your DNS provider. Each record is a card with its fields, and each field has a copy button.
+The page shows every record at once, with a copy button for each field.
 
 | Record | What it is for |
 | --- | --- |
@@ -32,7 +32,7 @@ The page shows every record at once, so you add them in one visit to your DNS pr
 
 ### Choose your DNS provider
 
-Revdoku reads the name servers of your domain and selects your provider in **DNS provider**. If it is wrong, choose another one. The **Open** button beside it takes you to that provider.
+Revdoku selects your provider from the name servers of your domain. If it is wrong, choose another one in **DNS provider**. **Open** takes you to that provider.
 
 | Provider | What the page shows |
 | --- | --- |
@@ -41,13 +41,11 @@ Revdoku reads the name servers of your domain and selects your provider in **DNS
 
 ### Cloudflare: import a file
 
-For Cloudflare the page has two tabs, **Import a file** and **Add by hand**.
-
-1. On **Import a file**, select **Download file**.
+1. On the tab **Import a file**, select **Download file**.
 2. In Cloudflare, open the DNS records of your domain and select **Import and Export**.
 3. For **Import DNS records**, select the file.
 
-If you add the records by hand in Cloudflare, set each `CNAME` to **DNS only** (proxy off). With the proxy on, the bot rules of your Cloudflare zone can block the AI agents that read your docs. The file sets this for you.
+If you add the records by hand, set each `CNAME` to **DNS only** (proxy off), as the file does. With the proxy on, the bot rules of your Cloudflare zone can block the AI agents that read your docs.
 
 ### Record states
 
@@ -55,33 +53,33 @@ If you add the records by hand in Cloudflare, set each `CNAME` to **DNS only** (
 | --- | --- |
 | Not found yet | The record is not visible yet. DNS changes can take some minutes. |
 | Found | The record is correct. |
-| Checked after the TXT record | Revdoku checks this record after it has found the `TXT` record. |
+| Checked after the TXT record | Revdoku checks this record after the `TXT` record. |
 | Issuing certificate | Revdoku is getting the HTTPS certificate. |
 
-Revdoku checks the records again every few minutes while the page is open. To check at once, select **Check now**.
+The page checks the records every few minutes. To check at once, select **Check now**.
 
 ## Step 3: The domain goes live
 
-When the records are correct, the page shows that the domain is yours and that DNS points to Revdoku. Then Revdoku gets the HTTPS certificate and turns the domain on. You do nothing in this step.
+When the records are correct, Revdoku gets the HTTPS certificate and turns the domain on. You do nothing in this step.
 
-If the page says that the domain could not be activated, check the records at your DNS provider, then select **Check now**.
+If the domain could not be activated, check the records at your DNS provider, then select **Check now**.
 
 ## After the domain is live
 
-1. **Website address** shows your domain with the state **Live**, and "Also at" with the `revdoku.net` address, which keeps working.
-2. Select **Republish** at the top of the page once. The sitemap and the links of your pages then use the new domain.
-3. Keep the DNS records. HTTPS renewal needs them. The page keeps them in one closed row.
-4. Add a captcha for the chat on your domain: open **Captcha for** your domain on the same page. See [Captcha on your own domain](/guides/chat-security-check).
+1. **Website address** shows your domain with the state **Live**. The `revdoku.net` address keeps working.
+2. Select **Republish** once. The sitemap and the links of your pages then use the new domain.
+3. Keep the DNS records: the HTTPS certificate needs them.
+4. Add a [captcha for the chat](/guides/chat-security-check) on your domain.
 
 Your support email address does not change: it stays `support@<name>.revdoku.net`.
 
 ## Change or remove the domain
 
-- To use another domain, select the pencil beside the address and enter the new one. The setup starts again for it.
-- To stop using your domain, select **Remove domain…** at the bottom of the page and confirm. Your website stays at its `revdoku.net` address. Then remove the records at your DNS provider.
+- To use another domain, select the pencil beside the address and enter the new one. The setup starts again.
+- To stop using your domain, select **Remove domain…** at the bottom of the page. Your website stays at its `revdoku.net` address. Then remove the records at your DNS provider.
 
 ## Get help
 
 Select **Get help** on the Domain page to ask a question, or email [support@revdoku.com](mailto:support@revdoku.com) with your domain and the name of your DNS provider.
 
-The custom domain changes only in the dashboard: the API and MCP do not set it.
+Only the dashboard changes the custom domain: the API and MCP do not set it.

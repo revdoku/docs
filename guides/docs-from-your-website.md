@@ -4,15 +4,15 @@ sidebarTitle: Docs from your website
 description: No docs yet? Let Claude or ChatGPT read your company website and write the first pages of your docs. You review a preview before anything goes live.
 ---
 
-You have a company website, but no docs. Your AI app can write the first version for you: it reads your website, writes the pages in Revdoku and shows you a preview. Nothing goes live before you agree.
+You have a company website, but no docs. Your AI app reads the website, writes the first pages in Revdoku and shows you a preview. Nothing goes live before you agree.
 
 ## What you get
 
 | Part | Where it comes from |
 | --- | --- |
 | Docs pages | Your AI app writes them from the facts on your website. |
-| [Notes](/chat#notes) | A Revdoku scan of your website writes them. They are facts for the AI chat of your docs website, and no page shows them. |
-| The look | The same scan takes the main color, the icon, and the links for sign-in, privacy and terms from your website. |
+| [Notes](/chat#notes) | A Revdoku scan of your website writes them: facts for the AI chat, which no page shows. |
+| The look | The same scan takes the main color, the icon, and the links for sign-in, privacy and terms. |
 
 ## Before you start
 
@@ -50,7 +50,7 @@ Create a docs website in Revdoku from my company website: https://acme.com
 
 ## Review the preview
 
-A preview has its own address and lasts 24 hours.
+A preview lasts 24 hours.
 
 1. Open the preview and read each page. Check prices, limits and steps: an AI app can make mistakes.
 2. Open the edit link to correct the text in the browser. Select **Copy as prompt** and paste the prompt into your AI app. See [Review the live site and suggest changes](/docs-sites#review-the-live-site-and-suggest-changes).
@@ -61,14 +61,11 @@ A preview has its own address and lasts 24 hours.
 | Part | How to change it |
 | --- | --- |
 | Color | **Settings** → **Appearance** → **Colors**, or ask the app for another primary color. |
-| Icon | Upload one in **Settings** → **Appearance** → **Icon**. Or ask the app to write an SVG file into your docs and name it as `favicon` in `docs.json`. |
+| Icon | Upload one in **Settings** → **Appearance** → **Icon**, or ask the app to write an SVG file and name it as `favicon` in `docs.json`. |
 | Header and footer links | **Settings** → **Navigation**, or ask the app. |
-| Layout | The scan does not copy the layout of your website. Choose one in **Settings** → **Appearance** → **Layout**, or ask the app. |
+| Layout | The scan does not copy it. Choose one in **Settings** → **Appearance** → **Layout**, or ask the app. |
 
-The scan sets a part only while your project has none, so it never replaces your own color, icon or links. The look needs a plan with advanced customization: see [Pricing](https://app.revdoku.com/pricing).
+The scan never replaces your own color, icon or links. The look needs a plan with advanced customization.
 
-## Good to know
-
-- The scan writes notes, never docs pages. The pages are the work of your AI app, so you can tell it what to write and what to leave out.
-- The scan, the preview and the publish use credits. See [Pricing](https://app.revdoku.com/pricing).
-- Do you have docs in a GitHub repository already? [Connect the repository](/docs-sites) instead, and every push updates your website.
+The scan, the preview and the publish use credits. See [Pricing](https://app.revdoku.com/pricing).
+Your docs are in a GitHub repository already? [Connect it](/docs-sites) instead, and every push updates your website.

@@ -4,15 +4,15 @@ sidebarTitle: "Overview"
 description: "Every operation of the Revdoku REST API, grouped by resource, from the account to its projects, tickets, files and site."
 ---
 
-Requests go to `https://api.revdoku.com`. Every path starts with `/v1`, for example `https://api.revdoku.com/v1/projects`. Send your API key in the header `Authorization: Bearer $REVDOKU_API_KEY`, from your server only.
+Requests go to `https://api.revdoku.com`, and every path starts with `/v1`. Send your API key in the header `Authorization: Bearer $REVDOKU_API_KEY`, from your server only.
 
-Every answer has the envelope `{"success": true, "data": {...}}`, or `{"success": false, "error": {...}}` with a stable `error.code`. Most operations take `account_id`: the [API guide](/api) explains it, with authentication, lists and errors.
+Every answer has the envelope `{"success": true, "data": {...}}`, or `{"success": false, "error": {...}}` with a stable `error.code`. The [API guide](/api) explains what all operations share: `account_id`, values, lists, background work, credits and errors.
 
 [API guide](/api) · [Quickstart](/quickstart) · [OpenAPI](/openapi.json)
 
 ## [Accounts](/api-reference/accounts)
 
-The connection of your key, with the accounts that it reaches (GET /v1/status), and the limits of an account. An agency also creates client accounts here.
+The accounts that your key reaches, and their limits. An agency creates client accounts here.
 
 | Operation | Request |
 | --- | --- |
@@ -22,7 +22,7 @@ The connection of your key, with the accounts that it reaches (GET /v1/status), 
 
 ## [Projects](/api-reference/projects)
 
-A project is one website: its docs, its chat and its support tickets. List, create, rename and archive projects.
+A project is one website: its docs, its chat and its support tickets.
 
 | Operation | Request |
 | --- | --- |
@@ -37,7 +37,7 @@ A project is one website: its docs, its chat and its support tickets. List, crea
 
 ## [Tickets](/api-reference/tickets)
 
-Support requests from the contact form, the chat and email. Read each ticket and its messages, reply to the requester, ask the Private AI Drafter for a draft, and solve tickets.
+Support requests from the contact form, the chat and email, with replies and AI drafts.
 
 | Operation | Request |
 | --- | --- |
@@ -54,7 +54,7 @@ Support requests from the contact form, the chat and email. Read each ticket and
 
 ## [Notes](/api-reference/notes)
 
-The notes of a project: what its team gives its two AI agents. A note with `replies_only` true is a rule or a fact for the Private AI Drafter, such as the tone, the signature, a policy or when a person answers: the drafter reads every such note on every draft, at once, and visitors never get it. Any other note is a fact that the Public AI Agent of the site answers visitors from, such as prices, delivery times and return rules; the drafter finds it by search too. A note is no docs page: no address of the site serves it. A website scan writes notes from the public pages of a website, and people and API clients edit them. A changed note that is not for replies only is on the site after the next publish. Two titles have a meaning, for a note without `replies_only` that a person or an API client writes: the note `support-chat-soul` is the character and the rules of every answer of the agent (2,000 characters at most; without it Revdoku's default applies), and the note `support-chat-starters` lists the starter questions of the chat, one in each line (at most 8 questions of 90 characters; without it the panel lists the first pages of the docs). A longer text of one of the two answers 422 INVALID_ARGUMENT with details.field text. A new project starts with both notes, from Revdoku's templates. `{{site}}` in their text is the name of the site, and `{{agent}}` in `support-chat-soul` is the name of the AI agent. Only the dashboard changes the name and the picture of the agent that visitors see. These two notes are no facts: no answer and no draft of a reply reads them as a fact. A project has one note of each: a second one answers 422 INVALID_ARGUMENT with details.field title, so update the note that the list has.
+The facts and rules that the two AI agents of a project answer from, and the website scan that writes notes.
 
 | Operation | Request |
 | --- | --- |
@@ -68,7 +68,7 @@ The notes of a project: what its team gives its two AI agents. A note with `repl
 
 ## [Events](/api-reference/events)
 
-Get an event when a ticket opens or a new message arrives: one signed webhook per project, or a live WebSocket subscription.
+An event for each new ticket and message: one signed webhook per project, or a live WebSocket subscription.
 
 | Operation | Request |
 | --- | --- |
@@ -79,7 +79,7 @@ Get an event when a ticket opens or a new message arrives: one signed webhook pe
 
 ## [Files](/api-reference/files)
 
-A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, and write docs.
+The docs of a project, in the folder `_docs/`.
 
 | Operation | Request |
 | --- | --- |
@@ -92,7 +92,7 @@ A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or th
 
 ## [Publications](/api-reference/publications)
 
-The site of a project: publish it, make a 24-hour preview, read its status and analytics, change its settings, or take it down.
+The site of a project: publish, preview, analytics and settings.
 
 | Operation | Request |
 | --- | --- |
@@ -111,7 +111,7 @@ The site of a project: publish it, make a 24-hour preview, read its status and a
 
 ## [GitHub](/api-reference/github)
 
-Connect a GitHub repository to a project. Its docs become the project's `_docs/` folder, and each push updates them. Revdoku only reads the repository: change the docs there. A docs write (POST /v1/projects/{project_id}/files) of a project with a connected repository answers 422 SYNCED_COPY_READ_ONLY.
+The GitHub repository of a project. Revdoku only reads it, and each push updates the docs.
 
 | Operation | Request |
 | --- | --- |

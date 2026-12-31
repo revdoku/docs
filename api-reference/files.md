@@ -1,7 +1,7 @@
 ---
 title: "Files API reference"
 sidebarTitle: "Files"
-description: "A project's docs, in the folder `_docs/`: a copy of its GitHub repository, or the docs that Revdoku keeps for a project without one. List the files, read one and its versions, and write docs."
+description: "The docs of a project, in the folder `_docs/`: list, read, write and delete files."
 ---
 
 | Operation | Request |
@@ -13,21 +13,23 @@ description: "A project's docs, in the folder `_docs/`: a copy of its GitHub rep
 | [Get a download link for a file](#get-a-download-link-for-a-file) | `GET /v1/projects/{project_id}/files/{file_id}/download` |
 | [List file versions](#list-file-versions) | `GET /v1/projects/{project_id}/files/{file_id}/versions` |
 
+Guide: [Files](/api#files)
+
 ## List files
 
 `GET /v1/projects/{project_id}/files`
 
-Lists current files with their real paths: _docs/ holds the docs: the copy of the GitHub repository, or the docs that Revdoku keeps for a project without one.
+Lists the current files. `_docs/` holds the docs: a copy of the GitHub repository, or the docs that Revdoku keeps for a project without one.
 
 **Parameters**
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `project_id` | string | yes |  |
-| `q` | string | no | Case-insensitive text in the path. |
-| `folder` | string | no | List one folder. An empty value lists the root. |
+| `q` | string | no | Text in the path. |
+| `folder` | string | no | Only this folder. An empty value is the root. |
 | `limit` | integer | no |  |
-| `cursor` | string | no | pagination.next_cursor from the previous page. |
+| `cursor` | string | no | `pagination.next_cursor` of the page before. |
 
 **Example**
 
@@ -57,10 +59,7 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files" \
 | `files[].updated_by_agent` | object or null |  |
 | `files[].created_by_api_key` | object or null |  |
 | `files[].updated_by_api_key` | object or null |  |
-| `pagination` | Pagination | One page of a list. Request the next page with cursor=next_cursor and the same filters. Cursors are opaque strings: do not build or decode them. |
-| `pagination.limit` | integer |  |
-| `pagination.has_more` | boolean | True when another page exists. |
-| `pagination.next_cursor` | string or null | Cursor for the next page; null on the last page. |
+| `pagination` | Pagination | See [Lists](/api#lists). |
 
 <Accordion title="Example response">
 
@@ -142,13 +141,13 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files" \
 
 </Accordion>
 
-Guide: [Files](/api#files)
-
 ## Write docs files
 
 `POST /v1/projects/{project_id}/files`
 
-Writes, changes and deletes files of _docs/ of a project without a connected GitHub repository, in one call: all of them are saved, or none. The next publish shows them. Needs write access and the permission to publish the project. With a connected repository Revdoku only reads it, and every write answers 422 SYNCED_COPY_READ_ONLY: error.details names the repository, the branch, the connected folder and the repo_path of each file, so the client changes the files there. Docs hold no patient data: they are public. Never retried by a client.
+Writes and deletes files of `_docs/` in one call: all of them, or none. The next publish shows them. Docs are public: write no patient data. After an unknown result, list the files first. Requires the permission to publish the project.
+
+With a connected GitHub repository, every write answers `422 SYNCED_COPY_READ_ONLY`. Change the files in the repository: `error.details` names it, with the branch, the connected folder and the `repo_path` of each file.
 
 **Parameters**
 
@@ -160,14 +159,14 @@ Writes, changes and deletes files of _docs/ of a project without a connected Git
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `files` | array of object | no | The files to write: each with content or content_base64. |
+| `files` | array of object | no | The files to write, each with `content` or `content_base64`. |
 | `files[].path` | string | yes | A path in _docs/. |
-| `files[].content` | string | no | The text of the file (UTF-8). |
-| `files[].content_base64` | string | no | The bytes of the file, at most 256 KB (an image). |
-| `files[].expected_file_hash` | string | no | Optional: the file_hash of the file that you read or wrote last. When the file changed since then, the answer is 409 FILE_VERSION_CONFLICT and nothing is written. |
-| `deletes` | array of object | no | The files to delete. A move is a write of the new path and a delete of the old one. |
+| `files[].content` | string | no | The text, in UTF-8. |
+| `files[].content_base64` | string | no | The bytes of an image, at most 256 KB. |
+| `files[].expected_file_hash` | string | no | The `file_hash` that you read or wrote last. When the file changed since then, the answer is `409 FILE_VERSION_CONFLICT` and nothing is written. |
+| `deletes` | array of object | no | The files to delete. To move a file, write the new path and delete the old one. |
 | `deletes[].path` | string | yes |  |
-| `deletes[].expected_file_hash` | string | no | Optional, as expected_file_hash of files. |
+| `deletes[].expected_file_hash` | string | no | As for `files`. |
 
 **Example**
 
@@ -184,7 +183,7 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
 | --- | --- | --- |
 | `files` | array of DocsWriteResult |  |
 | `files[].path` | string |  |
-| `files[].file_hash` | string | The hash of the new content, as file_hash of a file version. It changes only when the content changes. Send it as expected_file_hash with your next change of the file. |
+| `files[].file_hash` | string | The hash of the new content. Send it as `expected_file_hash` with your next change. |
 
 <Accordion title="Example response">
 
@@ -204,13 +203,11 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/files" \
 
 </Accordion>
 
-Guide: [Files](/api#files)
-
 ## Find a file by path
 
 `GET /v1/projects/{project_id}/files/by_path`
 
-Returns file metadata only. Read content with the download endpoint.
+The metadata of one file. To read the content, [get a download link](#get-a-download-link-for-a-file).
 
 **Parameters**
 
@@ -233,13 +230,11 @@ curl -G "https://api.revdoku.com/v1/projects/prj_example/files/by_path" \
 | --- | --- | --- |
 | `file` | ProjectFile | Fields as in [List files](#list-files). |
 
-Guide: [Files](/api#files)
-
 ## Read file metadata
 
 `GET /v1/projects/{project_id}/files/{file_id}`
 
-Answers the file with its current version. Read the content with the download operation.
+The file with its current version. To read the content, [get a download link](#get-a-download-link-for-a-file).
 
 **Parameters**
 
@@ -261,13 +256,11 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example" \
 | --- | --- | --- |
 | `file` | ProjectFile | Fields as in [List files](#list-files). |
 
-Guide: [Files](/api#files)
-
 ## Get a download link for a file
 
 `GET /v1/projects/{project_id}/files/{file_id}/download`
 
-Returns a temporary link. Send version_id for an older version. disposition decides how a browser treats the link.
+A temporary link to the current version, or to the one that `version_id` names.
 
 **Parameters**
 
@@ -276,7 +269,7 @@ Returns a temporary link. Send version_id for an older version. disposition deci
 | `project_id` | string | yes |  |
 | `file_id` | string | yes |  |
 | `version_id` | string | no |  |
-| `disposition` | string: `attachment`, `inline` | no | How a browser treats the download link: attachment saves the file, inline shows it. Only images and PDF files show inline; other files are saved. Another value returns 422 INVALID_ARGUMENT. |
+| `disposition` | string: `attachment`, `inline` | no | `attachment` saves the file, and `inline` shows an image or a PDF file in the browser. Another value answers `422 INVALID_ARGUMENT`. |
 
 **Example**
 
@@ -289,20 +282,20 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/download"
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `download` | Download | Temporary download link. Fetch url without an API key. Request a new link after it expires. |
+| `download` | Download | Fetch `url` without an API key. After it expires, request a new link. |
 | `download.url` | string (uri) |  |
 | `download.name` | string |  |
 | `download.content_type` | string or null |  |
-| `download.expires_in_seconds` | integer `900` | Seconds until the link expires. |
+| `download.expires_in_seconds` | integer `900` |  |
 | `download.size_bytes` | integer (int64) |  |
 | `version` | FileVersion |  |
 | `version.id` | string |  |
 | `version.file_id` | string |  |
 | `version.name` | string or null |  |
 | `version.content_type` | string |  |
-| `version.file_hash` | string or null | The hash of the file's content. It changes only when the content changes. Send it as expected_file_hash with your next change of the file. |
+| `version.file_hash` | string or null | The hash of the content. It changes only when the content changes. Send it as `expected_file_hash` with your next change. |
 | `version.created_by_system` | string or null |  |
-| `version.deleted` | boolean | True for the version that records a deletion. |
+| `version.deleted` | boolean | True for the version that records a delete. |
 | `version.ready` | boolean |  |
 | `version.has_text` | boolean |  |
 | `version.version_number` | integer (int64) |  |
@@ -314,8 +307,6 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/download"
 | `version.updated_by_agent` | object or null |  |
 | `version.created_by_api_key` | object or null |  |
 | `version.updated_by_api_key` | object or null |  |
-
-Guide: [Files](/api#files)
 
 ## List file versions
 
@@ -330,7 +321,7 @@ Newest first.
 | `project_id` | string | yes |  |
 | `file_id` | string | yes |  |
 | `limit` | integer | no |  |
-| `cursor` | string | no | pagination.next_cursor from the previous page. |
+| `cursor` | string | no | `pagination.next_cursor` of the page before. |
 
 **Example**
 
@@ -344,6 +335,4 @@ curl "https://api.revdoku.com/v1/projects/prj_example/files/df_example/versions"
 | Field | Type | Description |
 | --- | --- | --- |
 | `versions` | array of FileVersion | Fields as in [Get a download link for a file](#get-a-download-link-for-a-file). |
-| `pagination` | Pagination | One page of a list. Request the next page with cursor=next_cursor and the same filters. Cursors are opaque strings: do not build or decode them. Fields as in [List files](#list-files). |
-
-Guide: [Files](/api#files)
+| `pagination` | Pagination | See [Lists](/api#lists). |

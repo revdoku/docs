@@ -5,11 +5,11 @@ description: Chat on this site, or email the Revdoku support or sales team.
 
 ## Chat on this site
 
-Type your question in **Search or chat** at the top of any page, or in the bar at the bottom. The Public AI Agent answers from these docs and links the pages that it used. If the answer does not help, select **Contact us**: a person reads your message and replies by email.
+Type your question in **Search or chat** at the top of any page. The Public AI Agent answers from these docs. If the answer does not help, select **Contact us**: a person reads your message and replies by email.
 
 ## Email us
 
-Send an email to [support@revdoku.com](mailto:support@revdoku.com). To get a faster answer, include:
+Send an email to [support@revdoku.com](mailto:support@revdoku.com). For a faster answer, include:
 
 - the address of your website or the name of your project,
 - what you did and what you expected,

@@ -11,11 +11,11 @@ Before the first question, the chat checks that the visitor is a person. This ca
 | The `revdoku.net` address, such as `acme.revdoku.net` | Revdoku's own captcha. It needs no setup. |
 | Your own domain, such as `help.acme.com` | Your own Turnstile widget. Add its keys as this page says. |
 
-A Turnstile widget works only on the hostnames that its owner lists, so Revdoku's widget cannot run on your domain. Without your keys, the chat on your domain works without the captcha, with limits on the number of questions.
+Revdoku's widget cannot run on your domain, because a Turnstile widget works only on the hostnames that its owner lists. Without your keys, the chat on your domain works without the captcha, with limits on the number of questions.
 
 ## Create the Turnstile widget
 
-You need a website whose custom domain is live, and a Cloudflare account. Your DNS can stay at another provider. To connect a domain, see [Connect your own domain](/guides/custom-domain).
+You need a Cloudflare account, and a website whose [custom domain](/guides/custom-domain) is live. Your DNS can stay at another provider.
 
 1. Open the [Cloudflare dashboard](https://dash.cloudflare.com/) and select **Turnstile**.
 2. Select **Add widget** and enter a name, such as `Help center chat`.
@@ -26,12 +26,12 @@ You need a website whose custom domain is live, and a Cloudflare account. Your D
 ## Add the keys to your website
 
 1. Open your project and select **Settings** → **Domain**.
-2. Open **Captcha for** your domain, such as **Captcha for help.acme.com**. The row shows **Off**.
+2. Open **Captcha for** your domain, such as **Captcha for help.acme.com**.
 3. Paste both keys and select **Save**. The row shows **On**.
 
-The captcha works at once: you need no publish. Revdoku stores the secret key encrypted and shows only its last 4 characters.
+The captcha works at once, without a publish. Revdoku stores the secret key encrypted.
 
-To check it, open your website in a private browser window and ask a question. The Turnstile page of the Cloudflare dashboard counts each check.
+To check it, ask a question in a private browser window. The Turnstile page of the Cloudflare dashboard counts each check.
 
 ## Change or remove the keys
 
@@ -43,5 +43,5 @@ To use another widget, paste its keys and select **Save**. To stop the captcha, 
 | --- | --- |
 | The chat shows the captcha and no answer | Add the hostname of your website to the widget in Cloudflare. |
 | Save shows "Enter the site key and the secret key of your Turnstile widget." | Copy both keys again from the page of the widget. |
-| **Settings** → **Domain** has no **Captcha for** row | Finish the setup of your custom domain first. The row shows when the domain is live. |
-| **Settings** → **Widget & Chat** says "No captcha on" your domain | Select **Add**. It opens the row on the Domain page. |
+| **Settings** → **Domain** has no **Captcha for** row | Finish the setup of your custom domain first. |
+| **Settings** → **Widget & Chat** says "No captcha on" your domain | Select **Add**. |
