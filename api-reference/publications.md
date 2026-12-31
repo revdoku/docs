@@ -462,7 +462,7 @@ Guide: [Ref links](/analytics#ref-links)
 
 `POST /v1/projects/{project_id}/ref_links`
 
-Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Revdoku chooses the code. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link, and only one that nobody opened. A new link counts after about two minutes. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
+Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). Send code to choose the text after ?ref=, or Revdoku chooses a random one. Send url to one person: the team gets a notice for the first open of a day. The link gives no access: a site with a password still asks for it. A project has at most 100 links (422 REF_LINK_LIMIT_REACHED). Only the dashboard deletes a link, and only one that nobody opened. A new link counts after about two minutes. Never retry it automatically after an unknown result: list the links first. Only the Agency plan has ref links: another plan answers 403 REF_LINKS_UPGRADE_REQUIRED with details.upgrade_url.
 
 **Parameters**
 
@@ -475,6 +475,7 @@ Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | string | yes | The team's name of the link, such as Demo for Maria. Visitors never see it. |
+| `code` | string | no | The text after ?ref=, such as demo. Default: a random code. Lowercase letters, digits and single hyphens between them, at most 16 characters. Visitors see it, so do not use the name of a person. One website cannot have a code twice (422 INVALID_ARGUMENT). It never changes. |
 
 **Example**
 
@@ -482,7 +483,7 @@ Requires the permission to publish the project (403 PROJECT_PERMISSION_DENIED). 
 curl -X POST "https://api.revdoku.com/v1/projects/prj_example/ref_links" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Demo for Maria"}'
+  -d '{"name": "Demo for Maria", "code": "demo"}'
 ```
 
 **Response** `201`
@@ -501,8 +502,8 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/ref_links" \
       "id": "rlnk_7Hq2LmV9",
       "project_id": "prj_example",
       "name": "Demo for Maria",
-      "code": "k3x9",
-      "url": "https://acme-orders.revdoku.net/?ref=k3x9",
+      "code": "demo",
+      "url": "https://acme-orders.revdoku.net/?ref=demo",
       "opens_count": 0,
       "last_opened_at": null,
       "created_at": "2026-12-22T10:00:00.000000Z",

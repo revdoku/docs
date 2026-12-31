@@ -363,7 +363,7 @@ A total has its `value`, its `change` and its `change_percent`; a table names a 
 
 ### Ref links
 
-`POST /v1/projects/{project_id}/ref_links` with a `name` creates an address of the site for one person. Send its `url`: your team gets a notice for the first open of a day. `GET` of the same path lists the links with `opens_count` and `last_opened_at`, and `PATCH …/ref_links/{ref_link_id}` renames one. `url` is null until the site is live. An AI app does the same with `project_ref_links`. Ref links are a part of the Agency plan: another plan answers `403 REF_LINKS_UPGRADE_REQUIRED`. See [Ref links](/analytics#ref-links).
+`POST /v1/projects/{project_id}/ref_links` with a `name` creates an address of the site for one person. The `code` is optional: it is the text after `?ref=`, such as `demo`. Without it, Revdoku makes a random code. Send the `url` of the link: your team gets a notice for the first open of a day. `GET` of the same path lists the links with `opens_count` and `last_opened_at`, and `PATCH …/ref_links/{ref_link_id}` renames one. `url` is null until the site is live. An AI app does the same with `project_ref_links`. Ref links are a part of the Agency plan: another plan answers `403 REF_LINKS_UPGRADE_REQUIRED`. See [Ref links](/analytics#ref-links).
 
 ### Preview a branch
 

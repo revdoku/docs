@@ -2,6 +2,13 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.817 — 2026-12-31
+
+### Added
+
+- Choose the code of a ref link, so its address ends with `?ref=demo`. The code is optional: leave it empty, and you get a random one. See [Ref links](/analytics#ref-links).
+- Set the code from the API and from AI apps too. See the [API guide](/api#ref-links).
+
 ## 1.0.816 — 2026-12-31
 
 ### Added

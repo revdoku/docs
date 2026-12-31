@@ -352,13 +352,14 @@ Ref links are for the Agency plan: an address of the site for one person, such a
 | `action` | What it does | API |
 | --- | --- | --- |
 | `list` | Lists the links with their opens. | [List the ref links](/api-reference/publications#list-the-ref-links) |
-| `create` | Makes a link with a name. | [Create a ref link](/api-reference/publications#create-a-ref-link) |
+| `create` | Makes a link with a name. The code is random, or the `code` that you pass. | [Create a ref link](/api-reference/publications#create-a-ref-link) |
 | `rename` | Changes the name of a link. | [Rename a ref link](/api-reference/publications#rename-a-ref-link) |
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
 | `ref_link_id` | string | no | With `rename`: the link id (`rlnk_…`). |
 | `name` | string | no | With `create`, `rename`: the name, such as Demo for Maria. |
+| `code` | string | no | With `create`: the text after `?ref=`, such as demo. Visitors see it. Default: a random code. |
 
 ## GitHub
 
