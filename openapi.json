@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Revdoku API",
-    "version": "28.6.0",
+    "version": "29.1.0",
     "description": "A project is one website: its docs, its chat and its support tickets. Create projects, write docs, publish sites, and read and answer support tickets. Guide: https://docs.revdoku.com/api/. Create an account at https://app.revdoku.com/users/sign_up. A request body holds the fields of the resource, without a wrapper object. A read of the one site, preview, GitHub link, webhook or draft of a parent answers null until it exists. Times are UTC with six fraction digits, such as 2026-11-24T17:38:29.123456Z, and a calendar day is a plain date YYYY-MM-DD. Every answer has the headers X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (a Unix time): the requests per minute of the key's account."
   },
   "servers": [
@@ -3671,7 +3671,7 @@
           "Publications"
         ],
         "summary": "Get the site settings",
-        "description": "Returns the settings of the project's site: the layout, search indexing, the Revdoku branding, the chat, the way to a person, the header and footer, the color and the announcement. A field is null when the project has no setting. Requires project read permission.",
+        "description": "Returns the settings of the project's site: the layout, search indexing, the Revdoku branding, the chat, the way to a person, the header and footer, the color, the announcement and the password. A field is null when the project has no setting. Requires project read permission; only a key that can publish reads the password.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -3723,7 +3723,7 @@
           "Publications"
         ],
         "summary": "Change the site settings",
-        "description": "Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the badge off, the announcement, the title of the chat panel, the layout, the primary color and the navigation (a site of an account without a plan reads them as null and shows the defaults). A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics reaches the live site at once; redirects and headers reach it with the next publish.",
+        "description": "Changes the fields that the body sends and returns every setting. null removes a setting. Requires publish permission. A change never publishes: get the site, read publication.republish_reasons and publish again. A plan that does not have a setting answers 403 SITE_SETTING_UPGRADE_REQUIRED with details.field and details.upgrade_url, only for a value that changes: the announcement, the title of the chat panel, the layout, the primary color and the navigation (a site of an account without a plan reads them as null and shows the defaults), and a password. A wrong value answers 422 INVALID_ARGUMENT with details.field, and nothing changes. The way to a person is the same setting as the support field of a publish. A change of analytics or password reaches the live site at once; redirects and headers reach it with the next publish.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ProjectId"
@@ -7169,7 +7169,7 @@
                 "notes"
               ]
             },
-            "description": "Why the live site is older than the saved site settings or notes: layout, chat (the settings of the chat or the way to a person), address (the sitemap and page links name an earlier address), widget, badge, indexing, announcement, navigation (the header links, the button, the footer or the color), icon (the site icon changed), page_menu (the Copy options of a page), tweaks, password (the site password was turned on or off in the dashboard, and a publish moves the files of the site to private or public storage), or notes (a note for the AI agent of the site was added, changed or deleted). A settings change never publishes: publish again while the list has a reason. Empty when the live site is current, for a preview and while a publish runs."
+            "description": "Why the live site is older than the saved site settings or notes: layout, chat (the settings of the chat or the way to a person), address (the sitemap and page links name an earlier address), widget, badge (the Revdoku branding), indexing, announcement, navigation (the header links, the button, the footer or the color), icon (the site icon changed), page_menu (the Copy options of a page), tweaks, password (the site password was turned on or off, and a publish moves the files of the site to private or public storage), or notes (a note for the AI agent of the site was added, changed or deleted). A settings change never publishes: publish again while the list has a reason. Empty when the live site is current, for a preview and while a publish runs."
           }
         },
         "description": "A project's published site, or its 24-hour preview."
@@ -8386,7 +8386,8 @@
           "show_announcement",
           "redirects",
           "headers",
-          "analytics"
+          "analytics",
+          "password"
         ],
         "description": "The settings of the project's site, as the dashboard saves them. A field is null when the project has no setting: the site follows docs.json or the default. A change never publishes: read publication.republish_reasons and publish again.",
         "properties": {
@@ -8427,7 +8428,7 @@
               "boolean",
               "null"
             ],
-            "description": "The Revdoku branding: the badge in the footer and the name in the chat. false needs a higher plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
+            "description": "The Revdoku branding: the badge in the footer and the name in the chat. Null: hidden."
           },
           "chat": {
             "type": "object",
@@ -8817,6 +8818,13 @@
                 "description": "Clicks and downloads in the analytics. Null: as enabled."
               }
             }
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The password that a visitor types to open the site and its previews, as plain text, so you can share it with the link. Null: no password, or this key cannot publish the project."
           }
         }
       },
@@ -8857,7 +8865,7 @@
               "boolean",
               "null"
             ],
-            "description": "The Revdoku branding: the badge in the footer and the name in the chat. false needs a higher plan (403 SITE_SETTING_UPGRADE_REQUIRED). Null: shown."
+            "description": "The Revdoku branding: the badge in the footer and the name in the chat. Null: hidden."
           },
           "chat": {
             "type": [
@@ -9240,6 +9248,15 @@
                 "description": "Clicks and downloads in the analytics. Null: as enabled."
               }
             }
+          },
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 4,
+            "maxLength": 128,
+            "description": "One line of text, without a space at an end. It keeps a preview away from strangers and robots, so a simple one such as demo123 is fine. It applies at once, also before the first publish; publish again when republish_reasons has password, to move the files. null removes it, and an empty text is refused. Needs a paid plan or the trial (403 SITE_SETTING_UPGRADE_REQUIRED); removing it works on every plan."
           },
           "account_id": {
             "type": "string",

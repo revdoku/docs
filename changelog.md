@@ -2,6 +2,17 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.821 — 2027-01-01
+
+### Added
+
+- Ask your AI app to protect your website with a password, and to give you the link and the password to share. Connect the app again to get this. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password).
+- Developers can read and set the password too. See [Change the site settings](/api-reference/publications#change-the-site-settings).
+
+### Improved
+
+- Your website and your chat show no Revdoku branding, on every plan and in the trial. Publish your website again to remove it. To show it, use **Settings** → **Misc**.
+
 ## 1.0.819 — 2027-01-01
 
 ### Added
