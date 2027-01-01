@@ -90,7 +90,7 @@ Most AI apps ask you before a tool changes something, such as a reply or a publi
 | Group | Tools | What they do |
 | --- | --- | --- |
 | Account | `revdoku_status`, `account_limits`, `client_account_create` | The connection, the limits and the credits. |
-| Projects | `project_list`, `project_get`, `project_create`, `project_update`, `project_transfer_link` | List, create, rename and archive projects, and make the link where a person asks to take over a demo. |
+| Projects | `project_list`, `project_get`, `project_create`, `project_update`, `project_transfer` | List, create, rename and archive projects, and transfer a project to another account. |
 | Tickets | `project_ticket_list`, `project_ticket_get`, `project_ticket_reply`, `project_ticket_update`, `project_ticket_download` | Read tickets, draft and send replies, solve tickets and download attachments. |
 | Notes | `project_notes`, `project_website_scan` | Read and change the notes, the character of the AI agent and the starter questions, and scan a website for notes. |
 | Events | `project_webhook`, `project_events_subscription` | The webhook and the live events. |

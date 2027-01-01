@@ -2,6 +2,17 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.819 — 2027-01-01
+
+### Added
+
+- Move one project between your agency and its client accounts, from the API and from AI apps. The website stays online at its address. See [Transfer a project](/what-is-a-project#transfer-a-project).
+
+### Improved
+
+- A transfer to another person now moves one project, never the client account with all its projects. The project goes to the account of the person who asked, after you confirm. A link that you sent before keeps working, for one project.
+- In the API, `/transfer` replaces `/transfer_link`. In AI apps, `project_transfer` replaces `project_transfer_link`: connect the app again to get it. See the [Projects reference](/api-reference/projects#transfer-a-project).
+
 ## 1.0.818 — 2026-12-31
 
 ### Improved
@@ -23,7 +34,7 @@ Publish your website again to get this.
 ### Added
 
 - Transfer a project of a client account to another person, such as a customer who wants your demo. Create a link in **Settings** → **Misc** → **Danger Zone** and send it: you see who asks, and you decide. See [Transfer a project](/what-is-a-project#transfer-a-project).
-- Let your AI app create the transfer link. Connect the app again to get the new tool. Developers find it in the [Projects reference](/api-reference/projects#create-the-transfer-link).
+- Let your AI app create the transfer link. Connect the app again to get the new tool. Developers find it in the [Projects reference](/api-reference/projects#transfer-a-project).
 
 ## 1.0.815 — 2026-12-31
 

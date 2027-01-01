@@ -12,8 +12,8 @@ description: "A project is one website: its docs, its chat and its support ticke
 | [Update a project title, description, tags, internal note or metadata](#update-a-project-title-description-tags-internal-note-or-metadata) | `PATCH /v1/projects/{project_id}` |
 | [Archive a project](#archive-a-project) | `POST /v1/projects/{project_id}/archive` |
 | [Unarchive a project](#unarchive-a-project) | `POST /v1/projects/{project_id}/unarchive` |
-| [Read the transfer link](#read-the-transfer-link) | `GET /v1/projects/{project_id}/transfer_link` |
-| [Create the transfer link](#create-the-transfer-link) | `POST /v1/projects/{project_id}/transfer_link` |
+| [Read a transfer](#read-a-transfer) | `GET /v1/projects/{project_id}/transfer` |
+| [Transfer a project](#transfer-a-project) | `POST /v1/projects/{project_id}/transfer` |
 
 Guide: [Projects](/api#projects) · [Create a project](/api#create-a-project) · [Update a project](/api#update-a-project) · [Archive a project](/api#archive-a-project) · [Transfer a project](/what-is-a-project#transfer-a-project)
 
@@ -275,11 +275,11 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/unarchive" \
 | --- | --- | --- |
 | `project` | Project | Fields as in [List projects](#list-projects). |
 
-## Read the transfer link
+## Read a transfer
 
-`GET /v1/projects/{project_id}/transfer_link`
+`GET /v1/projects/{project_id}/transfer`
 
-Only the owner of an agency has the link, for a project in a client account. Any other call answers `403 AGENCY_ACCOUNT_REQUIRED`. In the example, `account_id` names the client account. Requires project read permission.
+Read it until `status` is `ready` or `failed`. After a move, this address still answers for the account where you started it. Every other call of the project then needs `target_account_id` as `account_id`. Only the owner of an agency can transfer a project: any other call answers `403 AGENCY_ACCOUNT_REQUIRED`. Requires project read permission.
 
 **Parameters**
 
@@ -290,7 +290,7 @@ Only the owner of an agency has the link, for a project in a client account. Any
 **Example**
 
 ```sh
-curl "https://api.revdoku.com/v1/projects/prj_example/transfer_link?account_id=acct_example" \
+curl "https://api.revdoku.com/v1/projects/prj_example/transfer?account_id=acct_example" \
   -H "Authorization: Bearer $REVDOKU_API_KEY"
 ```
 
@@ -298,36 +298,46 @@ curl "https://api.revdoku.com/v1/projects/prj_example/transfer_link?account_id=a
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `transfer_link` | TransferLink or null | The public page where a person asks to take over the project. Null when there is no link. |
-| `transfer_link.url` | string (uri) or null | The address to send or to publish. Null while no website of the account is live. |
-| `transfer_link.projects` | array of object | Every project of the client account: a transfer moves all of them. Fields: `id`, `title`. |
+| `transfer` | ProjectTransfer | The last move between the accounts of the agency, and the public link. |
+| `transfer.status` | string or null | `queued`, `processing`, `ready` or `failed`. Null when the project was never moved. |
+| `transfer.target_account_id` | string or null | The account that gets the project. |
+| `transfer.error` | WorkError or null | Why the move failed. The project is still in its account. |
+| `transfer.link` | object or null | The public link. Null when there is none. |
+| `transfer.link.url` | string (uri) or null | The address to send or to publish. Null while the website of the project is not live. |
 
-## Create the transfer link
+## Transfer a project
 
-`POST /v1/projects/{project_id}/transfer_link`
+`POST /v1/projects/{project_id}/transfer`
 
-Makes the public page where a person asks to take over the project, or returns the link that exists. The link gives no access: the agency owner transfers the project or declines in the dashboard. Only the dashboard replaces a link or turns it off. Only the owner of an agency has it, for a project in a client account: any other call answers `403 AGENCY_ACCOUNT_REQUIRED`. Requires the permission to publish the project.
+Transfers one project with its website, files, tickets, notes, settings and analytics. An account is never transferred. Only the owner of an agency can do it: any other call answers `403 AGENCY_ACCOUNT_REQUIRED`. Requires project-admin permission.
+
+- `type: account` moves the project between the agency and its client accounts, in the background. The website stays online. During a move, a second one answers `409 PROJECT_TRANSFER_IN_PROGRESS`.
+- `type: link` makes a public page where a person asks for the project, or returns the link that exists. The link gives no access: the agency owner confirms or declines each person in the dashboard. Only the dashboard replaces a link or turns it off.
+
+Do not send a move again after an uncertain result: [read it](#read-a-transfer) first.
 
 **Parameters**
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `project_id` | string | yes |  |
+| `type` | string | yes | `account` or `link`. |
+| `target_account_id` | string | no | Only with `type: account`, and then required: the agency or one of its client accounts. |
 
 **Example**
 
 ```sh
-curl -X POST "https://api.revdoku.com/v1/projects/prj_example/transfer_link" \
+curl -X POST "https://api.revdoku.com/v1/projects/prj_example/transfer" \
   -H "Authorization: Bearer $REVDOKU_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"account_id": "acct_example"}'
+  -d '{"account_id": "acct_example", "type": "account", "target_account_id": "acct_client"}'
 ```
 
-**Response** `201`
+**Response** `202` for a move, `201` for a link
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `transfer_link` | TransferLink | Fields as in [Read the transfer link](#read-the-transfer-link). |
+| `transfer` | ProjectTransfer | Fields as in [Read a transfer](#read-a-transfer). |
 
 <Accordion title="Example response">
 
@@ -335,14 +345,11 @@ curl -X POST "https://api.revdoku.com/v1/projects/prj_example/transfer_link" \
 {
   "success": true,
   "data": {
-    "transfer_link": {
-      "url": "https://app.revdoku.com/transfer/EXAMPLE",
-      "projects": [
-        {
-          "id": "prj_example",
-          "title": "Acme Docs"
-        }
-      ]
+    "transfer": {
+      "status": "queued",
+      "target_account_id": "acct_client",
+      "error": null,
+      "link": null
     }
   }
 }

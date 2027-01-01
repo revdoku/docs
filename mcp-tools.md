@@ -92,14 +92,14 @@ Changes a project, or archives it.
 | `metadata` | object | Replaces the whole object. |
 | `expected_metadata_version` | string | The `metadata_version` that you read. After a change by someone else, the answer is `PROJECT_METADATA_CONFLICT` and nothing changes. |
 
-### project_transfer_link
+### project_transfer
 
-For the owner of an agency: a public page where a person asks to take over a project of a client account. Only the dashboard transfers a project. See [Transfer a project](/what-is-a-project#transfer-a-project).
+For the owner of an agency: gives one project to another account. See [Transfer a project](/what-is-a-project#transfer-a-project).
 
 | `action` | What it does |
 | --- | --- |
-| [`get`](/api-reference/projects#read-the-transfer-link) | Reads the link. |
-| [`create`](/api-reference/projects#create-the-transfer-link) | Creates the link, or returns the link that exists. |
+| [`get`](/api-reference/projects#read-a-transfer) | Reads the state of the move and the link. |
+| [`create`](/api-reference/projects#transfer-a-project) | With `type` `account`, moves the project to `target_account_id`. With `type` `link`, creates the public link, or returns the link that exists. |
 
 ## Tickets
 

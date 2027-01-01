@@ -53,20 +53,30 @@ Every page has **Search or chat**, and a **Contact Us** button in the header whe
 
 ## Transfer a project
 
-An agency can transfer a project of a client account to another person, such as a customer who wants the demo that you made. Client accounts are a part of the Agency plan: see [Pricing](https://app.revdoku.com/pricing).
+An agency can move a project between its own account and its client accounts, or transfer it to another person. This is a part of the Agency plan: see [Pricing](https://app.revdoku.com/pricing).
 
-1. In the project, open **Settings** → **Misc** → **Danger Zone** and select **Transfer Project**.
+In the project, open **Settings** → **Misc** → **Danger Zone**, select **Transfer Project**, and choose the account in **Transfer to**.
+
+### To one of your accounts
+
+Choose the account and select **Transfer**. The website stays online, and only the members of that account have access. To undo it, transfer the project back.
+
+### To an external account
+
+Use this for another person, such as a customer who wants the demo that you made.
+
+1. Choose **External account**.
 2. Select **Create link**, and send or publish the link: it gives no access.
 3. The person opens the link, signs in or creates an account, and selects **Request transfer**. You get an email and a notice with their name and email address.
 4. Check who asks. Then select **Transfer** or **Decline**.
 
-The new owner gets the website, the tickets and the files. All projects of the client account move together, and the account starts its own free trial. You and your agency lose access, and you cannot undo a transfer.
+The project moves to the account of that person, with its website, tickets, files and settings. Your accounts and your other projects stay as they are. The website stays online. You and your agency lose access to the project, and you cannot undo a transfer.
 
-- The link works while a website of the client account is live.
+- The link works while the website of the project is live.
 - **New link** replaces the link, and **Turn off** ends it.
-- To transfer to an Administrator of the client account, you need no link: select **Transfer** beside their name.
+- The person needs a plan with room for the project. A new account starts its free trial with it.
 
-An AI app can create the link with [`project_transfer_link`](/mcp-tools#project_transfer_link), but only you can transfer the project.
+An AI app can create the link with [`project_transfer`](/mcp-tools#project_transfer), but only you can confirm the person. An AI app and the [API](/api-reference/projects#transfer-a-project) can also move a project between your agency and its client accounts.
 
 ## Projects in the API
 
