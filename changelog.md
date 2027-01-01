@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.823 — 2027-01-01
+
+### Fixed
+
+- A link to a project that moved to another of your accounts opens the project there. Before, it said "Project not found".
+
 ## 1.0.822 — 2027-01-01
 
 ### Fixed
