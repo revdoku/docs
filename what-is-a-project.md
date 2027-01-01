@@ -53,9 +53,19 @@ Every page has **Search or chat**, and a **Contact Us** button in the header whe
 
 ## Transfer a project
 
-An agency can transfer a project to another person, such as a customer who wants the demo that you made. This is a part of the Agency plan: see [Pricing](https://app.revdoku.com/pricing).
+An agency can move a project between its own account and its client accounts, or transfer it to another person. This is a part of the Agency plan: see [Pricing](https://app.revdoku.com/pricing).
 
-1. In the project, open **Settings** → **Misc** → **Danger Zone** and select **Transfer Project**.
+In the project, open **Settings** → **Misc** → **Danger Zone**, select **Transfer Project**, and choose the account in **Transfer to**.
+
+### To one of your accounts
+
+Choose the account and select **Transfer**. The website stays online, and only the members of that account have access. To undo it, transfer the project back.
+
+### To an external account
+
+Use this for another person, such as a customer who wants the demo that you made.
+
+1. Choose **External account**.
 2. Select **Create link**, and send or publish the link: it gives no access.
 3. The person opens the link, signs in or creates an account, and selects **Request transfer**. You get an email and a notice with their name and email address.
 4. Check who asks. Then select **Transfer** or **Decline**.
