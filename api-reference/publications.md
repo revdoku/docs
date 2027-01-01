@@ -596,7 +596,7 @@ Changes the fields that you send and returns every setting. Null removes a setti
 | `analytics` | object or null | no | The analytics of the site. Null removes every analytics setting. |
 | `analytics.enabled` | boolean or null | no | Null: on. |
 | `analytics.client_events` | boolean or null | no | Count clicks and downloads. Null: as `enabled`. |
-| `password` | string or null | no | The password of the site and its previews: 4 to 128 characters in one line, without a space at an end. A simple one such as `demo123` is fine. Null removes it, and an empty text is refused. Publish after you turn it on or off: the files move to private or public storage. Paid plans; null works on every plan. |
+| `password` | string or null | no | The password of the site and its previews: 4 to 128 characters in one line, without a space at an end. A simple one such as `demo123` is fine. An empty text or null removes it. Publish after you turn it on or off: the files move to private or public storage. Paid plans; null works on every plan. |
 
 **Example**
 

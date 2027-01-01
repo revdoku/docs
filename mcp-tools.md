@@ -311,7 +311,7 @@ Publishes the site and changes its settings. A publish and a preview run in the 
 | `layout` | string | `sidebar`, `notebook` or `minimal`. Paid plans. |
 | `hide_from_search_engines` | boolean | `true` asks search engines not to index the site. |
 | `notify_search_engines` | boolean | `true` sends changed pages to IndexNow after a publish. Paid plans. |
-| `password` | string | The password of the site and its previews, 4 characters or more. A simple one such as `demo123` is fine. It applies at once. Paid plans. |
+| `password` | string | The password of the site and its previews, 4 characters or more. A simple one such as `demo123` is fine. Empty removes it. It applies at once. Paid plans. |
 | `show_badge` | boolean | The Revdoku branding. Off by default. |
 | `chat` | object | The chat. |
 | `chat.answers` | boolean | The AI answers on the docs website. |

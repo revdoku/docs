@@ -2,6 +2,12 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.822 — 2027-01-01
+
+### Fixed
+
+- Ask your AI app to remove the password of your website, also when you connected the app before the password setting existed.
+
 ## 1.0.821 — 2027-01-01
 
 ### Added
