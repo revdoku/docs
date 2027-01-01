@@ -542,13 +542,13 @@ curl "https://api.revdoku.com/v1/projects/prj_example/site_settings" \
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `site_settings` | SiteSettings | Every field of [Change the site settings](#change-the-site-settings), and `project_id`. Null is no setting: the site then follows `docs.json` or the default. `support` is the way to a person now. For an account without a plan, the settings of paid plans read null. |
+| `site_settings` | SiteSettings | Every field of [Change the site settings](#change-the-site-settings), and `project_id`. Null is no setting: the site then follows `docs.json` or the default. `support` is the way to a person now. For an account without a plan, the settings of paid plans read null. `password` is null for a key that cannot publish the project. |
 
 ## Change the site settings
 
 `PATCH /v1/projects/{project_id}/site_settings`
 
-Changes the fields that you send and returns every setting. Null removes a setting. A change never publishes: while `publication.republish_reasons` is not empty, [publish the site](#publish-the-site). Only `analytics` changes the live site at once. Requires the permission to publish.
+Changes the fields that you send and returns every setting. Null removes a setting. A change never publishes: while `publication.republish_reasons` is not empty, [publish the site](#publish-the-site). Only `password` and `analytics` change the live site at once. Requires the permission to publish.
 
 **Parameters**
 
@@ -563,7 +563,7 @@ Changes the fields that you send and returns every setting. Null removes a setti
 | `layout` | string: `sidebar`, `notebook`, `minimal` or null | no | The layout of the docs. Null: `docs.json` chooses, else `sidebar`. Paid plans. |
 | `hide_from_search_engines` | boolean or null | no | True asks search engines not to index the site. Null: indexed. |
 | `notify_search_engines` | boolean or null | no | After each publish, send the changed pages of the main site to the search engines that use IndexNow, such as Bing. Previews are never sent. Null: on when the plan has it. True needs such a plan. |
-| `show_badge` | boolean or null | no | The Revdoku branding: the badge in the footer and the name in the chat. Null: shown. False needs a higher plan. |
+| `show_badge` | boolean or null | no | The Revdoku branding: the badge in the footer and the name in the chat. Null: hidden. |
 | `chat` | object or null | no | The chat of the site. |
 | `chat.answers` | boolean or null | no | The Public AI Agent answers questions on the docs website. Null: on. False: visitors search the docs or write to a person. |
 | `chat.widget_answers` | boolean or null | no | The same switch for the widget on other websites. Null: on. False: the widget lists topics, and visitors write to a person. |
@@ -596,6 +596,7 @@ Changes the fields that you send and returns every setting. Null removes a setti
 | `analytics` | object or null | no | The analytics of the site. Null removes every analytics setting. |
 | `analytics.enabled` | boolean or null | no | Null: on. |
 | `analytics.client_events` | boolean or null | no | Count clicks and downloads. Null: as `enabled`. |
+| `password` | string or null | no | The password of the site and its previews: 4 to 128 characters in one line, without a space at an end. A simple one such as `demo123` is fine. Null removes it, and an empty text is refused. Publish after you turn it on or off: the files move to private or public storage. Paid plans; null works on every plan. |
 
 **Example**
 

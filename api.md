@@ -335,7 +335,7 @@ To read a file, find it with `GET …/files/by_path?path=...`, get a link with `
 
 ## Sites
 
-A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. The API calls the site a `publication`. Only the dashboard changes the address, the custom domain and the password of a site. See the [Publications reference](/api-reference/publications).
+A project publishes its docs as a site at `https://<name>.revdoku.net`, or on a custom domain. The API calls the site a `publication`. Only the dashboard changes the address and the custom domain of a site. See the [Publications reference](/api-reference/publications).
 
 1. Publish: `POST /v1/projects/{project_id}/publication`. A first publish can choose the name: `{"site_address": "acme-docs"}` gives `https://acme-docs.revdoku.net`. A taken name answers `422 INVALID_ARGUMENT`.
 2. Read `GET …/publication` until `status` is `ready` and `live` is `true`, or `failed`. While `waiting_for` is `github_sync`, the site waits for the first copy of the repository.

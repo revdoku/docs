@@ -111,6 +111,7 @@ A site can ask its visitors for one shared password, for example while your team
 - A browser keeps the password for 30 days. A new password asks every visitor again.
 - Search engines stop listing the site, and the chat widget does not show on other websites.
 - To remove the password, clear **Protect with password**, then republish the site.
+- Your AI app can do this too: ask it to set a password and to give you the link and the password to share. In the API it is `password` of the [site settings](/api-reference/publications#change-the-site-settings).
 
 ## Site addresses
 

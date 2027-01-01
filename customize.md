@@ -66,8 +66,8 @@ The other tabs of **Settings** → **Docs Website**:
 - **AI Agents** lists what your website offers to AI agents. See [Docs for AI agents](/ai-agents).
 - **Search Engines** has two settings. **Hide this site from search engines** asks them not to list your website. **Notify search engines of changes** tells Bing and others after each publish which pages are new, changed or removed.
 
-**Settings** → **Misc** → **Show Revdoku branding** is the small "powered by Revdoku" link on every page and the name Revdoku in the chat. On the Standard and Agency plans you can turn it off.
+**Settings** → **Misc** → **Show Revdoku branding** shows a small "powered by Revdoku" link on every page and the name Revdoku in the chat. It is off by default.
 
 ## From code
 
-`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change most of these settings: see [Change the site settings](/api-reference/publications#change-the-site-settings). Only the dashboard changes the icon, the copy options, the tweaks, the password, the custom domain and the website address.
+`GET` and `PATCH /v1/projects/{project_id}/site_settings` read and change most of these settings: see [Change the site settings](/api-reference/publications#change-the-site-settings). Only the dashboard changes the icon, the copy options, the tweaks, the custom domain and the website address.
