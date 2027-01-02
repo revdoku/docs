@@ -101,6 +101,10 @@
     { "source": "/guides/custom-email-domains", "destination": "/tickets#support-email" },
     { "source": "/api-reference/articles", "destination": "/api-reference/files" },
     { "source": "/sdks/typescript", "destination": "/quickstart" },
-    { "source": "/sdks/python", "destination": "/quickstart" }
+    { "source": "/sdks/python", "destination": "/quickstart" },
+    { "source": "/cli", "destination": "/quickstart" },
+    { "source": "/cli.md", "destination": "/quickstart.md" },
+    { "source": "/api-reference/authentication", "destination": "/guides/authentication" },
+    { "source": "/api-reference/authentication.md", "destination": "/guides/authentication.md" }
   ]
 }
