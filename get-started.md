@@ -52,7 +52,7 @@ When you skip both parts, the setup creates an empty project. Later, add notes i
 
 ## Add the widget to your own website
 
-1. On the last screen of the setup, select **Show widget code**. Later, the code is in **Settings** → **Widget & Chat** → **Widget**.
+1. On the last screen of the setup, select **Show widget code**. Later, the code is in **Widget & Chat** → **Widget**.
 2. Paste the code into the HTML of your own website, before `</body>`.
 3. Open that website and ask the widget a question.
 

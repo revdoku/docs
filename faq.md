@@ -50,7 +50,7 @@ The widget is a small button on your app or your main website. It opens a panel 
 
 ### How do I add the support widget to my website?
 
-Publish your docs website first. Then copy the code from **Settings** → **Widget & Chat** → **Widget**, and paste it before `</body>` on each page that shows the widget. **Copy as prompt for AI** gives the same steps to your AI app. See [Add the widget](/widget#add-the-widget).
+Publish your docs website first. Then copy the code from **Widget & Chat** → **Widget**, and paste it before `</body>` on each page that shows the widget. **Copy as prompt for AI** gives the same steps to your AI app. See [Add the widget](/widget#add-the-widget).
 
 ### What does the AI use to answer the questions of my visitors?
 
