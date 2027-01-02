@@ -109,7 +109,7 @@ A site can ask its visitors for one shared password, for example while your team
 
 - The site and its previews ask for the password at once. Visitors and AI agents need it for every page, `llms.txt`, the Markdown of the pages, the MCP server and the search.
 - A browser keeps the password for 30 days. A new password asks every visitor again.
-- The [chat widget](/widget) on your other websites still answers from your docs, without links to the pages. To stop that, turn off **Widget** in **Settings** → **Widget & Chat** → **Workflow**.
+- The [chat widget](/widget) on your other websites still answers from your docs, without links to the pages. To stop that, turn off **Embeddable widget** in **Settings** → **Widget & Chat** → **Workflow**.
 - Search engines stop listing the site.
 - To remove the password, clear **Protect with password**, then republish the site.
 - Your AI app can do this too: ask it to set a password and to give you the link and the password to share. In the API it is `password` of the [site settings](/api-reference/publications#change-the-site-settings).
