@@ -73,11 +73,16 @@ Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens
 | Step | What you choose |
 | --- | --- |
 | Show Search Results | On or off. Off: the chat, the bar at the bottom of your docs pages and the widget show no matching pages. The search field in the header stays. |
-| Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note [`support-chat-soul`](#character-rules-and-starter-questions). |
-| When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. See [Contact form](/tickets#contact-form). |
-| When a visitor asks for a call or a demo | The same as **Contact us**, or a link to your booking page. |
+| Chat with AI agent | On or off, for your docs website and for the widget. **Character and rules ›** opens the note [`support-chat-soul`](#character-rules-and-starter-questions). |
+| Contact Us | On or off. **Show Contact Us when**: any answer shows, the visitor asks a 2nd question, the visitor asks a 3rd question, or an answer does not help. **Visitors get**: a contact form, your email address, or a link. See [Contact form](/tickets#contact-form). |
+| When a visitor asks for a call or a demo | The same as **Contact Us**, or a link to your booking page. |
 
 At least one step is on. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
+
+The tab **Sources** sets what the AI agent answers from. Both are on by default, and at least one stays on:
+
+- **Docs**: all information in your docs.
+- **Notes from Support**: your [notes](#notes), except the notes that are only for replies to support tickets.
 
 A change shows after the next publish: select **Republish** at the top of the page. Only the [limit of AI answers](#limit-the-ai-answers) applies at once.
 

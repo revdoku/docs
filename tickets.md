@@ -25,9 +25,9 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 
 ## Contact form
 
-In **Settings** → **Widget & Chat**, the step **When Contact Us is selected** chooses what a visitor gets after **Contact us**. **Preview** shows it.
+In **Settings** → **Widget & Chat**, the step **Contact Us** chooses what a visitor gets after **Contact us**. **Preview** shows it.
 
-| Show | What the visitor sees |
+| Visitors get | What the visitor sees |
 | --- | --- |
 | Contact form | A form for an email address and a message. |
 | Contact form and email | The form, and your support address on every page. |

@@ -19,7 +19,7 @@ The widget shows the chat of your docs website on your own website. Visitors sea
 2. Select a **Position**: at the right, at the left, or a bar at the bottom. For a chat that is a part of the page, see [Inside the page](#inside-the-page).
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
-The widget works at once on every website that has the code. Your docs website must be published, and without a password.
+The widget works at once on every website that has the code. Your docs website must be published. It can have a [password](/docs-sites#protect-a-site-with-a-password): the widget then answers without links to the pages.
 
 The code looks like this:
 
