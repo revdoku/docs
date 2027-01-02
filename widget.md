@@ -15,7 +15,7 @@ The widget shows the chat of your docs website on your own website. Visitors sea
 
 ## Add the widget
 
-1. Open **Settings** → **Widget & Chat** → **Widget Code**, and find **Add widget to another website**.
+1. Open **Settings** → **Widget & Chat** → **Widget**, and find **Add widget to another website**.
 2. Select a **Position**: at the right, at the left, or a bar at the bottom. For a chat that is a part of the page, see [Inside the page](#inside-the-page).
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
@@ -31,7 +31,7 @@ The tab **Links** has links for a page with the chat, and the address of the [su
 
 ## Inside the page
 
-The chat can be a part of your page, for example at the right side of your start page. Copy the code under **Embed chat** in the tab **Widget Code**, and paste it where the chat goes:
+The chat can be a part of your page, for example at the right side of your start page. Copy the code under **Embed chat** in the tab **Widget**, and paste it where the chat goes:
 
 ```html
 <div data-revdoku-widget="inline"></div>
@@ -44,13 +44,13 @@ The chat is as wide as its place and 560 pixels high. For another height, add a 
 
 Your docs pages show the same floating button, beside the "Search or chat…" bar at the bottom. To turn it off or to change its side, use **Show separate floating chat button (widget)** in **Settings** → **Docs Website**, then republish. The chat works inside the bar too.
 
-**Title**, under **Options for both** in the tab **Widget Code**, is the title of the panel: Support, Questions or Ask.
+**Title**, under **Options for both** in the tab **Widget**, is the title of the panel: Support, Questions or Ask.
 
 ## Limit the widget to your websites
 
 Without a limit, the widget works on every website that has the code. To allow only some websites:
 
-1. Open **Settings** → **Widget & Chat** → **Widget Code**.
+1. Open **Settings** → **Widget & Chat** → **Widget**.
 2. Under **Options for both**, select the pencil at **Limit widget to domains**.
 3. Enter each domain on its own line, at most 10, and select **Save**.
 4. Select **Republish** at the top of the page.
