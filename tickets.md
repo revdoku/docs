@@ -25,7 +25,7 @@ Each request from a customer is a support ticket. You answer it in **Support**, 
 
 ## Contact form
 
-In **Settings** → **Widget & Chat**, the step **Contact Us** chooses what a visitor gets after **Contact us**. **Preview** shows it.
+In **Widget & Chat** → **Workflow**, the step **Contact Us** chooses what a visitor gets after **Contact us**. **Preview** shows it.
 
 | Visitors get | What the visitor sees |
 | --- | --- |

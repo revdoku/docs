@@ -54,7 +54,7 @@ An AI app or your code reads and writes notes too: see [Notes](/api#notes) in th
 
 ## Turn the AI off
 
-You can turn the Public AI Agent off for your docs website, for the widget on your own website, or for both. In **Settings** → **Widget & Chat**, the step **Chat with AI agent** has a switch for each: **Enable on** your address and **Enable in embeddable widget**.
+You can turn the Public AI Agent off for your docs website, for the widget on your own website, or for both. In **Widget & Chat** → **Workflow**, the step **Chat with AI agent** has a switch for each: **Enable on** your address and **Enable in embeddable widget**.
 
 With the AI off, the panel shows up to five topics: pages of your docs, then the titles of your notes. A page topic opens its page. A note topic opens **Contact us**, because visitors never see the text of a note. When a visitor types, the matching pages show, and the last row sends the text to your team.
 
@@ -64,11 +64,11 @@ Every docs website with the chat has a support page at `/contact-support/`, such
 
 A project without docs pages publishes only the support page, as its home page. The agent then answers from your notes. A docs page with the address `/contact-support/` replaces the support page.
 
-To publish a website without it, open **Settings** → **Widget & Chat** → **Links**, clear **Create dedicated support page with contact form at /contact-support**, and republish. A project without docs pages always keeps its support page.
+To publish a website without it, open **Widget & Chat** → **Links**, clear **Create dedicated support page with contact form at /contact-support**, and republish. A project without docs pages always keeps its support page.
 
 ## Settings
 
-Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens when a visitor types a message, from top to bottom:
+Open **Widget & Chat** → **Workflow**. It shows what happens when a visitor types a message, from top to bottom:
 
 | Step | What you choose |
 | --- | --- |
@@ -88,7 +88,7 @@ A change shows after the next publish: select **Republish** at the top of the pa
 
 ## The people and the AI agent in the chat
 
-Visitors see who answers. Open **Settings** → **Widget & Chat** → **Chat**:
+Visitors see who answers. Open **Widget & Chat** → **Chat**:
 
 - **AI agent**: a picture and a name for the Public AI Agent. The default name is the name of your website followed by "Agent".
 - **Your team**: check the people whom visitors see. The first three show. A person needs a public name first. Each person sets it, and an optional avatar, in **Account Settings** → **Public Profile**.
@@ -120,7 +120,7 @@ Each question that the AI answers uses credits. A question that it cannot answer
 
 ## Limit the AI answers
 
-A daily limit keeps your website from using too many credits in one day. To change it, open **Settings** → **Widget & Chat** → **Limits**, and select the pencil at **AI answers a day**. It applies at once.
+A daily limit keeps your website from using too many credits in one day. To change it, open **Widget & Chat** → **Limits**, and select the pencil at **AI answers a day**. It applies at once.
 
 At the limit, visitors still see the matching pages and **Contact us**. The count starts again each day at 00:00 UTC.
 

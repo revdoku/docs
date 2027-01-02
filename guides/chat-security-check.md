@@ -44,4 +44,4 @@ To use another widget, paste its keys and select **Save**. To stop the captcha, 
 | The chat shows the captcha and no answer | Add the hostname of your website to the widget in Cloudflare. |
 | Save shows "Enter the site key and the secret key of your Turnstile widget." | Copy both keys again from the page of the widget. |
 | **Settings** → **Domain** has no **Captcha for** row | Finish the setup of your custom domain first. |
-| **Settings** → **Widget & Chat** says "No captcha on" your domain | Select **Add**. |
+| **Widget & Chat** → **Workflow** says "No captcha on" your domain | Select **Add**. |

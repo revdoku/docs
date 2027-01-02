@@ -15,7 +15,7 @@ The widget shows the chat of your docs website on your own website. Visitors sea
 
 ## Add the widget
 
-1. Open **Settings** → **Widget & Chat** → **Widget**, and find **Add widget to another website**.
+1. Open **Widget & Chat** → **Widget**, and find **Add widget to another website**.
 2. Select a **Position**: at the right, at the left, or a bar at the bottom. For a chat that is a part of the page, see [Inside the page](#inside-the-page).
 3. Copy the code and paste it into the HTML of every page that shows the widget, before `</body>`. **Copy as prompt for AI** copies it with the steps for your AI app.
 
@@ -50,7 +50,7 @@ Your docs pages show the same floating button, beside the "Search or chat…" ba
 
 Without a limit, the widget works on every website that has the code. To allow only some websites:
 
-1. Open **Settings** → **Widget & Chat** → **Widget**.
+1. Open **Widget & Chat** → **Widget**.
 2. Under **Options for both**, select the pencil at **Limit widget to domains**.
 3. Enter each domain on its own line, at most 10, and select **Save**.
 4. Select **Republish** at the top of the page.
@@ -99,11 +99,11 @@ Without a script, add an attribute to a link or a button of your page:
 <a href="https://acme.revdoku.net/" data-revdoku-widget="contact">Contact support</a>
 ```
 
-Copy these links from **Settings** → **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
+Copy these links from **Widget & Chat** → **Links**. The address in `href` opens only when the widget did not load. It can also be an email link, such as `mailto:support@acme.com`.
 
 ## Links that ask a question
 
-A link can ask a question for the visitor. A click sends the question at once, and the visitor stays on the page. Copy the links from **Settings** → **Widget & Chat** → **Links**, and write your own question in them.
+A link can ask a question for the visitor. A click sends the question at once, and the visitor stays on the page. Copy the links from **Widget & Chat** → **Links**, and write your own question in them.
 
 On a page with the chat or the widget, use `?chat=` and the question as the address of the link:
 
@@ -141,7 +141,7 @@ A question has 3 to 500 characters, and uses [credits](/chat#credits) as a typed
 
 On the Agency plan, a docs website can have a page with only the floating widget. Send its address to show how the widget looks and works, before anybody adds the code to a website.
 
-1. Open **Settings** → **Widget & Chat** → **Links**, and check **Create widget demo page at /widget-demo**.
+1. Open **Widget & Chat** → **Links**, and check **Create widget demo page at /widget-demo**.
 2. Select **Republish** at the top of the page. The address, such as `https://acme.revdoku.net/widget-demo/`, then shows under the option.
 
 No page of your docs website links the demo page, and search engines do not list it. Questions and messages from it are real: questions use credits, and messages open tickets.
