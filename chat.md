@@ -73,17 +73,22 @@ Open **Settings** → **Widget & Chat**. The tab **Workflow** shows what happens
 | Step | What you choose |
 | --- | --- |
 | Show Search Results | On or off. Off: the chat, the bar at the bottom of your docs pages and the widget show no matching pages. The search field in the header stays. |
-| Chat with AI agent | On or off, for your docs website and for the widget. **Contact Us shows** is under every answer, from the 2nd question, from the 3rd question, or only after No or no answer. **Character and rules ›** opens the note [`support-chat-soul`](#character-rules-and-starter-questions). |
-| When Contact Us is selected | On or off, and what the visitor gets: a contact form, your email address, or a link. See [Contact form](/tickets#contact-form). |
-| When a visitor asks for a call or a demo | The same as **Contact us**, or a link to your booking page. |
+| Chat with AI agent | On or off, for your docs website and for the widget. **Get code ›** opens the [code of the widget](/widget#add-the-widget). **Character and rules ›** opens the note [`support-chat-soul`](#character-rules-and-starter-questions). |
+| Contact Us | On or off. **Show Contact Us when**: any answer shows, the visitor asks a 2nd question, the visitor asks a 3rd question, or an answer does not help. **Visitors get**: a contact form, your email address, or a link. See [Contact form](/tickets#contact-form). |
+| When a visitor asks for a call or a demo | The same as **Contact Us**, or a link to your booking page. |
 
 At least one step is on. For the floating button on your docs pages and the title of the panel, see [Website widget](/widget#on-your-docs-pages).
+
+In the tab **Chat**, **Sources** sets what the AI agent answers from. Both are on by default, and at least one stays on:
+
+- **Docs**: all information in your docs.
+- **Notes from Support**: your [notes](#notes), except the notes that are only for replies to support tickets.
 
 A change shows after the next publish: select **Republish** at the top of the page. Only the [limit of AI answers](#limit-the-ai-answers) applies at once.
 
 ## The people and the AI agent in the chat
 
-Visitors see who answers. Open **Settings** → **Widget & Chat** → **Public Team**:
+Visitors see who answers. Open **Settings** → **Widget & Chat** → **Chat**:
 
 - **AI agent**: a picture and a name for the Public AI Agent. The default name is the name of your website followed by "Agent".
 - **Your team**: check the people whom visitors see. The first three show. A person needs a public name first. Each person sets it, and an optional avatar, in **Account Settings** → **Public Profile**.
@@ -100,7 +105,7 @@ Two notes with a fixed title are not facts. They say how the agent meets a visit
 
 | Title of the note | What it sets | Detail |
 | --- | --- | --- |
-| `support-chat-soul` | The character and the rules of every answer | The tone, such as "Be warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project, and `{{agent}}` is the name of the AI agent from [Public Team](#the-people-and-the-ai-agent-in-the-chat). Without the note, the agent has the character of Revdoku. Your own text needs a plan with advanced customization. |
+| `support-chat-soul` | The character and the rules of every answer | The tone, such as "Be warm and brief.", and rules, such as "Send refund questions to a person.". At most 2,000 characters. `{{site}}` in the text is the name of your project, and `{{agent}}` is the name of the AI agent from [Chat](#the-people-and-the-ai-agent-in-the-chat). Without the note, the agent has the character of Revdoku. Your own text needs a plan with advanced customization. |
 | `support-chat-starters` | The questions that the chat panel shows first | One question in each line, at most 8, each with at most 90 characters. The panel shows the first three. `{{site}}` works here too. **Generate questions** writes new ones from your docs and your notes. Without the note, the panel lists the first pages of your docs. |
 
 A rule in `support-chat-soul` can keep a topic for a person: the agent then gives no answer about it and shows **Contact us**. A rule is an instruction to an AI model. Check its answers in **Analytics** → **Chat**, and do not rely on it for a legal or a safety promise.

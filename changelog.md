@@ -2,6 +2,24 @@
 
 New features, improvements and fixes in Revdoku, newest first.
 
+## 1.0.824 — 2027-01-02
+
+### Added
+
+- Choose what the AI agent answers from: your docs, your notes, or both. Open **Settings** → **Widget & Chat** → **Chat**, and find **Sources**. See [Chat](/chat#settings).
+
+### Improved
+
+- A password locks only your docs website. The chat widget on your other websites keeps answering. See [Protect a site with a password](/docs-sites#protect-a-site-with-a-password).
+- The tab **Workflow** is shorter: each step has its switches at the left, and **Contact Us** is a step with its own options.
+- **Settings** → **Widget & Chat** has fewer tabs. **Chat** has the sources, the AI agent and your team, in place of **Public Team**. **Widget** has the code and its options, in place of **Widget Code**.
+
+## 1.0.823 — 2027-01-01
+
+### Fixed
+
+- A link to a project that moved to another of your accounts opens the project there. Before, it said "Project not found".
+
 ## 1.0.822 — 2027-01-01
 
 ### Fixed
